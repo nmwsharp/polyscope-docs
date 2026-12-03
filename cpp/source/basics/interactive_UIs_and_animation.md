@@ -418,6 +418,35 @@ Additionally, many structures can report additional information about the pick, 
 
 Polyscope also maintains a stateful selection, displayed in the UI to provide information about the content of the scene. It can be accessed via `getSelection()`, `resetSelection()`, `haveSelection()`.
 
+## Keyboard Interactions
+
+Keyboard input is also read from `ImGui`, within your per-frame callback function. Keys are named like `ImGuiKey_A`, `ImGuiKey_Space`, `ImGuiKey_LeftArrow`, etc. (see the `ImGuiKey` enum in `imgui.h`).
+
+```cpp
+void callback() {
+  ImGuiIO& io = ImGui::GetIO();
+
+  // skip keyboard shortcuts while the user is typing in a text field
+  if (!io.WantCaptureKeyboard) {
+
+    // true on the frame when the key goes down (by default it also repeats while held, false disables that)
+    if (ImGui::IsKeyPressed(ImGuiKey_Space, false)) {
+      std::cout << "space pressed" << std::endl;
+    }
+
+    // true for as long as the key is held
+    if (ImGui::IsKeyDown(ImGuiKey_LeftArrow)) {
+      std::cout << "left arrow held" << std::endl;
+    }
+
+    // shortcuts with modifier keys (ImGuiMod_Ctrl is the Cmd key on macOS)
+    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_S)) {
+      std::cout << "save" << std::endl;
+    }
+  }
+}
+```
+
 ## Overriding Built-In UI Behavior
 
 If desired, you can circumvent Polyscope's standard ImGui style and UI panes, in ordered to build dramatically customized applications.
