@@ -92,11 +92,19 @@ def parse_pyi(filepath: Path) -> dict:
 
     seen_functions = set()  # Track overloaded functions
 
+    # Names of enum classes (they list their own members, so we don't repeat them as constants)
+    enum_names = {
+        n.name for n in tree.body
+        if isinstance(n, ast.ClassDef) and any(
+            isinstance(b, ast.Attribute) and b.attr in ("Enum", "IntEnum", "Flag", "IntFlag")
+            for b in n.bases)
+    }
+
     for node in tree.body:
         if isinstance(node, ast.ClassDef):
             # Check if it's an enum
             is_enum = any(
-                isinstance(base, ast.Attribute) and base.attr == "Enum"
+                isinstance(base, ast.Attribute) and base.attr in ("Enum", "IntEnum", "Flag", "IntFlag")
                 for base in node.bases
             )
 
@@ -105,7 +113,7 @@ def parse_pyi(filepath: Path) -> dict:
                 for item in node.body:
                     if isinstance(item, ast.Assign):
                         for target in item.targets:
-                            if isinstance(target, ast.Name):
+                            if isinstance(target, ast.Name) and not target.id.startswith("__"):
                                 val = ast.unparse(item.value)
                                 members.append(f"{target.id} = {val}")
                 result["enums"].append({
@@ -177,7 +185,9 @@ def parse_pyi(filepath: Path) -> dict:
             if isinstance(node.target, ast.Name):
                 ann = simplify_annotation(node.annotation)
                 val = ast.unparse(node.value) if node.value else ""
-                result["constants"].append(f"{node.target.id}: {ann} = {val}")
+                # skip constants of an enum type, they are already listed under the enum
+                if ann not in enum_names:
+                    result["constants"].append(f"{node.target.id}: {ann} = {val}")
 
     return result
 
@@ -221,6 +231,10 @@ def generate_markdown(parsed: dict, prepend: str = "") -> str:
         lines.append("## Enums\n")
         for enum in parsed["enums"]:
             lines.append(f"### {enum['name']}\n")
+            if enum["members"]:
+                first = enum["members"][0].split(" = ")[0]
+                lines.append(f"Members are available at module level (e.g. `psim.{first}`), "
+                             f"or equivalently as attributes of the enum (e.g. `psim.{enum['name']}.{first}`).\n")
             lines.append("```python")
             for member in enum["members"]:
                 lines.append(member)

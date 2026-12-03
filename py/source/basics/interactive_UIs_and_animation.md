@@ -572,6 +572,30 @@ Additionally, many structures will report additional information about the pick,
 Polyscope also maintains a stateful selection, displayed in the UI to provide information about the content of the scene. It can be accessed via `get_selection()`, `reset_selection()`, `have_selection()`.
 
 
+## Keyboard Interactions
+
+Keyboard input is also read from ImGui, within your per-frame callback function. Keys are named like `psim.ImGuiKey_A`, `psim.ImGuiKey_Space`, `psim.ImGuiKey_LeftArrow`, etc. (the [`ImGuiKey` enum]([[url.prefix]]/basics/custom_UIs/imgui_api/#imguikey) in the ImGui API Reference lists all the names).
+
+```python
+def callback():
+    io = psim.GetIO()
+
+    # skip keyboard shortcuts while the user is typing in a text field
+    if not io.WantCaptureKeyboard:
+
+        # true on the frame when the key goes down (by default it also repeats while held, False disables that)
+        if psim.IsKeyPressed(psim.ImGuiKey_Space, False):
+            print("space pressed")
+
+        # true for as long as the key is held
+        if psim.IsKeyDown(psim.ImGuiKey_LeftArrow):
+            print("left arrow held")
+
+        # shortcuts with modifier keys (ImGuiMod_Ctrl is the Cmd key on macOS)
+        if psim.IsKeyChordPressed(psim.ImGuiMod_Ctrl | psim.ImGuiKey_S):
+            print("save")
+```
+
 ## Overriding Built-In UI Behavior
 
 If desired, you can circumvent Polyscope's standard ImGui style and UI panes, in ordered to build dramatically customized applications.
