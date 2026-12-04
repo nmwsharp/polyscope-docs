@@ -526,6 +526,9 @@ auto* psCloud = polyscope::registerPointCloud("cloud", pts);
 // (the image above uses createViewportGrid(2, 2) for four viewports)
 polyscope::view::createViewportGrid(2, 1);
 
+// Put a title on each viewport (see Annotations)
+polyscope::addViewportLabels({"perspective, mesh only", "orthographic, both"});
+
 // Independent cameras so each viewport can have its own viewpoint
 // (the image above leaves the default of one shared camera)
 polyscope::view::setViewportsShareNavigation(false);
@@ -547,7 +550,7 @@ polyscope::show();
 
 ### Creating viewports
 
-The helper `createViewportGrid()` handles the very common case of arranging views in a regular grid. More generally, you can manually create any number of viewports and arrange them at any location on the screen using the positioning functions below. If viewports overlap, they are drawn with viewport 0 on the bottom and subsequent viewports on top.
+The helper `createViewportGrid()` handles the very common case of arranging views in a regular grid. To title the viewports, see [viewport labels]([[url.prefix]]/features/messages/#viewport-labels). More generally, you can manually create any number of viewports and arrange them at any location on the screen using the positioning functions below. If viewports overlap, they are drawn with viewport 0 on the bottom and subsequent viewports on top.
 
 **Example**: a full-window main view with a small inset in the lower-right corner
 

@@ -483,6 +483,9 @@ ps_cloud = ps.register_point_cloud("cloud", vertices)
 # (the image above uses create_viewport_grid(2, 2) for four viewports)
 ps.create_viewport_grid(2, 1)
 
+# Put a title on each viewport (see Annotations)
+ps.add_viewport_labels(["perspective, mesh only", "orthographic, both"])
+
 # Independent cameras so each viewport can have its own viewpoint
 # (the image above leaves the default of one shared camera)
 ps.set_viewports_share_navigation(False)
@@ -504,7 +507,7 @@ ps.show()
 
 ### Creating viewports
 
-The helper `create_viewport_grid()` handles the very common case of arranging views in a regular grid. More generally, you can manually create any number of viewports and arrange them at any location on the screen using the positioning functions below. If viewports overlap, they are drawn with viewport 0 on the bottom and subsequent viewports on top.
+The helper `create_viewport_grid()` handles the very common case of arranging views in a regular grid. To title the viewports, see [viewport labels]([[url.prefix]]/features/messages/#viewport-labels). More generally, you can manually create any number of viewports and arrange them at any location on the screen using the positioning functions below. If viewports overlap, they are drawn with viewport 0 on the bottom and subsequent viewports on top.
 
 **Example**: a full-window main view with a small inset in the lower-right corner
 
