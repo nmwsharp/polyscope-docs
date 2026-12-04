@@ -130,7 +130,7 @@ nav:
     - 'Screenshots' : 'features/screenshots.md'
     - 'Headless Rendering' : 'features/headless_rendering.md'
     - 'Parameters' : 'basics/parameters.md'
-    - 'Messages' : 'features/messages.md'
+    - 'Annotations and Messages' : 'features/messages.md'
     - 'Materials' : 'features/materials.md'
     - 'Color Maps' : 'features/color_maps.md'
     - 'Transparency' : 'features/transparency.md'

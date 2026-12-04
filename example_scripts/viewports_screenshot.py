@@ -60,6 +60,9 @@ ps.set_viewports_share_navigation(True)
 for i, structure in enumerate([mesh, cloud, edges, normals]):
     structure.set_viewport_visibility_exclusive(i)
 
+# A title on each viewport
+ps.add_viewport_labels(["Surface mesh", "Point cloud", "Curve network", "Normals"], size=2.2)
+
 # An oblique view of the object (shared by all viewports)
 cam_offset = diag * np.array([1.0, 0.3, 0.5]) * 1.45
 cam_right = np.cross([0.0, 1.0, 0.0], cam_offset)
