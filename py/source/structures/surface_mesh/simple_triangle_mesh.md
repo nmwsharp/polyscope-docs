@@ -83,6 +83,16 @@ The selectable element types can be restricted with `set_selection_mode(mode)`, 
 - `"faces_only"` — only faces are selectable
 
 
+## Index labels
+
+To debug indexing, label the vertex indices in the scene with `add_vertex_index_labels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+**Example:**
+```python
+mesh = ps.register_simple_triangle_mesh("mesh", verts, faces)
+mesh.add_vertex_index_labels(size=1.5, background_color=(0., 0., 0., 0.))
+```
+
 ## Options
 
 See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.

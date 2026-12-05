@@ -100,6 +100,16 @@ The selectable element types can be restricted:
 ??? func "`#!cpp MeshSelectionMode SimpleTriangleMesh::getSelectionMode()`"
 
 
+## Index labels
+
+To debug indexing, label the vertex indices in the scene with `addVertexIndexLabels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+**Example:**
+```cpp
+polyscope::SimpleTriangleMesh* mesh = polyscope::registerSimpleTriangleMesh("mesh", verts, faces);
+mesh->addVertexIndexLabels()->setSize(1.5f)->setBackgroundColor({0.f, 0.f, 0.f, 0.f});
+```
+
 ## Options
 
 See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.

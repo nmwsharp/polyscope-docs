@@ -72,7 +72,7 @@ The locations of the vertices in a mesh can be updated with the member function 
 
     However, if you are working with large meshes and just want to put triangles on the screen as efficiently as possible, check out the alternate [`SimpleTriangleMesh`]([[url.prefix]]/structures/surface_mesh/simple_triangle_mesh) structure. It has a limited feature set, but is more performant and supports faster updates to both vertex positions and face connectivity, as well as on-device GPU updates without a CPU round-trip.
 
-### Selection / Picking
+## Selection / Picking
 
 "Picking" refers to selecting and inspecting elements by clicking on the object in the scene. As with other structures, you can call `interpretPickResult()` to get additional info about a click. See [the overview of Selection / Picking]([[url.prefix]]/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene) for general information about selection. 
 
@@ -132,6 +132,19 @@ The choice of these policies can be set as an option for each surface mesh struc
     Set the color to be used for custom back face coloring. Has no effect unless the back face policy is `BackFacePolicy::Custom`.
 
     There is also a corresponding `getBackFaceColor()`.
+
+## Index labels
+
+To debug indexing, label the vertex and face indices in the scene with `addVertexIndexLabels()` and `addFaceIndexLabels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_surface_mesh.jpg){ width="450" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```cpp
+polyscope::SurfaceMesh* mesh = polyscope::registerSurfaceMesh("mesh", verts, faces);
+mesh->addVertexIndexLabels();
+mesh->addFaceIndexLabels()->setSize(1.5f)->setBackgroundColor({0.f, 0.f, 0.f, 0.f});
+```
 
 ## Options
 

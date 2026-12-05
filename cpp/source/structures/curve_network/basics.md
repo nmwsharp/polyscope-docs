@@ -114,6 +114,19 @@ Set the radius of the nodes and edges in the curve network with `CurveNetwork::s
 To set a variable radius which is different for each node and/or edge in the curve network, see the [variable radius page]([[url.prefix]]/structures/curve_network/variable_radius/).
 
 
+### Index labels
+
+To debug indexing, label the node and edge indices in the scene with `addNodeIndexLabels()` and `addEdgeIndexLabels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_curve_network.jpg){ width="450" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```cpp
+polyscope::CurveNetwork* net = polyscope::registerCurveNetwork("network", nodes, edges);
+net->addNodeIndexLabels();
+net->addEdgeIndexLabels()->setSize(1.5f)->setBackgroundColor({0.f, 0.f, 0.f, 0.f});
+```
+
 ### Options
 
 See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.

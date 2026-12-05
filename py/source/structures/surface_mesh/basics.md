@@ -117,6 +117,19 @@ The choice of these policies can be set as an option for each surface mesh struc
     There is also a corresponding `get_back_face_color()`.
 
 
+## Index labels
+
+To debug indexing, label the vertex and face indices in the scene with `add_vertex_index_labels()` and `add_face_index_labels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_surface_mesh.jpg){ width="450" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```python
+mesh = ps.register_surface_mesh("mesh", verts, faces)
+mesh.add_vertex_index_labels()
+mesh.add_face_index_labels(size=1.5, background_color=(0., 0., 0., 0.))
+```
+
 ## Options
 
 Options control the appearance of the mesh. These options can also be passed as keyword arguments to the initial `register_surface_mesh()`, as noted above.  See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.

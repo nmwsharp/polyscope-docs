@@ -38,13 +38,9 @@ polyscope::removeTextLabel("step label");
 
 ??? func "`#!cpp TextLabel* polyscope::addTextLabel(std::string text, glm::vec2 position, AnnotationSpace space = AnnotationSpace::Screen)`"
 
-    ##### add text label
-
     Add a text label with the given `text` at `position`. The label is registered under an automatically generated name, available as `label->name`.
 
 ??? func "`#!cpp TextLabel* polyscope::addTextLabel(std::string name, std::string text, glm::vec2 position, AnnotationSpace space = AnnotationSpace::Screen)`"
-
-    ##### add text label (named)
 
     Like above, but registers the label under the given `name`, which must be unique among text labels. Use the name to look up the label later with `getTextLabel()`.
 
@@ -85,11 +81,15 @@ polyscope::addViewportLabels({"before", "after"});
 
 ??? func "`#!cpp std::vector<TextLabel*> polyscope::addViewportLabels(std::vector<std::string> texts, ScreenLocation location = ScreenLocation::Top, float size = 1.3, glm::vec4 color = {0,0,0,1}, glm::vec4 backgroundColor = {1,1,1,.7})`"
 
-    ##### add viewport labels
-
     Add a title label to every viewport, at the top-center (`ScreenLocation::Top`) or bottom-center (`ScreenLocation::Bottom`) of each. There must be exactly one text per viewport. By default the labels have a semi-transparent background.
 
     The returned labels can be restyled further like any other text label.
+
+### Integer labels
+
+[[% include 'common/integer_label_quantity.md' %]]
+
+Unlike the general text labels above, integer labels are [floating quantities]([[url.prefix]]/structures/floating_quantities/basics/), so they can be added to the scene root or to any structure, and are managed like other quantities.
 
 
 ## Messages
@@ -146,15 +146,11 @@ polyscope::options::displayMessagePopups = false;
 
 ??? func "`#!cpp void polyscope::info(std::string message)`"
     
-    ##### info
-
     Simply logs a message to `stdout`.
 
 
 ??? func "`#!cpp void polyscope::warning(std::string baseMessage, std::string detailMessage = "")`"
     
-    ##### warning
-
     Create a warning message, to be displayed the next time the UI gets flow control. 
 
     When issuing a one-off warning, the `detailMessage` field need not be used.  However, if issuing warnings in a loop, warnings with the same `baseMessage` are batched together, so the UI doesn't get completely overwhelmed.
@@ -184,21 +180,15 @@ polyscope::options::displayMessagePopups = false;
 
 ??? func "`#!cpp void polyscope::error(std::string message)`"
 
-    ##### error
-  
     Generate an error, which is immediately shown in the GUI. After the error dialog is dismissed in the GUI, this function returns.
 
 ??? func "`#!cpp void polyscope::terminatingError(std::string message)`"
 
-    ##### terminating error
-    
     Generate an error, which is immediately shown in the GUI. After the error dialog is dismissed in the GUI, the program terminates.
 
 ### Options
 
 ??? func "`#!cpp bool options::displayMessagePopups`"
-
-    ##### display message popups
 
     If `true`, warning and error popup dialogs are shown in the UI **and** printed to stdout. If `false`, they are only printed to stdout (assuming `verbosity > 0`).
 

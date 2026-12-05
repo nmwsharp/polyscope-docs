@@ -103,6 +103,18 @@ The `PointRenderMode` specifies which style is used:
     There is also a corresponding `getPointRenderMode()`.
 
 
+### Index labels
+
+To debug indexing, label the point indices in the scene with `addIndexLabels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_point_cloud.jpg){ width="450" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```cpp
+polyscope::PointCloud* cloud = polyscope::registerPointCloud("points", points);
+cloud->addIndexLabels()->setSize(0.6f);
+```
+
 ### Options
 
 See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.
