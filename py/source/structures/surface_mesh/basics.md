@@ -26,7 +26,7 @@ ps.show()
 Surface meshes are registered with Polyscope by passing the location of each vertex in the mesh, as well as the vertex indices for each face.
 
 
-???+ func "`#!python register_surface_mesh(name, vertices, faces, enabled=None, color=None, edge_color=None, smooth_shade=None, edge_width=None, material=None)`"
+???+ func "`#!python register_surface_mesh(name, vertices, faces, enabled=None, color=None, edge_color=None, smooth_shade=None, shade_style=None, edge_width=None, material=None)`"
 
     Add a new surface mesh structure to Polyscope.
 
@@ -41,6 +41,7 @@ Surface meshes are registered with Polyscope by passing the location of each ver
     - `edge_color` float 3-tuple, default color values for edges of the mesh as rgb in [0,1] (be sure to set `edge_width` too)
     - `edge_width` float, width of edges in rendered mesh; default sets `0` to disable edges, `1` is a reasonable value to enable
     - `smooth_shade` boolean, if `True` use smooth shading (default: `False` for flat shading)
+    - `shade_style` string, one of `smooth`, `flat`, or `tri_flat` (see options below)
     - `material` string, name of material to use for the mesh
 
     if not specified, these optional parameters will assume a reasonable default value, or a [persistent value](../../../basics/parameters/#persistent-values) if previously set.
@@ -140,6 +141,7 @@ surface color | the color of the mesh | `#!python get_color()` | `#!python set_c
 edge color | the color of the edges of the mesh | `#!python get_edge_color()` | `#!python set_edge_color(val)` | [yes](../../../basics/parameters/#persistent-values)
 edge width | how thick to draw mesh edges, use `0.` to disable and `1.` for reasonable edges | `#!python get_edge_width()` | `#!python set_edge_width(val)` | [yes](../../../basics/parameters/#persistent-values)
 shade smooth | use smooth shading along faces or simple flat faces | `#!python get_smoooth_shade()` | `#!python set_smooth_shade(isSmooth)` | [yes](../../../basics/parameters/#persistent-values)
+shade style | `smooth`, `flat` (one normal per polygon face), or `tri_flat` (one normal per triangle of the triangulation, which differs from `flat` for non-planar polygons) | `#!python get_shade_style()` | `#!python set_shade_style(val)` | [yes](../../../basics/parameters/#persistent-values)
 material | material for structure | `#!python get_material()` | `#!python set_material(newVal)` | [yes](../../../basics/parameters/#persistent-values) |
 back face policy | what [back face policy](#back-face-policies) to use | `#!python get_back_face_policy()` | `#!python set_back_face_policy(val)` | [yes]([[url.prefix]]/basics/parameters/#persistent-values) |
 back face color | [back face color](#back-face-policies) for the `custom` policy | `#!python get_back_face_color()` | `#!python set_back_face_color(val)` | [yes](../../../basics/parameters/#persistent-values)
