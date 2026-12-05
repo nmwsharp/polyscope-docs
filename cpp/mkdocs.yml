@@ -125,6 +125,7 @@ nav:
       - 'Basics' : 'structures/floating_quantities/basics.md'
       - 'Images' : 'structures/floating_quantities/images.md'
       - 'Render Images' : 'structures/floating_quantities/render_images.md'
+      - 'Integer Labels' : 'structures/floating_quantities/integer_labels.md'
   - Features: 
     - 'Screenshots' : 'features/screenshots.md'
     - 'Headless Rendering' : 'features/headless_rendering.md'

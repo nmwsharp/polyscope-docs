@@ -78,6 +78,19 @@ Set the radius of the nodes and edges in the curve network with `CurveNetwork.se
 To set a variable radius which is different for each node and/or edge in the curve network, see the [variable radius page]([[url.prefix]]/structures/curve_network/variable_radius/).
 
 
+### Index labels
+
+To debug indexing, label the node and edge indices in the scene with `add_node_index_labels()` and `add_edge_index_labels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_curve_network.jpg){ width="450" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```python
+net = ps.register_curve_network("network", nodes, edges)
+net.add_node_index_labels()
+net.add_edge_index_labels(size=1.5, background_color=(0., 0., 0., 0.))
+```
+
 ### Options
 
 Options control the appearance of the curve network. These options can also be passed as keyword arguments to the initial `register_curve_network()`, as noted above.  See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.

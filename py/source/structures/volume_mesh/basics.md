@@ -96,6 +96,19 @@ The locations of the vertices in a mesh can be updated with the member function 
 
 Slice planes have [special functionality]([[url.prefix]]/features/slice_planes/#inspecting-volume-meshes) for volume mesh vertex values---they can _inspect_ quantities on volume meshes and render them on the interior of the volume. See the slice plane documentation for details.
 
+### Index labels
+
+To debug indexing, label the vertex and cell indices in the scene with `add_vertex_index_labels()` and `add_cell_index_labels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_volume_mesh.jpg){ width="300" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```python
+mesh = ps.register_volume_mesh("mesh", verts, tets=tets)
+mesh.add_vertex_index_labels()
+mesh.add_cell_index_labels(size=1.5, background_color=(0., 0., 0., 0.))
+```
+
 ### Options
 
 Options control the appearance of the mesh. These options can also be passed as keyword arguments to the initial `register_volume_mesh()`, as noted above.  See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.

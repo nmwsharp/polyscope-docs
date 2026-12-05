@@ -119,6 +119,18 @@ if pick_result.structure_type_name == "Sparse Volume Grid":
 By default, only cells can be selected, until you have added some data on nodes. You can override this behavior by calling `sparse_volume_grid.mark_nodes_as_used()`, to act as if a node quantity had been added.
 
 
+### Index labels
+
+To debug indexing, label the cell indices in the scene with `add_cell_index_labels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_sparse_volume_grid.jpg){ width="300" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```python
+grid = ps.register_sparse_volume_grid("grid", origin, cell_width, occupied_cells)
+grid.add_cell_index_labels(size=1.5, background_color=(0., 0., 0., 0.))
+```
+
 ### Options
 
 See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.

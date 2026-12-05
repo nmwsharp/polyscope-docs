@@ -126,6 +126,19 @@ struct VolumeMeshPickResult {
 
     Get additional information about a click.
 
+### Index labels
+
+To debug indexing, label the vertex and cell indices in the scene with `addVertexIndexLabels()` and `addCellIndexLabels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_volume_mesh.jpg){ width="300" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```cpp
+polyscope::VolumeMesh* mesh = polyscope::registerTetMesh("mesh", verts, tets);
+mesh->addVertexIndexLabels();
+mesh->addCellIndexLabels()->setSize(1.5f)->setBackgroundColor({0.f, 0.f, 0.f, 0.f});
+```
+
 ### Options
 
 See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.

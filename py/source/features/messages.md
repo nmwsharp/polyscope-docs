@@ -36,8 +36,6 @@ ps.remove_text_label("step label")
 
 ??? func "`#!python add_text_label(text, position, space="screen", anchor=None, color=None, size=None, background_color=None, viewport_index=None, name=None)`"
 
-    ##### add text label
-
     Add a text label with the given `text` at `position`, and return the label. The optional arguments set the properties described below; any which are omitted keep their defaults.
 
     If `name` is given, the label is registered under that name, which must be unique among text labels, and can be used to look the label up later with `get_text_label()`. Otherwise a name is generated, available from `label.get_name()`.
@@ -79,11 +77,15 @@ ps.add_viewport_labels(["before", "after"])
 
 ??? func "`#!python add_viewport_labels(texts, location="top", size=1.3, color=(0,0,0,1), background_color=(1,1,1,.7))`"
 
-    ##### add viewport labels
-
     Add a title label to every viewport, at the top-center (`location="top"`) or bottom-center (`"bottom"`) of each, and return the list of labels. There must be exactly one text per viewport. By default the labels have a semi-transparent background.
 
     The returned labels can be restyled further like any other text label.
+
+### Integer labels
+
+[[% include 'common/integer_label_quantity.md' %]]
+
+Unlike the general text labels above, integer labels are [floating quantities]([[url.prefix]]/structures/floating_quantities/basics/), so they can be added to the scene root or to any structure, and are managed like other quantities.
 
 
 ## Messages
@@ -133,15 +135,11 @@ ps.set_display_message_popups(False)
 ### Messages
 
 ??? func "`#!python info(message)`"
-    
-    ##### info
 
     Simply logs a message to `stdout`.
 
 
 ??? func "`#!python warning(message, detail="")`"
-    
-    ##### warning
 
     Create a warning message, to be displayed the next time the UI gets flow control. 
 
@@ -149,8 +147,6 @@ ps.set_display_message_popups(False)
 
 
 ??? func "`#!python error(message)`"
-
-    ##### error
   
     Generate an error, which is immediately shown in the GUI. After the error dialog is dismissed in the GUI, this function returns.
 
@@ -158,8 +154,6 @@ ps.set_display_message_popups(False)
 ### Options
 
 ??? func "`#!python set_display_message_popups(b)`"
-
-    ##### display message popups
 
     If `True`, warning and error popup dialogs are shown in the UI **and** printed to stdout. If `False`, they are only printed to stdout (assuming `verbosity > 0`).
 

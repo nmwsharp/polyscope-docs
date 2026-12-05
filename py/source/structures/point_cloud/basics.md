@@ -98,6 +98,18 @@ The point render mode setting specifies which style is used:
     There is also a corresponding `get_point_render_mode()`.
 
 
+### Index labels
+
+To debug indexing, label the point indices in the scene with `add_index_labels()`. This is also available in the "Index Labels" submenu in the UI. See [Annotations]([[url.prefix]]/features/messages/#integer-labels) for options.
+
+![index labels]([[url.prefix]]/media/index_labels_point_cloud.jpg){ width="450" style="display: block; margin: 0 auto;" }
+
+**Example:**
+```python
+cloud = ps.register_point_cloud("points", points)
+cloud.add_index_labels(size=0.6)
+```
+
 ### Options
 
 Options control the appearance of the cloud. These options can also be passed as keyword arguments to the initial `register_point_cloud()`, as noted above.  See [structure management]([[url.prefix]]/structures/structure_management/#structure-options) for options common to all structures such as enabling/disabling, transforms, and transparency.
