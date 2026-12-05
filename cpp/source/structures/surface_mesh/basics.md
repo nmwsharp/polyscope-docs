@@ -153,6 +153,7 @@ See [structure management]([[url.prefix]]/structures/structure_management/#struc
 **Parameter** | **Meaning** | **Getter** | **Setter** | **Persistent?**
 --- | --- | --- | --- | ---
 shade smooth | use smooth shading along faces or simple flat faces | `#!cpp bool isSmoothShade()` | `#!cpp setSmoothShade(bool isSmooth)` | [yes]([[url.prefix]]/basics/parameters/#persistent-values)
+shade style | `MeshShadeStyle::Smooth`, `Flat` (one normal per polygon face), or `TriFlat` (one normal per triangle of the triangulation, which differs from `Flat` for non-planar polygons) | `#!cpp MeshShadeStyle getShadeStyle()` | `#!cpp setShadeStyle(MeshShadeStyle val)` | [yes]([[url.prefix]]/basics/parameters/#persistent-values)
 surface color | the color of the mesh | `#!cpp glm::vec3 getSurfaceColor()` | `#!cpp setSurfaceColor(glm::vec3 val)` | [yes]([[url.prefix]]/basics/parameters/#persistent-values)
 edge color | the color of the edges of the mesh | `#!cpp glm::vec3 getEdgeColor()` | `#!cpp setEdgeColor(glm::vec3 val)` | [yes]([[url.prefix]]/basics/parameters/#persistent-values)
 edge width | how thick to draw mesh edges, use `0.` to disable and `1.` for reasonable edges | `#!cpp double getEdgeWidth()` | `#!cpp setEdgeWidth(double val)` | [yes]([[url.prefix]]/basics/parameters/#persistent-values)
