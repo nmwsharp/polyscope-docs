@@ -55,16 +55,6 @@ ps.show()
 
 
 
-### Updating a curve network
-
-The locations of the nodes in a curve network can be updated with the member function `update_node_positions(newPositions)`. All quantities will be preserved. Changing the connectivity or number of nodes/edges is not supported, you will need to register a new curve network (perhaps with the same name to overwrite).
-
-
-??? func "`#!python CurveNetwork.update_node_positions(newPos)`"
-
-    Update the node positions in a curve network structure. `newPos` must be valid input as to initially construct the nodes of the network, with the same number of nodes as the network curently has.
-
-
 ### Adjusting the node and edge radius
 
 Set the radius of the nodes and edges in the curve network with `CurveNetwork.set_radius(newRad)`, or in the constructor. By default, the radius is a [relative value]([[url.prefix]]/basics/parameters/#scaled-values) which gets scaled by the content in the scene, so for example a default of `0.02` will always be a reasonable size no matter what the scale of the content in your scene is. Or, set `relative=False` to set an absolute radius in world units.
@@ -76,6 +66,32 @@ Set the radius of the nodes and edges in the curve network with `CurveNetwork.se
     By default the radius is interpreted as a relative value, setting `relative=False` will treat is as an absolute length in world units.
 
 To set a variable radius which is different for each node and/or edge in the curve network, see the [variable radius page]([[url.prefix]]/structures/curve_network/variable_radius/).
+
+
+### Updates and Animation
+
+An existing curve network can be updated in-place to set new node positions, or even change the number of nodes, edges, and connectivity. When changing counts, you must also update any attached quantities via their `update_data()` function to match the new size before drawing.
+
+Direct GPU updates are also possible by passing [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) directly to these functions (including `"line"`, `"loop"`, and `"segments"` edge presets, which build connectivity on the GPU). Note that edge quantities stay on the GPU, while updating per-node scalar and color quantities incurs a CPU readback.
+
+```python
+ps_net.update_node_positions(moved_nodes) # update positions
+
+ps_net.reserve_curve_network_capacity(500_000, 500_000) # optional, to avoid later allocations
+ps_net.update_curve_network(new_nodes, new_edges)       # can be different number of nodes/edges
+```
+
+??? func "`#!python CurveNetwork.update_node_positions(newPos)`"
+
+    Update node positions in-place while keeping node count and connectivity fixed.
+
+??? func "`#!python CurveNetwork.update_curve_network(nodes, edges)`"
+
+    Update both nodes and edges, allowing node/edge counts and connectivity to change. `edges` may be an `(E, 2)` integer array or one of `"line"`, `"loop"`, or `"segments"`.
+
+??? func "`#!python CurveNetwork.reserve_curve_network_capacity(n_nodes, n_edges)`"
+
+    Pre-allocate capacity for at least `n_nodes` nodes and `n_edges` edges so subsequent updates within that bound do not reallocate.
 
 
 ### Index labels

@@ -121,19 +121,31 @@ These can be called at the root level, like `polyscope::addColorImageQuantity()`
     
     RGB values are interpreted in the range `[0,1]`.
 
-??? func "`#!cpp ColorImageQuantiy* addColorAlphaImageQuantity(std::string name, int width, int height, const T& values_rgba, ImageOrigin imageOrigin)`"
+??? func "`#!cpp ColorAlphaImageQuantity* addColorAlphaImageQuantity(std::string name, int width, int height, const T& values_rgba, ImageOrigin imageOrigin)`"
 
-    Add an image of rgb color values
+    Add an image of rgba color values
 
     - `width` and `height` are dimensions in pixels
     - `values_rgba` is a **flattened** array of rgba values per pixel. The type should be [adaptable]([[url.prefix]]/data_adaptors) to a 4-vector array of `float`s. See the note above about image array layouts.
     - `imageOrigin` is the row origin convention, see above
     
-    RGB values are interpreted in the range `[0,1]`.
+    RGBA values are interpreted in the range `[0,1]`.
 
-By default, alpha values are interpreted to be non-premultiplied. Use  `colorAlphaImage->setIsPremultiplied(true);` to directly pass premultiplied alpha images.
+By default, alpha values are interpreted to be non-premultiplied. Use `colorAlphaImage->setIsPremultiplied(true);` to directly pass premultiplied alpha images.
 
 [[% include 'common/color_quantity.md' %]]
+
+
+---
+## Updating Images
+
+Image pixel values can be updated in-place via `updateData()`, keeping the image resolution fixed; changing resolution is not supported (re-register with the same name instead). `ScalarImageQuantity::values` and `ColorAlphaImageQuantity::colors` also support direct 2D texture [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/). Note that CUDA–OpenGL does not support 3-channel `RGB` textures (`ColorImageQuantity`), so use the 4-channel RGBA `ColorAlphaImageQuantity` (with alpha set to `1.0`) for direct GPU updates.
+
+```cpp
+scalarImage->updateData(newScalarVals);     // must match width * height
+colorImage->updateData(newColorRGB);        // 3-channel RGB
+colorAlphaImage->updateData(newColorRGBA);  // 4-channel RGBA
+```
 
 
 ---

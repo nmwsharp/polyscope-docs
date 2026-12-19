@@ -94,4 +94,13 @@ The texture image data, dimension, and origin conventions are the same as those 
 
 The filter mode can be set as an additional argument to adjust how values are sampled from the texture. `filter_mode='linear'` (default) will smoothly linearly interpolate values, while `filter_mode='nearest'` will use nearest-neighbor sampling, which can be useful for sharp edges and crisp boundaries.
 
+### Updating
+
+Scalar values can be updated in-place via `update_data()`, keeping the element count (or texture dimensions) fixed; changing element counts is not supported on `SurfaceMesh`. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/).
+
+```python
+q = ps_mesh.add_scalar_quantity("my scalar", vals)
+q.update_data(new_vals) # must match element count (or texture shape)
+```
+
 [[% include 'common/scalar_quantity.md' %]]

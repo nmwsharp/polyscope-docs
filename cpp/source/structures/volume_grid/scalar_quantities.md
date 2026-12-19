@@ -100,6 +100,15 @@ Here `i` steps along the x-axis, `j` along the y-axis, and `k` along the z-axis.
     
     - `func` is a function which performs a batch of evaluations of the implicit function. It should have a signature like `void(float* in_pos_ptr, float* out_val_ptr, size_t N)`. The first arg is a length-3N array of positions for queries, and the second is an (already-allocated) length-N output array of floats to write the result to. The last arg is the numbrer of queries `N`.
 
+### Updating
+
+Scalar values can be updated in-place via `updateData()` with a flattened X-fastest array; grid dimensions are fixed once registered. If isosurface visualization is enabled on a node scalar quantity, the isosurface is re-extracted automatically on the next draw. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->values`.
+
+```cpp
+auto* q = psGrid->addNodeScalarQuantity("my scalar", vals);
+q->updateData(newVals); // must match fixed grid dimensions
+```
+
 [[% include 'common/scalar_quantity.md' %]]
 
 ### Visualizing Isosurfaces

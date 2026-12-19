@@ -91,6 +91,24 @@ If your array is instead indexed as `values[k,j,i]` (z first), transpose it with
 
     This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.
 
+### Updating
+
+Scalar values can be updated in-place via `update_data()` or `update_data_zyx()`; grid dimensions are fixed once registered. If isosurface visualization is enabled on a node scalar quantity, the isosurface is re-extracted automatically on the next draw.
+
+```python
+q = ps_grid.add_scalar_quantity("my scalar", vals, defined_on='nodes')
+q.update_data(new_vals)        # (dimX, dimY, dimZ) layout
+q.update_data_zyx(new_vals_zyx) # (dimZ, dimY, dimX) layout (zero-copy GPU)
+```
+
+??? func "`#!python VolumeGridScalarQuantity.update_data(values)`"
+
+    Update grid scalar values in-place from a `(dimX, dimY, dimZ)` array (matching `add_scalar_quantity()`). Accepts NumPy-like arrays or CUDA arrays, though CUDA arrays incur a host transpose copy—use `update_data_zyx()` below for direct zero-copy GPU updates.
+
+??? func "`#!python VolumeGridScalarQuantity.update_data_zyx(values)`"
+
+    Update grid scalar values in-place from a `(dimZ, dimY, dimX)` array (X-fastest C-contiguous layout, matching OpenGL 3D textures). Avoids transposing on CPU and enables direct [CUDA 3D texture interop]([[url.prefix]]/features/direct_gpu_updates/) for `float32` GPU arrays.
+
 [[% include 'common/scalar_quantity.md' %]]
 
 ### Visualizing Isosurfaces

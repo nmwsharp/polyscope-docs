@@ -125,7 +125,7 @@ Once you have code executing per-frame, you can issue Polyscope commands on each
 
 The simplest approach is to just re-call structure-registration or quantity-adder functions with the updated data. Adding new structures/quantities with the same name will replace any existing ones, they will even [inherit any options which have been set]([[url.prefix]]/basics/parameters/#persistent-values). This should be fast enough for small-medium sized data at interactive rates.
 
-Additionally, some structures have special more-efficient functions which update the structure in-place, if you are not changing the number of elements (e.g. [`SurfaceMesh.update_vertex_positions()`]([[url.prefix]]/structures/surface_mesh/basics/#updating-a-mesh)). Currently, if you are changing the number of elements (number of points in a point cloud, or number of vertices or connectivity of a mesh), you have no choice but to register a whole new structure.
+Additionally, structures and quantities provide fast in-place update functions (`update_vertex_positions()`, `update_points()`, `update_mesh()`, `quantity.update_data()`, etc.)—including changing element counts on dynamic structures like `PointCloud`, `CurveNetwork`, `SimpleTriangleMesh`, and `SparseVolumeGrid`. See the **Updates and Animation** section on each structure's page, or [Direct GPU Updates]([[url.prefix]]/features/direct_gpu_updates/) for direct on-GPU CUDA updates.
 
 **Example:** A typical basic setup for playing time-series data
 

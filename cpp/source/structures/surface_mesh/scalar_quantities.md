@@ -123,4 +123,13 @@ The `FilterMode` can be set to adjust how values are sampled from the texture. `
     - `FilterMode::Nearest` for sharp nearest-neighbor sampling
 
 
+### Updating
+
+Scalar values can be updated in-place via `updateData()`, keeping the element count (or texture dimensions) fixed; changing element counts is not supported on `SurfaceMesh`. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->values`.
+
+```cpp
+auto* q = psMesh->addVertexScalarQuantity("my scalar", vals);
+q->updateData(newVals); // must match element count (or texture size)
+```
+
 [[% include 'common/scalar_quantity.md' %]]

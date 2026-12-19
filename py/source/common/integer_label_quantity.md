@@ -21,3 +21,15 @@ mesh.add_vertex_index_labels()
     - `background_color` RGBA color of the box behind each number (alpha 0 for none)
     - `size` multiplier on the default UI font size
     - `enabled` whether the labels are shown
+
+### Updating
+
+Explicit integer label quantities support in-place updates from NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/), including changing the number of labels. Index label quantities automatically track updates to their parent structure's element positions and count.
+
+```python
+q.update_positions(moved_positions) # fixed label count
+q.update_values(new_values)         # fixed label count
+
+q.reserve_capacity(500_000)         # optional, to avoid later allocations
+q.update_data(new_positions, new_values) # can be a different number of labels
+```

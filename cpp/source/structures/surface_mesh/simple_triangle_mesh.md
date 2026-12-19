@@ -2,7 +2,9 @@
 
 `SimpleTriangleMesh` is an alternate minimal-and-efficient structure for displaying triangle meshes. It only supports pure triangle meshes and a limited set of quantities and other features, but it is higher-performance and supports more general updates (including changing the _number_ of vertices and faces without creating a new mesh).
 
-The [Surface Mesh]([[url.prefix]]/structures/surface_mesh/basics/) structure is the primary way to display surface meshes in Polyscope for almost all use cases, and has a much larger feature set. Only use `SimpleTriangleMesh` if you particularly need fast performance, large meshes, or dynamic updates.
+!!! note "Use SurfaceMesh by default"
+
+    The [Surface Mesh]([[url.prefix]]/structures/surface_mesh/basics/) structure is the primary way to display surface meshes in Polyscope for almost all use cases, and has a much larger feature set. Only use `SimpleTriangleMesh` if you particularly need fast performance, large meshes, or dynamic updates.
 
 
 **Example:**
@@ -44,9 +46,18 @@ polyscope::show();
 As with all structures, there are also `getSimpleTriangleMesh("name")`, `hasSimpleTriangleMesh("name")`, and `removeSimpleTriangleMesh("name")`.
 
 
-## Updating
+## Updates and Animation
 
-The `SimpleTriangleMesh` structure supports a wider range of updates than the standard `SurfaceMesh`, and all updates are faster.  In particular, it is possible to change the number of vertices and faces on an existing `SimpleTriangleMesh`, and update any quantities accordingly.
+The `SimpleTriangleMesh` structure supports a wider range of updates than the standard `SurfaceMesh`, and all updates are faster. In particular, you can update vertex positions in-place, or change the number of vertices and faces on an existing mesh. When changing vertex or face counts, you must also update any attached quantities via their `updateData()` function to match the new mesh size before drawing.
+
+Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through the `mesh->vertices` and `mesh->faces` buffer members.
+
+```cpp
+mesh->updateVertexPositions(movedVerts); // update positions
+
+mesh->reserveMeshCapacity(500000, 1000000); // optional, to avoid later allocations
+mesh->updateMesh(newVerts, newFaces);       // can be different number of vertices/faces
+```
 
 ??? func "`#!cpp void SimpleTriangleMesh::updateVertexPositions(const V& newPositions)`"
 
@@ -68,9 +79,6 @@ The `SimpleTriangleMesh` structure supports a wider range of updates than the st
     Pre-allocate buffer capacity for at least `nVerts` vertices and `nFaces` faces. Subsequent calls to `updateMesh()` that stay within this capacity will not trigger any memory reallocation.
 
     Even naively calling `updateMesh()` each time will not _always_ trigger a reallocation, since the internal buffers use amortized doubling. However, if you know the maximum size of your mesh in advance, calling `reserveMeshCapacity()` can guarantee that no reallocations will occur during updates, which can improve performance and avoid stutters.
-
-
-<!-- TODO document on-device GPU updates here -->
 
 ## Selection / Picking
 
@@ -166,7 +174,12 @@ mesh->addFaceScalarQuantity("my face scalar", fScalar);
 
 ### Updating Scalar Data
 
-Scalar quantity values can be updated in-place without removing and re-adding the quantity. If the mesh size was changed via `updateMesh()`, `updateData()` should be called with a new data array of the updated length.
+Scalar values can be updated in-place via `updateData()`, including changing the number of values to match a resized mesh after `updateMesh()`. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->values`.
+
+```cpp
+q->reserveCapacity(500000); // optional, to avoid later allocations
+q->updateData(newValues);   // number of values may change if mesh size changes
+```
 
 ??? func "`#!cpp void SimpleTriangleMeshVertexScalarQuantity::updateData(const T& newValues)`"
 
@@ -218,7 +231,12 @@ mesh->addFaceColorQuantity("my face color", fColor);
 
 ### Updating Color Data
 
-Color quantity values can be updated in-place without removing and re-adding the quantity. If the mesh size was changed via `updateMesh()`, `updateData()` should be called with a new data array of the updated length.
+Color values can be updated in-place via `updateData()`, including changing the number of values to match a resized mesh after `updateMesh()`. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->colors`.
+
+```cpp
+qv->reserveCapacity(500000); // optional, to avoid later allocations
+qv->updateData(newColors);   // number of values may change if mesh size changes
+```
 
 ??? func "`#!cpp void SimpleTriangleMeshVertexColorQuantity::updateData(const T& newValues)`"
 

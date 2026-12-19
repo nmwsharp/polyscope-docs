@@ -37,4 +37,14 @@ polyscope::show();
     Note: the inner vector type of the input _must_ be 3D dimensional, or you risk compiler errors, segfaults, or worse. If you want to add 2D vectors (usually to a 2D curve network), `addEdgeVectorQuantity2D` exists with the same signature. See [2D data]([[url.prefix]]/features/2D_data).
 
 
+### Updating
+
+Vector values can be updated in-place via `updateData()` (or `updateData2D()` for 2D vectors), including changing the number of values to match a resized curve network. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->vectors`.
+
+```cpp
+auto* q = psNet->addNodeVectorQuantity("my vecs", vecs);
+q->reserveCapacity(500000); // optional, to avoid later allocations
+q->updateData(newVecs);     // can be a different number of nodes/edges
+```
+
 [[% include 'common/vector_quantity.md' %]]

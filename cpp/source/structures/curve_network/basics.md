@@ -72,6 +72,45 @@ polyscope::show();
 
     Note: the inner vector type of the `points` input _must_ be 3D dimensional, or you risk compiler errors, segfaults, or worse. If you want to register a 2D curve network, `registerCurveNetworkLoop2D` exists with the same signature. See [2D data]([[url.prefix]]/features/2D_data).
 
+### Adjusting the node and edge radius
+
+Set the radius of the nodes and edges in the curve network with `CurveNetwork::setRadius(newRad)`. By default, the radius is a [relative value]([[url.prefix]]/basics/parameters/#scaled-values) which gets scaled by the content in the scene, so for example a default of `0.02` will always be a reasonable size no matter what the scale of the content in your scene is. Or, set `isRelative=false` to set an absolute radius in world units.
+
+??? func "`#!cpp void CurveNetwork::setRadius(double newVal, bool isRelative=true)`"
+
+    Update the radius for the nodes and edges in the curve network.
+
+    By default the radius is interpreted as a relative value, setting `isRelative=false` will treat is as an absolute length in world units.
+
+To set a variable radius which is different for each node and/or edge in the curve network, see the [variable radius page]([[url.prefix]]/structures/curve_network/variable_radius/).
+
+
+### Updates and Animation
+
+An existing curve network can be updated in-place to set new node positions, or even change the number of nodes, edges, and connectivity. When changing counts, you must also update any attached quantities via their `updateData()` function to match the new size before drawing.
+
+Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through the `net->nodePositions` and `net->edgeInds` buffer members. Note that edge quantities stay on the GPU, while updating per-node scalar and color quantities incurs a CPU readback.
+
+```cpp
+psNet->updateNodePositions(movedNodes); // update positions
+
+psNet->reserveCurveNetworkCapacity(500000, 500000); // optional, to avoid later allocations
+psNet->updateCurveNetwork(newNodes, newEdges);      // can be different number of nodes/edges
+```
+
+??? func "`#!cpp void CurveNetwork::updateNodePositions(const V& newPositions)`"
+
+    Update node positions in-place while keeping node count and connectivity fixed. `updateNodePositions2D` exists with the same signature (see [2D data]([[url.prefix]]/features/2D_data)).
+
+??? func "`#!cpp void CurveNetwork::updateCurveNetwork(const P& nodes, const E& edges)`"
+
+    Update both nodes and edges, allowing node/edge counts and connectivity to change. Also available as `updateCurveNetworkLine(nodes)`, `updateCurveNetworkLoop(nodes)`, `updateCurveNetworkSegments(nodes)` (and `2D` variants). When updating `nodePositions` directly on the GPU, `setEdgesLine()`, `setEdgesLoop()`, and `setEdgesSegments()` build the corresponding edge connectivity on-device.
+
+??? func "`#!cpp void CurveNetwork::reserveCurveNetworkCapacity(size_t nNodes, size_t nEdges)`"
+
+    Pre-allocate capacity for at least `nNodes` nodes and `nEdges` edges so subsequent updates within that bound do not reallocate.
+
+
 ### Selection / Picking
 
 "Picking" refers to selecting and inspecting elements by clicking on the object in the scene.  As with other structures, you can call `interpretPickResult()` to get additional info about a click. See [the overview of Selection / Picking]([[url.prefix]]/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene) for general information.
@@ -87,31 +126,6 @@ struct CurveNetworkPickResult {
 ??? func "`#!cpp CurveNetworkPickResult CurveNetwork::interpretPickResult(PickResult result)`"
 
     Get additional information about a click.
-
-### Updating a curve network
-
-The locations of the nodes in a curve network can be updated with the member function `updateNodePositions(newPositions)`. All quantities will be preserved. Changing the connectivity or number of nodes/edges is not supported, you will need to register a new curve network (perhaps with the same name to overwrite).
-
-
-??? func "`#!cpp void CurveNetwork::updateNodePositions(const V& newPositions)`"
-
-    Update the node positions in a curve network structure.
-
-    - `newPositions` is the vector array of 3D node locations. The type should be [adaptable]([[url.prefix]]/data_adaptors) to an array of `float`-valued 3-vectors.  The length must be equal to the current number of nodes.
-
-    Note: `updatePointPositions2D` exists with the same signature. See [2D data]([[url.prefix]]/features/2D_data).
-
-### Adjusting the node and edge radius
-
-Set the radius of the nodes and edges in the curve network with `CurveNetwork::setRadius(newRad)`. By default, the radius is a [relative value]([[url.prefix]]/basics/parameters/#scaled-values) which gets scaled by the content in the scene, so for example a default of `0.02` will always be a reasonable size no matter what the scale of the content in your scene is. Or, set `isRelative=false` to set an absolute radius in world units.
-
-??? func "`#!cpp void CurveNetwork::setRadius(double newVal, bool isRelative=true)`"
-
-    Update the radius for the nodes and edges in the curve network.
-
-    By default the radius is interpreted as a relative value, setting `isRelative=false` will treat is as an absolute length in world units.
-
-To set a variable radius which is different for each node and/or edge in the curve network, see the [variable radius page]([[url.prefix]]/structures/curve_network/variable_radius/).
 
 
 ### Index labels

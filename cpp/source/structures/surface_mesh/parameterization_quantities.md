@@ -89,4 +89,13 @@ Additionally, the seams of a parameterization can be visualized as a [curve netw
     - `structureName` the name of the new curve network structure. If left as the empty string (default) a name will be generated.
 
 
+## Updating
+
+Coordinates can be updated in-place via `updateCoords()`, keeping the vertex/corner count fixed; changing element counts is not supported on `SurfaceMesh`. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->coords`.
+
+```cpp
+auto* q = psMesh->addVertexParameterizationQuantity("my param", coords);
+q->updateCoords(newCoords); // must match vertex/corner count
+```
+
 [[% include 'common/parameterization_quantity.md' %]]

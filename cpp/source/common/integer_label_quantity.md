@@ -21,3 +21,15 @@ mesh->addVertexIndexLabels();
     - `setBackgroundColor(glm::vec4)` RGBA color of the box behind each number (alpha 0 for none)
     - `setSize(float)` multiplier on the default UI font size
     - `setEnabled(bool)` whether the labels are shown
+
+### Updating
+
+Explicit integer label quantities support in-place updates, including changing the number of labels. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->positions` and `q->values`. Index label quantities (`IndexLabelQuantity`) automatically track updates to their parent structure's element positions and count.
+
+```cpp
+q->updatePositions(movedPositions); // fixed label count
+q->updateValues(newValues);         // fixed label count
+
+q->reserveCapacity(500000);         // optional, to avoid later allocations
+q->updateData(newPositions, newValues); // can be a different number of labels
+```

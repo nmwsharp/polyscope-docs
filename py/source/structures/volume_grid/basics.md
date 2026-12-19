@@ -72,6 +72,18 @@ ps.show()
 
 [Slice planes]([[url.prefix]]/features/slice_planes) are particularly useful for inspecting the internal structure of a volume grid, as shown in the demo video at the top. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.
 
+
+### Updates and Animation
+
+Grid dimensions and bounds are fixed once registered, but scalar quantities on the grid can be updated in-place via `update_data()` or `update_data_zyx()`. Active isosurfaces refresh automatically when node scalars change. See [Scalar Quantities](../scalar_quantities/#updating).
+
+Direct GPU updates are also possible by passing [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) directly to `update_data_zyx()` (or `update_data()`). Note that grid cube rendering stays on the GPU, while marching-cubes isosurface extraction runs on the CPU via a 3D texture readback.
+
+```python
+scalar_q.update_data(new_values)        # (dimX, dimY, dimZ) layout
+scalar_q.update_data_zyx(new_vals_zyx)  # (dimZ, dimY, dimX) layout (zero-copy GPU)
+```
+
 ### Picking
 
 "Picking" refers to selecting and inspecting elements by clicking on the object in the scene. Picking volume grid elements works a little differently from other structures. For most structures, each click selects an element of the structure. However for volume grids, clicking on the structure once initiates picking, then the UI continuously displays data for the location under your mouse cursor. You can always deselect the volume grid elements by clicking somewhere off the grid.

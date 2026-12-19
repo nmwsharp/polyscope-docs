@@ -48,22 +48,6 @@ ps.show()
 
 As with all structures, there is also `get_point_cloud("name")`, `has_point_cloud("name")`, and `remove_point_cloud("name")`.
 
-### Updating a point cloud
-
-The locations of the points in a point cloud can be updated with the member function `update_point_positions(newPositions)`. All quantities will be preserved. Changing the _number_ of points in the cloud is not supported, you will need to register a new cloud (perhaps with the same name to overwrite this one).
-
-
-Example: update positions (continued from above)
-```python
-new_pos = np.random.rand(100, 3)
-ps_cloud.update_point_positions(new_pos)
-ps.show()
-```
-
-??? func "`#!python PointCloud.update_point_positions(newPos)`"
-
-    Update the point positions in a point cloud structure. `newPos` must be valid input as to initially construct a point cloud, with the same number of points.
-
 
 ### Adjusting the point radius
 
@@ -96,6 +80,32 @@ The point render mode setting specifies which style is used:
     As usual, this can also be set as a keyword argument when the point cloud is registered, like `#!python register_point_cloud('my points', data, point_render_mode='quad')`.
 
     There is also a corresponding `get_point_render_mode()`.
+
+
+### Updates and Animation
+
+An existing point cloud structure can be updated in-place to set new point positions, or even change the number of points. When changing the point count, you must also update any attached quantities via their `update_data()` function to match the new point cloud size before drawing.
+
+Direct GPU updates are also possible by passing [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) directly to these functions.
+
+```python
+ps_cloud.update_point_positions(moved_points) # update positions
+
+ps_cloud.reserve_point_capacity(500_000) # optional, to avoid later allocations
+ps_cloud.update_points(new_points)       # can be different number of points
+```
+
+??? func "`#!python PointCloud.update_point_positions(newPos)`"
+
+    Update the point positions in-place, keeping the point count fixed.
+
+??? func "`#!python PointCloud.update_points(points)`"
+
+    Update the point positions, allowing the number of points to grow, shrink, or become empty. Buffers use amortized doubling internally; call `reserve_point_capacity()` beforehand to avoid reallocations.
+
+??? func "`#!python PointCloud.reserve_point_capacity(n)`"
+
+    Pre-allocate capacity for at least `n` points so subsequent `update_points()` calls within that bound do not reallocate.
 
 
 ### Index labels

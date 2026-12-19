@@ -219,6 +219,17 @@ ps.add_raw_color_alpha_render_image_quantity("render_img3", depths, color_alphas
 By default, alpha values are interpreted to be non-premultiplied. Use `is_premultiplied=True` to directly pass premultiplied alpha images.
 
 ---
+## Updating Render Images
+
+All render image quantities support fixed-resolution in-place updates via `update_buffers(...)` with the same buffer arguments used at creation (pass `normal_values=None` to leave normals unchanged), and color/scalar variants also support `update_data(...)` to update just the color or scalar image; changing resolution is not supported. Passing `float32` CUDA tensors uses direct 2D texture [GPU interop]([[url.prefix]]/features/direct_gpu_updates/) for 1-channel (`depths`, `values`) and 4-channel (`RawColorAlphaRenderImageQuantity.colors`) buffers. Note that CUDA–OpenGL does not support 3-channel `RGB` textures directly (normals or 3-channel RGB colors fall back via a host copy)—use the 4-channel RGBA `RawColorAlphaRenderImageQuantity` (with alpha set to `1.0`) for direct zero-copy GPU raw-color updates.
+
+```python
+depth_img.update_buffers(new_depths, new_normals)
+color_img.update_buffers(new_depths, new_normals, new_colors)
+color_img.update_data(new_colors) # update color image only
+```
+
+---
 ## Render Image Options
 
 These options are common to all render images

@@ -83,4 +83,13 @@ The filter mode can be set as an additional argument to adjust how values are sa
 
     
     
+### Updating
+
+Color values can be updated in-place via `update_data()`, keeping the element count (or texture dimensions) fixed; changing element counts is not supported on `SurfaceMesh`. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) (3-channel RGB color textures fall back via a host copy).
+
+```python
+q = ps_mesh.add_color_quantity("my colors", colors)
+q.update_data(new_colors) # must match element count (or texture shape)
+```
+
 [[% include 'common/color_quantity.md' %]]

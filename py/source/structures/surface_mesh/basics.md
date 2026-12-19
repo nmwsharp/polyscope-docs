@@ -57,37 +57,6 @@ Surface meshes are registered with Polyscope by passing the location of each ver
     The default ordering is probably the same as yours for data on **vertices, faces, and corners**. However, data on **edges and halfedges** is much more likely to require setting an ordering.
 
 
-## Updating a mesh
-
-The locations of the vertices in a mesh can be updated with the member function `update_vertex_positions(newPositions)`. All quantities will be preserved. Changing the connectivity or element counts in a mesh is not supported, you will need to register a new mesh (perhaps with the same name to overwrite).
-
-??? func "`#!python SurfaceMesh.update_vertex_positions(newPos)`"
-
-    Update the vertex positions in a surface mesh structure. `newPos` must be valid input as to initially construct the vertex positions, with the same number of vertices.
-
-
-!!! note "SimpleTriangleMesh is made for speed"
-
-    Updating a `SurfaceMesh` is already pretty efficient, and for small-medium sized meshes you can even do it every frame. Even re-registering a new mesh from scratch each frame is probably faster than you'd think.
-
-    However, if you are working with large meshes and just want to put triangles on the screen as efficiently as possible, check out the alternate [`SimpleTriangleMesh`]([[url.prefix]]/structures/surface_mesh/simple_triangle_mesh) structure. It has a limited feature set, but is more performant and supports faster updates to both vertex positions and face connectivity, as well as on-device GPU updates without a CPU round-trip.
-
-
-## Picking and Selection
-
-"Picking" refers to selecting and inspecting elements by clicking on the object in the scene.  [See the section on picking for more info]([[url.prefix]]/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene).
-
-Additional information about a pick which hits a mesh can be retrieved from the `PickResult.structure_data` dictionary field.
-
-
-We can also set which mesh elements are selectable (for instance, to make only vertices be returned from pick queries). This option can be set programmatically as `SurfaceMesh.set_selection_mode(newMode)`, or from the UI. The available selection modes are:
-
-- `"auto"`: Vertices and faces can always be selected. Edges, corners, halfedges can only be selected once they are in-use by some quantity. You can manually call `SurfaceMesh.mark_edges_as_used()`, to act as if edges are in use and make them pickable, etc. The same goes for `SurfaceMesh.mark_corners_as_used()` and `SurfaceMesh.mark_halfedges_as_used()`. If you mark edges or halfedges as used, you much also set their element ordering as described in the [indexing conventions](../indexing_convention/).
-
-- `"vertices_only"`: Only vertices can be selected
-
-- `"faces_only"`: Only faces can be selected
-
 ## Back face policies
 
 The faces of a mesh are implicitly given an outward orientation by the order in which the vertices are listed. The standard convention, which Polyscope respects, is that a counter-clockwise ordering of vertices defines the "outward" direction. Faces which are viewed from behind are referred to as _back faces_; they can arise when a surface is viewed from the inside, or if a mesh is not properly oriented. Polyscope offers several options for how back faces are displayed.
@@ -116,6 +85,45 @@ The choice of these policies can be set as an option for each surface mesh struc
     Set the color to be used for custom back face coloring as a 3-tuple of floats on [0,1]. Has no effect unless the back face policy is `custom`.
 
     There is also a corresponding `get_back_face_color()`.
+
+
+## Updates and Animation
+
+The locations of the vertices in a mesh can be updated in-place with `update_vertex_positions(newPositions)`. All quantities are preserved and can be updated via their `update_data()` function. Changing connectivity or element counts is not supported on `SurfaceMesh`—use [`SimpleTriangleMesh`]([[url.prefix]]/structures/surface_mesh/simple_triangle_mesh) for dynamic topology, or re-register with the same name.
+
+Direct GPU updates are also possible by passing [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) directly to this function. Note that flat shading, face normals, and face centers stay on the GPU, while smooth shading and tangent-space vectors incur a CPU readback of vertex positions.
+
+```python
+ps_mesh.update_vertex_positions(new_vertices)
+scalar_q.update_data(new_values)
+```
+
+??? func "`#!python SurfaceMesh.update_vertex_positions(newPos)`"
+
+    Update the vertex positions in a surface mesh structure. `newPos` must be valid input as to initially construct the vertex positions, with the same number of vertices.
+
+
+!!! note "SimpleTriangleMesh is made for speed"
+
+    Updating a `SurfaceMesh` is already pretty efficient, and for small-medium sized meshes you can even do it every frame. Even re-registering a new mesh from scratch each frame is probably faster than you'd think.
+
+    However, if you are working with large meshes and just want to put triangles on the screen as efficiently as possible, check out the alternate [`SimpleTriangleMesh`]([[url.prefix]]/structures/surface_mesh/simple_triangle_mesh) structure. It has a limited feature set, but is more performant and supports faster updates to both vertex positions and face connectivity, as well as on-device GPU updates without a CPU round-trip.
+
+
+## Picking and Selection
+
+"Picking" refers to selecting and inspecting elements by clicking on the object in the scene.  [See the section on picking for more info]([[url.prefix]]/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene).
+
+Additional information about a pick which hits a mesh can be retrieved from the `PickResult.structure_data` dictionary field.
+
+
+We can also set which mesh elements are selectable (for instance, to make only vertices be returned from pick queries). This option can be set programmatically as `SurfaceMesh.set_selection_mode(newMode)`, or from the UI. The available selection modes are:
+
+- `"auto"`: Vertices and faces can always be selected. Edges, corners, halfedges can only be selected once they are in-use by some quantity. You can manually call `SurfaceMesh.mark_edges_as_used()`, to act as if edges are in use and make them pickable, etc. The same goes for `SurfaceMesh.mark_corners_as_used()` and `SurfaceMesh.mark_halfedges_as_used()`. If you mark edges or halfedges as used, you much also set their element ordering as described in the [indexing conventions](../indexing_convention/).
+
+- `"vertices_only"`: Only vertices can be selected
+
+- `"faces_only"`: Only faces can be selected
 
 
 ## Index labels

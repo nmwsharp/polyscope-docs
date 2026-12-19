@@ -50,4 +50,13 @@ polyscope::show();
 Slice planes have [special functionality]([[url.prefix]]/features/slice_planes/#inspecting-volume-meshes) for volume mesh vertex values---they can _inspect_ quantities on volume meshes and render them on the interior of the volume. See the slice plane documentation for details.
 
 
+### Updating
+
+Scalar values can be updated in-place via `updateData()`, keeping the vertex/cell count fixed; changing element counts is not supported on `VolumeMesh`. Active level-sets and inspecting slice planes refresh automatically. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->values`.
+
+```cpp
+auto* q = psMesh->addVertexScalarQuantity("my scalar", vals);
+q->updateData(newVals); // must match element count
+```
+
 [[% include 'common/scalar_quantity.md' %]]

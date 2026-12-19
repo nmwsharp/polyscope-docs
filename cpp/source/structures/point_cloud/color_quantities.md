@@ -22,4 +22,14 @@ polyscope::getPointCloud(pointCloudName)->addColorQuantity("random color", randC
     RGB values are interpreted in the range `[0,1]`.
 
 
+### Updating
+
+Color values can be updated in-place via `updateData()`, including changing the number of values to match a resized point cloud. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->colors`.
+
+```cpp
+auto* q = psCloud->addColorQuantity("my colors", colors);
+q->reserveCapacity(500000); // optional, to avoid later allocations
+q->updateData(newColors);   // can be a different number of points
+```
+
 [[% include 'common/color_quantity.md' %]]

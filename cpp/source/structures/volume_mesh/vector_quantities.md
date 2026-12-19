@@ -49,4 +49,13 @@ polyscope::show();
     Note: the inner vector type of the input _must_ be 3D dimensional, or you risk compiler errors, segfaults, or worse.
 
 
+### Updating
+
+Vector values can be updated in-place via `updateData()`, keeping the vertex/cell count fixed; changing element counts is not supported on `VolumeMesh`. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->vectors`.
+
+```cpp
+auto* q = psMesh->addVertexVectorQuantity("my vecs", vecs);
+q->updateData(newVecs); // must match element count
+```
+
 [[% include 'common/vector_quantity.md' %]]

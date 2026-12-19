@@ -55,3 +55,19 @@ polyscope::show();
     - `name` the name of the quantity
     - `nodeIndices` an array of `glm::ivec3` node grid indices. The type should be [adaptable]([[url.prefix]]/data_adaptors) to an array of `glm::ivec3`.
     - `nodeColors` an array of RGB colors, one per entry in `nodeIndices`. The type should be [adaptable]([[url.prefix]]/data_adaptors) to an array of `glm::vec3`. Colors are RGB floats in `[0, 1]`.
+
+### Updating
+
+Color values can be updated in-place via `updateData()`, including changing the number of values to match updated occupied cells. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->colors`.
+
+```cpp
+// Cell color
+cellQ->reserveCapacity(500000);   // optional, to avoid later allocations
+cellQ->updateData(newCellColors); // can be a different number of cells
+
+// Node color
+nodeQ->updateData(newNodeInds, newNodeColors); // arbitrary order
+nodeQ->updateData(canonicalNodeColors);        // canonical node order (psGrid->getCanonicalNodeInds())
+```
+
+[[% include 'common/color_quantity.md' %]]

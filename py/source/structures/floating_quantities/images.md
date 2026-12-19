@@ -113,6 +113,18 @@ By default, alpha values are interpreted to be non-premultiplied. Use the keywor
 
 
 ---
+## Updating Images
+
+Image pixel values can be updated in-place via `update_data()`, keeping the image resolution fixed; changing resolution is not supported (re-register with the same name instead). Passing `float32` CUDA tensors to `ScalarImageQuantity` or `ColorAlphaImageQuantity` uses direct 2D texture [GPU interop]([[url.prefix]]/features/direct_gpu_updates/). Note that CUDA–OpenGL does not support 3-channel `RGB` textures directly (so `ColorImageQuantity` falls back via a host copy)—use the 4-channel RGBA `ColorAlphaImageQuantity` (with alpha set to `1.0`) for direct zero-copy GPU updates.
+
+```python
+scalar_img.update_data(new_scalars)     # (H, W)
+color_img.update_data(new_colors_rgb)   # (H, W, 3)
+alpha_img.update_data(new_colors_rgba)  # (H, W, 4)
+```
+
+
+---
 ## Image Options
 
 These options are common to all images

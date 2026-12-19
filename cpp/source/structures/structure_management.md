@@ -90,9 +90,11 @@ If no longer needed, structures can be removed by name or by pointer. Removing a
 
 ## Quantities
 
-Quantities, like scalar functions, color fields, vector fields, and more, can be associated with structures. See the available options for each kind of structure.
+Quantities, like scalar functions, color fields, vector fields, and more, can be associated with structures. Every `add*Quantity()` method returns a pointer to the created quantity, which can be used to update values in-place (e.g. `q->updateData(...)`) or adjust options (`q->setEnabled(...)`, `q->setColorMap(...)`, etc.). Quantities can also be looked up or removed by name.
 
-Quantities can be removed from a structure by name.
+??? func "`#!cpp Quantity* Structure::getQuantity(std::string name)`"
+
+    Get a pointer to an existing quantity on the structure by name (or `nullptr` if absent). Use `Structure::getFloatingQuantity(name)` for floating quantities.
 
 ??? func "`#!cpp void Structure::removeQuantity(std::string name, bool errorIfAbsent = false)`"
 

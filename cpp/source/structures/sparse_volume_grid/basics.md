@@ -83,6 +83,27 @@ psGrid->setWireframeColor(glm::vec3{1.f, 0.f, 0.f});
 
 As shown in the video above, [slice planes]([[url.prefix]]/features/slice_planes) are useful for inspecting the structure of a sparse volume grid. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.
 
+
+### Updates and Animation
+
+The set of occupied cells in an existing sparse volume grid can be updated in-place to add, remove, or relocate cells. When the occupied cells change, you must also update any attached quantities via their `updateData()` function to match the new grid before drawing.
+
+Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through the `grid->cellIndices` buffer member (which recomputes `cellPositions` on the GPU). Note that if any per-node quantities or indices are used, updating occupied cells triggers a CPU readback.
+
+```cpp
+psGrid->reserveCellCapacity(500000);   // optional, to avoid later allocations
+psGrid->updateOccupiedCells(newCells); // can be different number of cells
+cellScalarQ->updateData(newValues);    // update attached quantities to match
+```
+
+??? func "`#!cpp void SparseVolumeGrid::updateOccupiedCells(const T& newOccupiedCells)`"
+
+    Replace the list of occupied cell `(i, j, k)` integer indices; the cell count may change. Buffers use amortized doubling internally.
+
+??? func "`#!cpp void SparseVolumeGrid::reserveCellCapacity(size_t newCapacity)`"
+
+    Pre-allocate capacity for at least `newCapacity` occupied cells so subsequent `updateOccupiedCells()` calls within that bound do not reallocate.
+
 ### Picking
 
 "Picking" refers to selecting and inspecting elements by clicking on the object in the scene. Picking sparse volume grid elements works similarly to other structures, see [the overview of Selection / Picking]([[url.prefix]]/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene) for general information.

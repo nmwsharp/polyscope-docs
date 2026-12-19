@@ -2,7 +2,9 @@
 
 `SimpleTriangleMesh` is an alternate minimal-and-efficient structure for displaying triangle meshes. It only supports pure triangle meshes and a limited set of quantities and other features, but it is higher-performance and supports more general updates (including changing the _number_ of vertices and faces without creating a new mesh).
 
-The [Surface Mesh]([[url.prefix]]/structures/surface_mesh/basics/) structure is the primary way to display surface meshes in Polyscope for almost all use cases, and has a much larger feature set. Only use `SimpleTriangleMesh` if you particularly need fast performance, large meshes, or dynamic updates.
+!!! note "Use SurfaceMesh by default"
+
+    The [Surface Mesh]([[url.prefix]]/structures/surface_mesh/basics/) structure is the primary way to display surface meshes in Polyscope for almost all use cases, and has a much larger feature set. Only use `SimpleTriangleMesh` if you particularly need fast performance, large meshes, or dynamic updates.
 
 
 **Example:**
@@ -41,9 +43,18 @@ ps.show()
 As with all structures, there are also `get_simple_triangle_mesh(name)`, `has_simple_triangle_mesh(name)`, and `remove_simple_triangle_mesh(name)`.
 
 
-## Updating
+## Updates and Animation
 
-`SimpleTriangleMesh` supports a wider range of updates than the standard `SurfaceMesh`. In particular, it is possible to change the number of vertices and faces on an existing structure without re-registering it.
+`SimpleTriangleMesh` supports a wider range of updates than the standard `SurfaceMesh`, and all updates are faster. In particular, you can update vertex positions in-place, or change the number of vertices and faces on an existing mesh. When changing vertex or face counts, you must also update any attached quantities via their `update_data()` function to match the new mesh size before drawing.
+
+Direct GPU updates are also possible by passing [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) directly to these functions.
+
+```python
+ps_mesh.update_vertex_positions(moved_verts) # update positions
+
+ps_mesh.reserve_mesh_capacity(500_000, 1_000_000) # optional, to avoid later allocations
+ps_mesh.update_mesh(new_verts, new_faces)         # can be different number of vertices/faces
+```
 
 ??? func "`#!python SimpleTriangleMesh.update_vertex_positions(newPositions)`"
 
@@ -144,7 +155,12 @@ ps_mesh.add_scalar_quantity("face scalar", vals_f, defined_on="faces")
 
 ### Updating Scalar Data
 
-Scalar quantity values can be updated in-place without removing and re-adding the quantity. If the mesh size was changed via `update_mesh()`, `update_data()` should be called with a new data array of the updated length.
+Scalar values can be updated in-place via `update_data()`, including changing the number of values to match a resized mesh after `update_mesh()`. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/).
+
+```python
+q.reserve_capacity(500_000) # optional, to avoid later allocations
+q.update_data(new_vals)     # number of values may change if mesh size changes
+```
 
 ??? func "`#!python SimpleTriangleMeshVertexScalarQuantity.update_data(values)`"
 
@@ -188,7 +204,12 @@ ps_mesh.add_color_quantity("face color", cols_f, defined_on="faces")
 
 ### Updating Color Data
 
-Color quantity values can be updated in-place without removing and re-adding the quantity. If the mesh size was changed via `update_mesh()`, `update_data()` should be called with a new data array of the updated length.
+Color values can be updated in-place via `update_data()`, including changing the number of values to match a resized mesh after `update_mesh()`. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/).
+
+```python
+q.reserve_capacity(500_000) # optional, to avoid later allocations
+q.update_data(new_colors)   # number of values may change if mesh size changes
+```
 
 ??? func "`#!python SimpleTriangleMeshVertexColorQuantity.update_data(values)`"
 
