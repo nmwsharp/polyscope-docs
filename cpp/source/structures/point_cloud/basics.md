@@ -44,19 +44,6 @@ polyscope::show()
 
 As with all structures, there is also `getPointCloud("name")`, `hasPointCloud("name")`, and `removePointCloud("name")`.
 
-### Updating a point cloud
-
-The locations of the points in a point cloud can be updated with the member function `updatePointPositions(newPositions)`. All quantities will be preserved. Changing the _number_ of points in the cloud is not supported, you will need to register a new cloud (perhaps with the same name to overwrite this one).
-
-
-??? func "`#!cpp void PointCloud::updatePointPositions(const V& newPositions)`"
-
-    Update the point positions in a point cloud structure.
-
-    - `newPositions` is the vector array of 3D point locations. The type should be [adaptable]([[url.prefix]]/data_adaptors) to an array of `float`-valued 3-vectors.  The length must be equal to the current number of points.
-
-    Note: `updatePointPositions2D` exists with the same signature. See [2D data]([[url.prefix]]/features/2D_data).
-
 
 ### Adjusting the point radius
 
@@ -70,20 +57,6 @@ Set the radius of the points with `PointCloud::setPointRadius(newRad)`. By defau
 
 To set a variable radius which is different for each point in the point cloud, see the [variable radius page]([[url.prefix]]/structures/point_cloud/variable_radius/).
 
-
-### Selection / Picking
-
-"Picking" refers to selecting and inspecting elements by clicking on the object in the scene.  As with other structures, you can call `interpretPickResult()` to get additional info about a click. See [the overview of Selection / Picking]([[url.prefix]]/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene) for general information.
-
-```cpp
-struct PointCloudPickResult {
-  int64_t index; // index of the clicked point
-};
-```
-
-??? func "`#!cpp PointCloudPickResult PointCloud::interpretPickResult(PickResult result)`"
-
-    Get additional information about a click.
 
 ### Point render mode
 
@@ -101,6 +74,47 @@ The `PointRenderMode` specifies which style is used:
     Set the the rendering method used to draw each point. One of `PointRenderMode::Sphere` (default) or `PointRenderMode::Quad`.
 
     There is also a corresponding `getPointRenderMode()`.
+
+
+### Updates and Animation
+
+An existing point cloud structure can be updated in-place to set new point positions, or even change the number of points. When changing the point count, you must also update any attached quantities via their `updateData()` function to match the new point cloud size before drawing.
+
+Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through the `cloud->points` buffer member.
+
+```cpp
+psCloud->updatePointPositions(movedPoints); // update position
+
+psCloud->reservePointCapacity(500000); // optional, to avoid later allocations
+psCloud->updatePoints(newPoints);      // can be different number of points
+```
+
+??? func "`#!cpp void PointCloud::updatePointPositions(const V& newPositions)`"
+
+    Update the point positions in-place, keeping the point count fixed. `updatePointPositions2D` exists with the same signature (see [2D data]([[url.prefix]]/features/2D_data)).
+
+??? func "`#!cpp void PointCloud::updatePoints(const V& newPositions)`"
+
+    Update the point positions, allowing the number of points to grow, shrink, or become empty. Buffers use amortized doubling internally; call `reservePointCapacity()` beforehand to avoid reallocations. `updatePoints2D` exists with the same signature.
+
+??? func "`#!cpp void PointCloud::reservePointCapacity(size_t newCapacity)`"
+
+    Pre-allocate capacity for at least `newCapacity` points so subsequent `updatePoints()` calls within that bound do not reallocate.
+
+
+### Selection / Picking
+
+"Picking" refers to selecting and inspecting elements by clicking on the object in the scene.  As with other structures, you can call `interpretPickResult()` to get additional info about a click. See [the overview of Selection / Picking]([[url.prefix]]/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene) for general information.
+
+```cpp
+struct PointCloudPickResult {
+  int64_t index; // index of the clicked point
+};
+```
+
+??? func "`#!cpp PointCloudPickResult PointCloud::interpretPickResult(PickResult result)`"
+
+    Get additional information about a click.
 
 
 ### Index labels

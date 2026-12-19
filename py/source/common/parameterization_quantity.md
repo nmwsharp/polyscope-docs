@@ -1,3 +1,7 @@
+## Parameterization Quantity Options
+
+These options and behaviors are available for all types of parameterization quantities on any structure.
+
 ### Styles
 
 Several styles are available for how a parameterization is displayed. 
@@ -16,7 +20,7 @@ The `coords_type` options determines how parameter coordinates are interpreted f
  - `unit`: UV coords are assumed to lie on the `[0,1]` interval
  - `world`: UV coords are assumed to be scaled like the world-space positions of the mesh
 
-### Parameterization Quantity Options
+### Options
 
 When adding a parameterization quantity, the following keyword options can be set. These are available for all kinds of parameterization quantities on all structures.
 

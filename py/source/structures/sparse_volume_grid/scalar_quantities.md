@@ -71,4 +71,18 @@ ps.show()
 
     This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.
 
+### Updating
+
+Scalar values can be updated in-place via `update_data()`, including changing the number of values to match updated occupied cells. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/).
+
+```python
+# Cell scalar
+cell_q.reserve_capacity(500_000) # optional, to avoid later allocations
+cell_q.update_data(new_cell_vals) # can be a different number of cells
+
+# Node scalar
+node_q.update_data(new_node_vals, node_indices=new_node_inds) # arbitrary order
+node_q.update_data(canonical_node_vals)                       # canonical node order (ps_grid.get_canonical_node_inds())
+```
+
 [[% include 'common/scalar_quantity.md' %]]

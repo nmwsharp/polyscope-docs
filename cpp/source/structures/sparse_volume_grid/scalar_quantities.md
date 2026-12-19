@@ -58,5 +58,18 @@ polyscope::show();
     - `nodeValues` a flat array of scalar values, one per entry in `nodeIndices`. The type should be [adaptable]([[url.prefix]]/data_adaptors) to a `float` scalar array.
     - `type` the [data type](#scalar-quantity-options) of the scalar (standard, symmetric, magnitude, etc.)
 
+### Updating
+
+Scalar values can be updated in-place via `updateData()`, including changing the number of values to match updated occupied cells. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->values`.
+
+```cpp
+// Cell scalar
+cellQ->reserveCapacity(500000); // optional, to avoid later allocations
+cellQ->updateData(newCellVals); // can be a different number of cells
+
+// Node scalar
+nodeQ->updateData(newNodeInds, newNodeVals); // arbitrary order
+nodeQ->updateData(canonicalNodeVals);        // canonical node order (psGrid->getCanonicalNodeInds())
+```
 
 [[% include 'common/scalar_quantity.md' %]]

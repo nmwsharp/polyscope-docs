@@ -102,4 +102,20 @@ _One forms_ are tangent vector-like quantities represented as integrated scalars
 
     Remember, before passing edge-valued data, be sure your [indexing convention](../indexing_convention) matches what Polyscope expects.
 
+### Updating
+
+Vector values can be updated in-place via `updateData()` (or `updateData2D()` for 2D ambient vectors).
+For tangent vectors, `updateData()` updates the 2D vector components and `updateTangentBasis(newBasisX, newBasisY)` updates the tangent frame; for one-forms, `updateData(newValues)` (or `updateData(newValues, newOrientations)`) updates the edge values.
+Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->vectors`, `q->tangentVectors`, `q->tangentBasisX`, and `q->tangentBasisY`.
+
+
+```cpp
+auto* q = psMesh->addVertexVectorQuantity("my vecs", vecs);
+q->updateData(newVecs); // must match element count
+
+// For tangent vectors, basis directions can also be updated:
+qTangent->updateData(newTangentVecs);
+qTangent->updateTangentBasis(newBasisX, newBasisY);
+```
+
 [[% include 'common/vector_quantity.md' %]]

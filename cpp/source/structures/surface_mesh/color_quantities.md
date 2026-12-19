@@ -87,4 +87,13 @@ The `FilterMode` can be set to adjust how values are sampled from the texture. `
     - `FilterMode::Nearest` for sharp nearest-neighbor sampling
 
 
+### Updating
+
+Color values can be updated in-place via `updateData()`, keeping the element count (or texture dimensions) fixed; changing element counts is not supported on `SurfaceMesh`. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->colors` for vertex/face colors (3-channel RGB color textures are not supported for direct CUDA 2D texture interop).
+
+```cpp
+auto* q = psMesh->addVertexColorQuantity("my colors", colors);
+q->updateData(newColors); // must match element count (or texture size)
+```
+
 [[% include 'common/color_quantity.md' %]]

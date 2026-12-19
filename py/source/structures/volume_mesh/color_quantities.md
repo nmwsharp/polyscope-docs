@@ -32,4 +32,13 @@ ps.show()
     This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.
 
     
+### Updating
+
+Color values can be updated in-place via `update_data()`, keeping the vertex/cell count fixed; changing element counts is not supported on `VolumeMesh`. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/).
+
+```python
+q = ps_vol.add_color_quantity("my colors", colors)
+q.update_data(new_colors) # must match element count
+```
+
 [[% include 'common/color_quantity.md' %]]

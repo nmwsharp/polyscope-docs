@@ -81,4 +81,13 @@ Additionally, the seams of a parameterization can be visualized as a [curve netw
     
     - `create_curve_network_from_seams` is the **string** name of the the curve network quantity that will be created. Passing `""` generates a default fname
 
+## Updating
+
+Coordinates can be updated in-place via `update_data()`, keeping the vertex/corner count fixed; changing element counts is not supported on `SurfaceMesh`. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/).
+
+```python
+q = ps_mesh.add_parameterization_quantity("my param", coords)
+q.update_data(new_coords) # must match vertex/corner count
+```
+
 [[% include 'common/parameterization_quantity.md' %]]

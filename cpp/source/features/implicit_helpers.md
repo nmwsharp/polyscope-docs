@@ -21,7 +21,7 @@ Polyscope can directly render images of an isosurface of an implicit function in
 
     There is a long history of highly efficient real-time implicit shaders and ray marchers in computer graphics. **Polyscope's built-in implicit ray marching renderer is not _fast_, and it never will be!** It should be viewed as a debugging tool, not a real-time renderer. Its design fundamentally prioritizes ease-of-use over speed; for instance even if your function is defined on the GPU, Polyscope will perform many expensive CPU round-trips to render it, doing multiple evaluations of the given implicit function.
 
-    If you want real-time implicit rendering, you will need to perform that rendering outside of Polyscope. However, the resulting renders can still be added to Polyscope as a [Render Image]([[url.prefix]]/structures/floating_quantities/render_images) to take advantage of Polyscope's functionality. You can even use direct GPU interop (beta feature!) to do so with minimal realtime overhead.
+    If you want real-time implicit rendering, you will need to perform that rendering outside of Polyscope. However, the resulting renders can still be added to Polyscope as a [Render Image]([[url.prefix]]/structures/floating_quantities/render_images) to take advantage of Polyscope's functionality. You can even use [direct GPU interop]([[url.prefix]]/features/direct_gpu_updates/) to do so with minimal realtime overhead.
 
 
 **Example:**

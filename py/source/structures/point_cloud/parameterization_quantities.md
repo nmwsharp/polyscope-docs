@@ -17,5 +17,15 @@ Typically parameterizations are used on meshes (which is also supported in Polys
     
 
 
+## Updating
+
+Coordinates can be updated in-place via `update_data()`, including changing the number of values to match a resized point cloud. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/).
+
+```python
+q = ps_cloud.add_parameterization_quantity("my param", coords)
+q.reserve_capacity(500_000) # optional, to avoid later allocations
+q.update_data(new_coords)   # can be a different number of points
+```
+
 [[% include 'common/parameterization_quantity.md' %]]
 

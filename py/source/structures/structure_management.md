@@ -80,10 +80,11 @@ ps.remove_all_structures()
 
 ## Quantities
 
-Quantities, like scalar functions, color fields, vector fields, and more, can be associated with structures. See the available options for each kind of structure.
+Quantities, like scalar functions, color fields, vector fields, and more, can be associated with structures. Every `add_*_quantity()` method returns a quantity handle object that can be used to update values in-place (e.g. `q.update_data(...)`), adjust options (`q.set_enabled(...)`, `q.set_color_map(...)`, etc.), or remove it (`q.remove()`). Quantities can also be looked up or removed by name.
 
-Quantities can be removed from a structure by name.
+??? func "`#!python Structure.get_quantity(name)`"
 
+    Get a handle to an existing quantity on the structure by name. See also `Structure.has_quantity(name)`.
 
 ??? func "`#!python Structure.remove_quantity(name, error_if_absent=False)`"
 

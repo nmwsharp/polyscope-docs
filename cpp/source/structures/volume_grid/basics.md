@@ -71,6 +71,17 @@ polyscope::show();
 
 [Slice planes]([[url.prefix]]/features/slice_planes) are particularly useful for inspecting the internal structure of a volume grid, as shown in the demo video at the top. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.
 
+
+### Updates and Animation
+
+Grid dimensions and bounds are fixed once registered, but scalar quantities on the grid can be updated in-place via their `updateData()` function. Active isosurfaces refresh automatically when node scalars change. See [Scalar Quantities](../scalar_quantities/#updating).
+
+Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through each scalar quantity's `values` buffer member. Note that grid cube rendering stays on the GPU, while marching-cubes isosurface extraction runs on the CPU via a 3D texture readback.
+
+```cpp
+scalarQ->updateData(newValues);
+```
+
 ### Picking
 
 "Picking" refers to selecting and inspecting elements by clicking on the object in the scene.  See [the overview of Selection / Picking]([[url.prefix]]/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene) for general information. 

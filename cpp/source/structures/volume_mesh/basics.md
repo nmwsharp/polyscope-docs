@@ -93,23 +93,29 @@ Volume meshes are registered with Polyscope by passing the location of each vert
     Unlike other structures, 2D volume meshes are not supported; they don't make much sense (see [2D data]([[url.prefix]]/features/2D_data)).
 
 
-### Updating a mesh
+### Slice planes
 
-The locations of the vertices in a mesh can be updated with the member function `updateVertexPositions(newPositions)`. All quantities will be preserved. Changing the connectivity or element counts in a mesh is not supported, you will need to register a new mesh (perhaps with the same name to overwrite).
+[Slice planes]([[url.prefix]]/features/slice_planes) are particularly useful for inspecting the internal structure of a volume mesh, as shown in the demo video at the top. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.
 
+Slice planes have [special functionality]([[url.prefix]]/features/slice_planes/#inspecting-volume-meshes) for volume mesh vertex values---they can _inspect_ quantities on volume meshes and render them on the interior of the volume. See the slice plane documentation for details.
+
+
+### Updates and Animation
+
+The locations of the vertices in a volume mesh can be updated in-place with `updateVertexPositions(newPositions)`. All quantities, active level-sets, and inspecting slice planes refresh automatically. Changing connectivity or element counts is not supported; re-register with the same name if topology changes.
+
+Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through the `mesh->vertexPositions` buffer member. Note that standard rendering stays on the GPU, while active level-sets and inspecting slice planes incur a CPU readback.
+
+```cpp
+psMesh->updateVertexPositions(newPositions);
+scalarQ->updateData(newValues);
+```
 
 ??? func "`#!cpp void VolumeMesh::updateVertexPositions(const V& newPositions)`"
 
     Update the vertex positions in a volume mesh structure.
 
     - `newPositions` is the vector array of 3D vertex locations. The type should be [adaptable]([[url.prefix]]/data_adaptors) to an array of `float`-valued 3-vectors.  The length must be equal to the current number of vertices.
-
-
-### Slice planes
-
-[Slice planes]([[url.prefix]]/features/slice_planes) are particularly useful for inspecting the internal structure of a volume mesh, as shown in the demo video at the top. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.
-
-Slice planes have [special functionality]([[url.prefix]]/features/slice_planes/#inspecting-volume-meshes) for volume mesh vertex values---they can _inspect_ quantities on volume meshes and render them on the interior of the volume. See the slice plane documentation for details.
 
 ### Selection / Picking
 

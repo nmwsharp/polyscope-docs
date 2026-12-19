@@ -25,4 +25,14 @@ Typically parameterizations are used on meshes (which is also supported in Polys
     - `type` the default interpretation of the coordinate scale, see below
 
 
+## Updating
+
+Coordinates can be updated in-place via `updateCoords()`, including changing the number of values to match a resized point cloud. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->coords`.
+
+```cpp
+auto* q = psCloud->addParameterizationQuantity("my param", coords);
+q->reserveCapacity(500000); // optional, to avoid later allocations
+q->updateCoords(newCoords); // can be a different number of points
+```
+
 [[% include 'common/parameterization_quantity.md' %]]

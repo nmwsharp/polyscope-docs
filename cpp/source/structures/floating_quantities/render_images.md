@@ -221,6 +221,17 @@ polyscope::show(3);
 By default, alpha values are interpreted to be non-premultiplied. Use  `rawColorAlphaRenderImage->setIsPremultiplied(true);` to directly pass premultiplied alpha images.
 
 ---
+## Updating Render Images
+
+All render image quantities support fixed-resolution in-place updates via `updateBuffers(...)` with the same buffer arguments used at creation; changing resolution is not supported (re-register with the same name instead). Pass an empty normal vector to leave normals unchanged. For on-device updates, `depths`, `ScalarRenderImageQuantity::values`, and `RawColorAlphaRenderImageQuantity::colors` support direct 2D texture [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/). Note that CUDA–OpenGL does not support 3-channel `RGB` textures (normals or 3-channel RGB colors), so use the 4-channel RGBA `RawColorAlphaRenderImageQuantity` (with alpha set to `1.0`) for direct GPU raw-color updates.
+
+```cpp
+depthImg->updateBuffers(newDepths, newNormals);
+colorImg->updateBuffers(newDepths, newNormals, newColors);
+rawColorImg->updateBuffers(newDepths, newColors);
+```
+
+---
 ## Render Image Options
 
 These options are common to all render images

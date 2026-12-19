@@ -52,10 +52,44 @@ Surface meshes are registered with Polyscope by passing the location of each ver
     The default ordering is probably the same as yours for data on **vertices, faces, and corners**. However, data on **edges and halfedges** is much more likely to require setting an ordering.
 
 
-## Updating a mesh
+## Back face policies
 
-The locations of the vertices in a mesh can be updated with the member function `updateVertexPositions(newPositions)`. All quantities will be preserved. Changing the connectivity or element counts in a mesh is not supported, you will need to register a new mesh (perhaps with the same name to overwrite).
+The faces of a mesh are implicitly given an outward orientation by the order in which the vertices are listed. The standard convention, which Polyscope respects, is that a counter-clockwise ordering of vertices defines the "outward" direction. Faces which are viewed from behind are referred to as _back faces_; they can arise when a surface is viewed from the inside, or if a mesh is not properly oriented. Polyscope offers several options for how back faces are displayed.
 
+![backface policies diagram](../../media/backface_diagram.png)
+
+- `BackFacePolicy::Identical` all faces are always rendered identically, whether viewed from the front or back
+- `BackFacePolicy::Different` back faces are shaded slightly darker, so they can be distinguished (this is the default)
+- `BackFacePolicy::Custom` back faces are shaded with a configurable color
+- `BackFacePolicy::Cull` back faces are culled, and not rendered at all
+
+The choice of these policies can be set as an option for each surface mesh structure, either in the GUI via `[Options] -> [Back Face Policy]` or programmatically with the function below.
+
+??? func "`#!cpp SurfaceMesh* SurfaceMesh::setBackFacePolicy(BackFacePolicy newPolicy)`"
+
+    Set the policy for rendering oppositely-oriented back faces.
+
+    - `newPolicy` is an enum giving the new policy, one of `BackFacePolicy::Identical`, `BackFacePolicy::Different`, `BackFacePolicy::Custom`, or `BackFacePolicy::Cull` as described above
+
+    There is also a corresponding `getBackFacePolicy()`.
+
+??? func "`#!cpp SurfaceMesh* SurfaceMesh::setBackFaceColor(glm::vec3 val)`"
+
+    Set the color to be used for custom back face coloring. Has no effect unless the back face policy is `BackFacePolicy::Custom`.
+
+    There is also a corresponding `getBackFaceColor()`.
+
+
+## Updates and Animation
+
+The locations of the vertices in a mesh can be updated in-place with `updateVertexPositions(newPositions)`. All quantities are preserved and can be updated via their `updateData()` function. Changing connectivity or element counts is not supported on `SurfaceMesh`--for dynamic topology, either re-register a new `SurfaceMesh` with the same name, or use [`SimpleTriangleMesh`]([[url.prefix]]/structures/surface_mesh/simple_triangle_mesh) instead.
+
+Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through the `mesh->vertexPositions` buffer member. Note that flat shading, face normals, and face centers stay on the GPU, while smooth shading and tangent-space vectors incur a CPU readback of vertex positions.
+
+```cpp
+psMesh->updateVertexPositions(newPositions);
+scalarQ->updateData(newValues);
+```
 
 ??? func "`#!cpp void SurfaceMesh::updateVertexPositions(const V& newPositions)`"
 
@@ -71,6 +105,7 @@ The locations of the vertices in a mesh can be updated with the member function 
     Updating a `SurfaceMesh` is already pretty efficient, and for small-medium sized meshes you can even do it every frame. Even re-registering a new mesh from scratch each frame is probably faster than you'd think.
 
     However, if you are working with large meshes and just want to put triangles on the screen as efficiently as possible, check out the alternate [`SimpleTriangleMesh`]([[url.prefix]]/structures/surface_mesh/simple_triangle_mesh) structure. It has a limited feature set, but is more performant and supports faster updates to both vertex positions and face connectivity, as well as on-device GPU updates without a CPU round-trip.
+
 
 ## Selection / Picking
 
@@ -103,35 +138,6 @@ We can also set which mesh elements are selectable (for instance, to make only v
 - `MeshSelectionMode::VerticesOnly`: Only vertices can be selected
 
 - `MeshSelectionMode::FacesOnly`: Only faces can be selected
-
-
-
-## Back face policies
-
-The faces of a mesh are implicitly given an outward orientation by the order in which the vertices are listed. The standard convention, which Polyscope respects, is that a counter-clockwise ordering of vertices defines the "outward" direction. Faces which are viewed from behind are referred to as _back faces_; they can arise when a surface is viewed from the inside, or if a mesh is not properly oriented. Polyscope offers several options for how back faces are displayed.
-
-![backface policies diagram](../../media/backface_diagram.png)
-
-- `BackFacePolicy::Identical` all faces are always rendered identically, whether viewed from the front or back
-- `BackFacePolicy::Different` back faces are shaded slightly darker, so they can be distinguished (this is the default)
-- `BackFacePolicy::Custom` back faces are shaded with a configurable color
-- `BackFacePolicy::Cull` back faces are culled, and not rendered at all
-
-The choice of these policies can be set as an option for each surface mesh structure, either in the GUI via `[Options] -> [Back Face Policy]` or programmatically with the function below.
-
-??? func "`#!cpp SurfaceMesh* SurfaceMesh::setBackFacePolicy(BackFacePolicy newPolicy)`"
-
-    Set the policy for rendering oppositely-oriented back faces.
-
-    - `newPolicy` is an enum giving the new policy, one of `BackFacePolicy::Identical`, `BackFacePolicy::Different`, `BackFacePolicy::Custom`, or `BackFacePolicy::Cull` as described above
-
-    There is also a corresponding `getBackFacePolicy()`.
-
-??? func "`#!cpp SurfaceMesh* SurfaceMesh::setBackFaceColor(glm::vec3 val)`"
-
-    Set the color to be used for custom back face coloring. Has no effect unless the back face policy is `BackFacePolicy::Custom`.
-
-    There is also a corresponding `getBackFaceColor()`.
 
 ## Index labels
 

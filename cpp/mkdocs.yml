@@ -128,7 +128,6 @@ nav:
       - 'Integer Labels' : 'structures/floating_quantities/integer_labels.md'
   - Features: 
     - 'Screenshots' : 'features/screenshots.md'
-    - 'Headless Rendering' : 'features/headless_rendering.md'
     - 'Parameters' : 'basics/parameters.md'
     - 'Annotations and Messages' : 'features/messages.md'
     - 'Materials' : 'features/materials.md'
@@ -139,8 +138,11 @@ nav:
     - '2D Data' : 'features/2D_data.md'
     - 'Groups' : 'features/groups.md'
     - 'Implicit Helpers' : 'features/implicit_helpers.md'
+  - Advanced: 
+    - 'Headless Rendering' : 'features/headless_rendering.md'
+    - 'Direct GPU Updates' : 'features/direct_gpu_updates.md'
   - Integrations: 
-      - 'Geometry Central' : 'integrations/geometry_central/index.md'
-      - 'libIGL' : 'integrations/libIGL/index.md'
-      - 'DGtal' : 'integrations/DGtal/index.md'
-      - 'openMesh' : 'integrations/openMesh/index.md'
+    - 'Geometry Central' : 'integrations/geometry_central/index.md'
+    - 'libIGL' : 'integrations/libIGL/index.md'
+    - 'DGtal' : 'integrations/DGtal/index.md'
+    - 'openMesh' : 'integrations/openMesh/index.md'

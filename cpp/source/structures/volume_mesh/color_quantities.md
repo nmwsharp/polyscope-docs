@@ -41,4 +41,13 @@ polyscope::show();
     RGB values are interpreted in the range `[0,1]`.
 
 
+### Updating
+
+Color values can be updated in-place via `updateData()`, keeping the vertex/cell count fixed; changing element counts is not supported on `VolumeMesh`. Direct on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/) on `q->colors`.
+
+```cpp
+auto* q = psMesh->addVertexColorQuantity("my colors", colors);
+q->updateData(newColors); // must match element count
+```
+
 [[% include 'common/color_quantity.md' %]]

@@ -68,3 +68,19 @@ ps.show()
     - `node_indices` an `(N, 3)` integer numpy array of node grid indices, required when `defined_on='nodes'`
 
     This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.
+
+### Updating
+
+Color values can be updated in-place via `update_data()`, including changing the number of values to match updated occupied cells. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/).
+
+```python
+# Cell color
+cell_q.reserve_capacity(500_000)    # optional, to avoid later allocations
+cell_q.update_data(new_cell_colors) # can be a different number of cells
+
+# Node color
+node_q.update_data(new_node_colors, node_indices=new_node_inds) # arbitrary order
+node_q.update_data(canonical_node_colors)                       # canonical node order (ps_grid.get_canonical_node_inds())
+```
+
+[[% include 'common/color_quantity.md' %]]

@@ -77,4 +77,17 @@ _One forms_ are tangent vector-like quantities represented as integrated scalars
     This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.
    
 
+### Updating
+
+Vector values can be updated in-place via `update_data()`, keeping the element count fixed; changing element counts is not supported on `SurfaceMesh`. For tangent vectors, `update_data()` updates the 2D vector components and `update_tangent_basis(basis_x, basis_y)` updates the tangent frame; for one-forms, `update_data(values)` (or `update_data(values, orientations=...)`) updates the edge values. Accepts NumPy-like arrays or [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) (for ambient and tangent vectors/bases).
+
+```python
+q = ps_mesh.add_vector_quantity("my vecs", vecs)
+q.update_data(new_vecs) # must match element count
+
+# For tangent vectors, basis directions can also be updated:
+q_tangent.update_data(new_tangent_vecs)
+q_tangent.update_tangent_basis(new_basis_x, new_basis_y)
+```
+
 [[% include 'common/vector_quantity.md' %]]
