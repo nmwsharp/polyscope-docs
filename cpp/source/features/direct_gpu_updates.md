@@ -66,6 +66,7 @@ while (!polyscope::windowRequestsClose()) {
 
     Mapping a CUDA–OpenGL resource incurs a constant synchronization overhead of roughly **0.1–1.0 ms** per buffer on typical machines. Direct GPU updates are therefore most worthwhile for a handful of large buffers (e.g., dense point clouds, meshes, or full-resolution images), rather than hundreds of tiny structures.
 
+- **Platform support**: CUDA–OpenGL interop requires OpenGL to run on the NVIDIA driver (native Linux or native Windows). It is not supported under WSL2 (where OpenGL runs via Mesa D3D12) or on headless Mesa software contexts.
 - **Keeping quantities in sync**: If you resize a dynamic structure's buffer on-device, also update any attached quantity buffers to the new count before drawing.
 - **Texture formats**: 2D and 3D texture interop supports 1-, 2-, and 4-channel float formats (`R32F`, `RGBA32F`), covering `ScalarImageQuantity`, `ColorAlphaImageQuantity`, render-image `depths` / `values` / raw-RGBA `colors`, `SurfaceMesh` scalar textures, and `VolumeGrid` scalars. CUDA–OpenGL does _not_ support 3-channel `RGB32F` textures directly (such as `ColorImageQuantity`, `SurfaceMesh` color textures, or render-image normals/RGB)—for direct GPU color image updates, use the 4-channel RGBA variants (`ColorAlphaImageQuantity` or `RawColorAlphaRenderImageQuantity`, with alpha set to `1.0`) instead.
 - A few structures place additional requirements for on-GPU updates, or incur CPU round-trips for certain features:
