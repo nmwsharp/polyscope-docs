@@ -89,13 +89,14 @@ To set a variable radius which is different for each node and/or edge in the cur
 
 An existing curve network can be updated in-place to set new node positions, or even change the number of nodes, edges, and connectivity. When changing counts, you must also update any attached quantities via their `updateData()` function to match the new size before drawing.
 
-Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through the `net->nodePositions` and `net->edgeInds` buffer members. Note that edge quantities stay on the GPU, while updating per-node scalar and color quantities incurs a CPU readback.
+Low-level direct buffer access and on-GPU updates are also possible via [CUDA interop]([[url.prefix]]/features/direct_gpu_updates/), through the `net->nodePositions` and `net->edgeInds` buffer members. If updating `nodePositions` directly on the GPU for a preset line/loop/segments network, call `setEdgesLine()`, `setEdgesLoop()`, or `setEdgesSegments()` afterward to rebuild connectivity on the GPU. Note that node quantities stay on the GPU, while updating edge scalar and color quantities incurs a CPU readback.
 
 ```cpp
 psNet->updateNodePositions(movedNodes); // update positions
 
 psNet->reserveCurveNetworkCapacity(500000, 500000); // optional, to avoid later allocations
 psNet->updateCurveNetwork(newNodes, newEdges);      // can be different number of nodes/edges
+psNet->updateCurveNetworkLine(newNodes);            // or Line / Loop / Segments presets
 ```
 
 ??? func "`#!cpp void CurveNetwork::updateNodePositions(const V& newPositions)`"

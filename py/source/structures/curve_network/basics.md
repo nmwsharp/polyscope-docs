@@ -72,13 +72,14 @@ To set a variable radius which is different for each node and/or edge in the cur
 
 An existing curve network can be updated in-place to set new node positions, or even change the number of nodes, edges, and connectivity. When changing counts, you must also update any attached quantities via their `update_data()` function to match the new size before drawing.
 
-Direct GPU updates are also possible by passing [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) directly to these functions (including `"line"`, `"loop"`, and `"segments"` edge presets, which build connectivity on the GPU). Note that edge quantities stay on the GPU, while updating per-node scalar and color quantities incurs a CPU readback.
+Direct GPU updates are also possible by passing [CUDA-resident GPU arrays]([[url.prefix]]/features/direct_gpu_updates/) directly to these functions (including `"line"`, `"loop"`, and `"segments"` edge presets, which build connectivity on the GPU). Note that node quantities stay on the GPU, while updating edge scalar and color quantities incurs a CPU readback.
 
 ```python
 ps_net.update_node_positions(moved_nodes) # update positions
 
 ps_net.reserve_curve_network_capacity(500_000, 500_000) # optional, to avoid later allocations
 ps_net.update_curve_network(new_nodes, new_edges)       # can be different number of nodes/edges
+ps_net.update_curve_network(new_nodes, "line")          # or use "line", "loop", "segments" presets
 ```
 
 ??? func "`#!python CurveNetwork.update_node_positions(newPos)`"
