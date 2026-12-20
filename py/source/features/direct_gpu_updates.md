@@ -50,8 +50,8 @@ while not ps.window_requests_close():
 - A few structures place additional requirements for on-GPU updates, or incur CPU round-trips for certain features:
     - **SurfaceMesh**: Updating vertex count or connectivity is not supported, only vertex positions. Use [`SimpleTriangleMesh`]([[url.prefix]]/structures/surface_mesh/simple_triangle_mesh/) instead for updates to connectivity.
     - **SurfaceMesh**: Flat shading, face normals, and face centers stay on GPU, but smooth shading (`vertexNormals`) and tangent-space vector quantities read back vertex positions to CPU.
-    - **CurveNetwork**: Passing `"line"`, `"loop"`, or `"segments"` to `update_curve_network()` generates edges directly on the GPU. Updating per-node scalar/color quantities incurs a host readback (edge quantities stay on GPU).
+    - **CurveNetwork**: Updating edge scalar/color quantities triggers a readback to the CPU.
     - **VolumeMesh**: Updating vertex count or connectivity is not supported, only vertex positions.
     - **VolumeMesh**: Standard rendering stays on GPU, but active level-sets and inspecting slice planes read back vertex positions / vertex quantities to CPU.
-    - **VolumeGrid**: OpenGL 3D textures expect `(dimZ, dimY, dimX)` C-contiguous layout—use `VolumeGridScalarQuantity.update_data_zyx()` for direct on-device updates. Isosurface extraction (marching cubes) runs on CPU and reads back the 3D texture.
+    - **VolumeGrid**: OpenGL 3D textures expect `(dimZ, dimY, dimX)` C-contiguous layout—use `VolumeGridScalarQuantity.update_data_zyx()` for direct on-device updates. Grid cube rendering stays on GPU, but isosurface extraction (marching cubes) runs on CPU and reads back the 3D texture.
     - **SparseVolumeGrid**: If any per-node quantities or indices are used, occupied-cell updates trigger a readback to the CPU.

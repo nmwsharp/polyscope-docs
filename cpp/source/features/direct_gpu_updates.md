@@ -71,7 +71,7 @@ while (!polyscope::windowRequestsClose()) {
 - A few structures place additional requirements for on-GPU updates, or incur CPU round-trips for certain features:
     - **SurfaceMesh**: Updating vertex count or connectivity is not supported, only vertex positions. Use [`SimpleTriangleMesh`]([[url.prefix]]/structures/surface_mesh/simple_triangle_mesh/) instead for updates to connectivity.
     - **SurfaceMesh**: Flat shading, face normals, and face centers stay on GPU, but smooth shading (`vertexNormals`) and tangent-space vector quantities read back `vertexPositions` to CPU.
-    - **CurveNetwork**: Updating per-node scalar/color quantities incurs a host readback (edge quantities stay on GPU).
+    - **CurveNetwork**: Updating edge scalar/color quantities triggers a readback to the CPU.
     - **CurveNetwork**: If using helper edge presets like the line/loop constructors, after updating `nodePositions` on-device you should call `setEdgesLine()`, `setEdgesLoop()`, or `setEdgesSegments()` to rebuild preset connectivity on the GPU. 
     - **VolumeMesh**: Updating vertex count or connectivity is not supported, only vertex positions.
     - **VolumeMesh**: Standard rendering stays on GPU, but active level-sets and inspecting slice planes read back `vertexPositions` / vertex quantities to CPU.
