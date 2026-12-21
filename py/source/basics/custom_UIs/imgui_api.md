@@ -16,10 +16,10 @@ NewFrame() -> None
 EndFrame() -> None
 Render() -> None
 GetDrawData() -> ImDrawData
-CreateContext(shared_font_atlas: ImFontAtlas | None = None) -> typing_extensions.CapsuleType
-DestroyContext(ctx: typing_extensions.CapsuleType | None = None) -> None
-GetCurrentContext() -> typing_extensions.CapsuleType
-SetCurrentContext(ctx: typing_extensions.CapsuleType) -> None
+CreateContext(shared_font_atlas: ImFontAtlas | None = None) -> CapsuleType
+DestroyContext(ctx: CapsuleType | None = None) -> None
+GetCurrentContext() -> CapsuleType
+SetCurrentContext(ctx: CapsuleType) -> None
 ShowDemoWindow(open: bool = True) -> bool
 ShowMetricsWindow(open: bool = True) -> bool
 ShowDebugLogWindow(open: bool = True) -> bool
@@ -640,6 +640,10 @@ SetNextItemOpen(
     cond: int = 0,
     ) -> None
 SetNextItemStorageID(storage_id: int) -> None
+TreeNodeGetOpen(
+    storage_id: int,
+    flags: int = 0,
+    ) -> bool
 Selectable(
     label: str,
     selected: bool = False,
@@ -749,27 +753,27 @@ EndPopup() -> None
 OpenPopup(
     str_id: str,
     popup_flags: int = 0,
-    ) -> None
+    ) -> bool
 OpenPopup(
     id: int,
     popup_flags: int = 0,
-    ) -> None
+    ) -> bool
 OpenPopupOnItemClick(
     str_id: str | None = None,
-    popup_flags: int = 1,
-    ) -> None
+    popup_flags: int = 0,
+    ) -> bool
 CloseCurrentPopup() -> None
 BeginPopupContextItem(
     str_id: str | None = None,
-    popup_flags: int = 1,
+    popup_flags: int = 0,
     ) -> bool
 BeginPopupContextWindow(
     str_id: str | None = None,
-    popup_flags: int = 1,
+    popup_flags: int = 0,
     ) -> bool
 BeginPopupContextVoid(
     str_id: str | None = None,
-    popup_flags: int = 1,
+    popup_flags: int = 0,
     ) -> bool
 IsPopupOpen(
     str_id: str,
@@ -890,6 +894,7 @@ SetNextItemAllowOverlap() -> None
 IsItemHovered(flags: int = 0) -> bool
 IsItemActive() -> bool
 IsItemFocused() -> bool
+IsItemDisabled() -> bool
 IsItemClicked(mouse_button: int = 0) -> bool
 IsItemVisible() -> bool
 IsItemEdited() -> bool
@@ -904,6 +909,11 @@ GetItemID() -> int
 GetItemRectMin() -> tuple[float, float]
 GetItemRectMax() -> tuple[float, float]
 GetItemRectSize() -> tuple[float, float]
+GetItemFlags() -> int
+GetItemClickedCountWithSingleClickDelay(
+    mouse_button: int = 0,
+    delay: float = -1.0,
+    ) -> int
 GetMainViewport() -> ImGuiViewport
 GetBackgroundDrawList() -> ImDrawList
 GetForegroundDrawList() -> ImDrawList
@@ -948,6 +958,15 @@ GetKeyPressedAmount(
     ) -> int
 GetKeyName(key: ImGuiKey) -> str
 SetNextFrameWantCaptureKeyboard(want_capture_keyboard: bool) -> None
+Shortcut(
+    key_chord: int,
+    flags: int = 0,
+    ) -> bool
+SetNextItemShortcut(
+    key_chord: int,
+    flags: int = 0,
+    ) -> None
+SetItemKeyOwner(key: ImGuiKey) -> bool
 IsMouseDown(button: int) -> bool
 IsMouseClicked(
     button: int,
@@ -957,7 +976,7 @@ IsMouseReleased(button: int) -> bool
 IsMouseDoubleClicked(button: int) -> bool
 IsMouseReleasedWithDelay(
     button: int,
-    delay: float,
+    delay: float = -1.0,
     ) -> bool
 GetMouseClickedCount(button: int) -> int
 IsMouseHoveringRect(
@@ -1002,8 +1021,8 @@ DebugCheckVersionAndDataLayout(
     sz_drawvert: int,
     sz_drawidx: int,
     ) -> bool
-MemAlloc(size: int) -> typing_extensions.CapsuleType
-MemFree(ptr: typing_extensions.CapsuleType) -> None
+MemAlloc(size: int) -> CapsuleType
+MemFree(ptr: CapsuleType) -> None
 ```
 
 ## Classes
@@ -1015,7 +1034,7 @@ MemFree(ptr: typing_extensions.CapsuleType) -> None
 ```python
 __init__() -> None
 __init__(tex_id: int) -> None
-__init__(tex_ptr: typing_extensions.CapsuleType) -> None
+__init__(tex_ptr: CapsuleType) -> None
 GetTexID() -> int
 ```
 
@@ -1067,6 +1086,7 @@ IsDelivery() -> bool
 
 ```python
 Valid: bool
+FrameCount: int
 CmdListsCount: int
 TotalIdxCount: int
 TotalVtxCount: int
@@ -1129,14 +1149,18 @@ ConfigMacOSXBehaviors: bool
 ConfigInputTrickleEventQueue: bool
 ConfigInputTextCursorBlink: bool
 ConfigInputTextEnterKeepActive: bool
+ConfigColorEditFlags: int
 ConfigDragClickToInputText: bool
 ConfigWindowsResizeFromEdges: bool
 ConfigWindowsMoveFromTitleBarOnly: bool
 ConfigWindowsCopyContentsWithCtrlC: bool
 ConfigScrollbarScrollByPage: bool
+ConfigIniSettingsSaveLastUsedDate: bool
+ConfigIniSettingsAutoDiscardMonths: int
 ConfigMemoryCompactTimer: float
 MouseDoubleClickTime: float
 MouseDoubleClickMaxDist: float
+MouseSingleClickDelay: float
 MouseDragThreshold: float
 KeyRepeatDelay: float
 KeyRepeatRate: float
@@ -1151,6 +1175,7 @@ ConfigDebugBeginReturnValueOnce: bool
 ConfigDebugBeginReturnValueLoop: bool
 ConfigDebugIgnoreFocusLoss: bool
 ConfigDebugIniSettings: bool
+ConfigDebugDrawListDefaultsToStrokeLegacy: bool
 BackendPlatformName: str
 BackendRendererName: str
 WantCaptureMouse: bool
@@ -1283,9 +1308,12 @@ ScrollbarPadding: float
 GrabMinSize: float
 GrabRounding: float
 LogSliderDeadzone: float
+ImageRounding: float
 ImageBorderSize: float
 TabRounding: float
 TabBorderSize: float
+TabMinWidthBase: float
+TabMinWidthShrink: float
 TabCloseButtonMinWidthSelected: float
 TabCloseButtonMinWidthUnselected: float
 TabBarBorderSize: float
@@ -1295,21 +1323,30 @@ TableAngledHeadersTextAlign: tuple[float, float]
 TreeLinesFlags: int
 TreeLinesSize: float
 TreeLinesRounding: float
+MenuItemRounding: float
+SelectableRounding: float
 DragDropTargetRounding: float
 DragDropTargetBorderSize: float
 DragDropTargetPadding: float
+ColorMarkerSize: float
 ColorButtonPosition: ImGuiDir
 ButtonTextAlign: tuple[float, float]
 SelectableTextAlign: tuple[float, float]
+InputTextCursorSize: float
+SeparatorSize: float
 SeparatorTextBorderSize: float
 SeparatorTextAlign: tuple[float, float]
 SeparatorTextPadding: tuple[float, float]
 DisplayWindowPadding: tuple[float, float]
 DisplaySafeAreaPadding: tuple[float, float]
 MouseCursorScale: float
+SymbolArrowSizeFactor: tuple[float, float]
+SymbolArrowThicknessFactor: float
 AntiAliasedLines: bool
+AntiAliasedLineEnds: bool
 AntiAliasedLinesUseTex: bool
 AntiAliasedFill: bool
+CurveTessellationMaxError: float
 CurveTessellationTol: float
 CircleTessellationMaxError: float
 Colors: ImGuiStyleColorsWrapper
@@ -1340,19 +1377,41 @@ PushClipRectFullScreen() -> None
 PopClipRect() -> None
 GetClipRectMin() -> tuple[float, float]
 GetClipRectMax() -> tuple[float, float]
+PushDrawFlag(
+    flags: int,
+    enabled: bool,
+    ) -> None
+PopDrawFlag() -> None
 AddLine(
     p1: tuple[float, float],
     p2: tuple[float, float],
     col: int,
     thickness: float = 1.0,
+    flags: int = 0,
+    ) -> None
+AddLineH(
+    min_x: float,
+    max_x: float,
+    y: float,
+    col: int,
+    thickness: float = 1.0,
+    flags: int = 0,
+    ) -> None
+AddLineV(
+    x: float,
+    min_y: float,
+    max_y: float,
+    col: int,
+    thickness: float = 1.0,
+    flags: int = 0,
     ) -> None
 AddRect(
     p_min: tuple[float, float],
     p_max: tuple[float, float],
     col: int,
     rounding: float = 0.0,
-    flags: int = 0,
     thickness: float = 1.0,
+    flags: int = 0,
     ) -> None
 AddRectFilled(
     p_min: tuple[float, float],
@@ -1376,6 +1435,7 @@ AddQuad(
     p4: tuple[float, float],
     col: int,
     thickness: float = 1.0,
+    flags: int = 0,
     ) -> None
 AddQuadFilled(
     p1: tuple[float, float],
@@ -1390,6 +1450,7 @@ AddTriangle(
     p3: tuple[float, float],
     col: int,
     thickness: float = 1.0,
+    flags: int = 0,
     ) -> None
 AddTriangleFilled(
     p1: tuple[float, float],
@@ -1403,6 +1464,7 @@ AddCircle(
     col: int,
     num_segments: int = 0,
     thickness: float = 1.0,
+    flags: int = 0,
     ) -> None
 AddCircleFilled(
     center: tuple[float, float],
@@ -1416,6 +1478,7 @@ AddNgon(
     col: int,
     num_segments: int,
     thickness: float = 1.0,
+    flags: int = 0,
     ) -> None
 AddNgonFilled(
     center: tuple[float, float],
@@ -1430,6 +1493,7 @@ AddEllipse(
     rot: float = 0.0,
     num_segments: int = 0,
     thickness: float = 1.0,
+    flags: int = 0,
     ) -> None
 AddEllipseFilled(
     center: tuple[float, float],
@@ -1459,6 +1523,7 @@ AddBezierCubic(
     col: int,
     thickness: float,
     num_segments: int = 0,
+    flags: int = 0,
     ) -> None
 AddBezierQuadratic(
     p1: tuple[float, float],
@@ -1467,16 +1532,18 @@ AddBezierQuadratic(
     col: int,
     thickness: float,
     num_segments: int = 0,
+    flags: int = 0,
     ) -> None
 AddPolyline(
     points: NDArray[numpy.float32],
     col: int,
-    flags: int,
     thickness: float,
+    flags: int = 0,
     ) -> None
 AddConvexPolyFilled(
     points: NDArray[numpy.float32],
     col: int,
+    flags: int = 0,
     ) -> None
 AddConcavePolyFilled(
     points: NDArray[numpy.float32],
@@ -1515,12 +1582,15 @@ AddImageRounded(
 PathClear() -> None
 PathLineTo(pos: tuple[float, float]) -> None
 PathLineToMergeDuplicate(pos: tuple[float, float]) -> None
-PathFillConvex(col: int) -> None
+PathFillConvex(
+    col: int,
+    flags: int = 0,
+    ) -> None
 PathFillConcave(col: int) -> None
 PathStroke(
     col: int,
-    flags: int = 0,
     thickness: float = 1.0,
+    flags: int = 0,
     ) -> None
 PathArcTo(
     center: tuple[float, float],
@@ -1603,6 +1673,8 @@ TexUvWhitePixel: tuple[float, float]
 
 ```python
 AddFontDefault() -> ImFont
+AddFontDefaultBitmap() -> ImFont
+AddFontDefaultVector() -> ImFont
 AddFontFromFileTTF(
     filename: str,
     size_pixels: float,
@@ -1613,6 +1685,7 @@ AddFontFromMemoryCompressedBase85TTF(
     ) -> ImFont
 RemoveFont(font: ImFont) -> None
 Clear() -> None
+ClearFonts() -> None
 CompactCache() -> None
 Build() -> bool
 ```
@@ -1843,7 +1916,6 @@ ImGuiMod_Shift = 8192
 ImGuiMod_Alt = 16384
 ImGuiMod_Super = 32768
 ImGuiKey_COUNT = 667
-ImGuiMod_Shortcut = 4096
 ```
 
 ### ImGuiMouseSource
@@ -1937,6 +2009,10 @@ ImGuiItemFlags_ButtonRepeat: ImGuiItemFlags_ = 8
 ImGuiItemFlags_AutoClosePopups: ImGuiItemFlags_ = 16
 ImGuiItemFlags_AllowDuplicateId: ImGuiItemFlags_ = 32
 ImGuiItemFlags_Disabled: ImGuiItemFlags_ = 64
+ImGuiItemFlags_LiveEditOnInputText: ImGuiItemFlags_ = 128
+ImGuiItemFlags_LiveEditOnInputScalar: ImGuiItemFlags_ = 256
+ImGuiItemFlags_LiveEditOnInput: ImGuiItemFlags_ = 384
+ImGuiItemFlags_MixedValue: ImGuiItemFlags_ = 512
 ImGuiInputTextFlags_None: ImGuiInputTextFlags_ = 0
 ImGuiInputTextFlags_CharsDecimal: ImGuiInputTextFlags_ = 1
 ImGuiInputTextFlags_CharsHexadecimal: ImGuiInputTextFlags_ = 2
@@ -1986,11 +2062,10 @@ ImGuiTreeNodeFlags_DrawLinesNone: ImGuiTreeNodeFlags_ = 262144
 ImGuiTreeNodeFlags_DrawLinesFull: ImGuiTreeNodeFlags_ = 524288
 ImGuiTreeNodeFlags_DrawLinesToNodes: ImGuiTreeNodeFlags_ = 1048576
 ImGuiTreeNodeFlags_NavLeftJumpsBackHere: ImGuiTreeNodeFlags_ = 131072
-ImGuiTreeNodeFlags_SpanTextWidth: ImGuiTreeNodeFlags_ = 8192
 ImGuiPopupFlags_None: ImGuiPopupFlags_ = 0
-ImGuiPopupFlags_MouseButtonLeft: ImGuiPopupFlags_ = 0
-ImGuiPopupFlags_MouseButtonRight: ImGuiPopupFlags_ = 1
-ImGuiPopupFlags_MouseButtonMiddle: ImGuiPopupFlags_ = 2
+ImGuiPopupFlags_MouseButtonLeft: ImGuiPopupFlags_ = 4
+ImGuiPopupFlags_MouseButtonRight: ImGuiPopupFlags_ = 8
+ImGuiPopupFlags_MouseButtonMiddle: ImGuiPopupFlags_ = 12
 ImGuiPopupFlags_NoReopen: ImGuiPopupFlags_ = 32
 ImGuiPopupFlags_NoOpenOverExistingPopup: ImGuiPopupFlags_ = 128
 ImGuiPopupFlags_NoOpenOverItems: ImGuiPopupFlags_ = 256
@@ -2005,7 +2080,6 @@ ImGuiSelectableFlags_Disabled: ImGuiSelectableFlags_ = 8
 ImGuiSelectableFlags_AllowOverlap: ImGuiSelectableFlags_ = 16
 ImGuiSelectableFlags_Highlight: ImGuiSelectableFlags_ = 32
 ImGuiSelectableFlags_SelectOnNav: ImGuiSelectableFlags_ = 64
-ImGuiSelectableFlags_DontClosePopups: ImGuiSelectableFlags_ = 1
 ImGuiComboFlags_None: ImGuiComboFlags_ = 0
 ImGuiComboFlags_PopupAlignLeft: ImGuiComboFlags_ = 1
 ImGuiComboFlags_HeightSmall: ImGuiComboFlags_ = 2
@@ -2077,7 +2151,6 @@ ImGuiDragDropFlags_AcceptNoDrawDefaultRect: ImGuiDragDropFlags_ = 2048
 ImGuiDragDropFlags_AcceptNoPreviewTooltip: ImGuiDragDropFlags_ = 4096
 ImGuiDragDropFlags_AcceptDrawAsHovered: ImGuiDragDropFlags_ = 8192
 ImGuiDragDropFlags_AcceptPeekOnly: ImGuiDragDropFlags_ = 3072
-ImGuiDragDropFlags_SourceAutoExpirePayload: ImGuiDragDropFlags_ = 32
 ImGuiDataType_S8: ImGuiDataType_ = 0
 ImGuiDataType_U8: ImGuiDataType_ = 1
 ImGuiDataType_S16: ImGuiDataType_ = 2
@@ -2137,52 +2210,50 @@ ImGuiCol_ScrollbarGrab: ImGuiCol_ = 15
 ImGuiCol_ScrollbarGrabHovered: ImGuiCol_ = 16
 ImGuiCol_ScrollbarGrabActive: ImGuiCol_ = 17
 ImGuiCol_CheckMark: ImGuiCol_ = 18
-ImGuiCol_SliderGrab: ImGuiCol_ = 19
-ImGuiCol_SliderGrabActive: ImGuiCol_ = 20
-ImGuiCol_Button: ImGuiCol_ = 21
-ImGuiCol_ButtonHovered: ImGuiCol_ = 22
-ImGuiCol_ButtonActive: ImGuiCol_ = 23
-ImGuiCol_Header: ImGuiCol_ = 24
-ImGuiCol_HeaderHovered: ImGuiCol_ = 25
-ImGuiCol_HeaderActive: ImGuiCol_ = 26
-ImGuiCol_Separator: ImGuiCol_ = 27
-ImGuiCol_SeparatorHovered: ImGuiCol_ = 28
-ImGuiCol_SeparatorActive: ImGuiCol_ = 29
-ImGuiCol_ResizeGrip: ImGuiCol_ = 30
-ImGuiCol_ResizeGripHovered: ImGuiCol_ = 31
-ImGuiCol_ResizeGripActive: ImGuiCol_ = 32
-ImGuiCol_InputTextCursor: ImGuiCol_ = 33
-ImGuiCol_TabHovered: ImGuiCol_ = 34
-ImGuiCol_Tab: ImGuiCol_ = 35
-ImGuiCol_TabSelected: ImGuiCol_ = 36
-ImGuiCol_TabSelectedOverline: ImGuiCol_ = 37
-ImGuiCol_TabDimmed: ImGuiCol_ = 38
-ImGuiCol_TabDimmedSelected: ImGuiCol_ = 39
-ImGuiCol_TabDimmedSelectedOverline: ImGuiCol_ = 40
-ImGuiCol_PlotLines: ImGuiCol_ = 41
-ImGuiCol_PlotLinesHovered: ImGuiCol_ = 42
-ImGuiCol_PlotHistogram: ImGuiCol_ = 43
-ImGuiCol_PlotHistogramHovered: ImGuiCol_ = 44
-ImGuiCol_TableHeaderBg: ImGuiCol_ = 45
-ImGuiCol_TableBorderStrong: ImGuiCol_ = 46
-ImGuiCol_TableBorderLight: ImGuiCol_ = 47
-ImGuiCol_TableRowBg: ImGuiCol_ = 48
-ImGuiCol_TableRowBgAlt: ImGuiCol_ = 49
-ImGuiCol_TextLink: ImGuiCol_ = 50
-ImGuiCol_TextSelectedBg: ImGuiCol_ = 51
-ImGuiCol_TreeLines: ImGuiCol_ = 52
-ImGuiCol_DragDropTarget: ImGuiCol_ = 53
-ImGuiCol_DragDropTargetBg: ImGuiCol_ = 54
-ImGuiCol_UnsavedMarker: ImGuiCol_ = 55
-ImGuiCol_NavCursor: ImGuiCol_ = 56
-ImGuiCol_NavWindowingHighlight: ImGuiCol_ = 57
-ImGuiCol_NavWindowingDimBg: ImGuiCol_ = 58
-ImGuiCol_ModalWindowDimBg: ImGuiCol_ = 59
-ImGuiCol_COUNT: ImGuiCol_ = 60
-ImGuiCol_TabActive: ImGuiCol_ = 36
-ImGuiCol_TabUnfocused: ImGuiCol_ = 38
-ImGuiCol_TabUnfocusedActive: ImGuiCol_ = 39
-ImGuiCol_NavHighlight: ImGuiCol_ = 56
+ImGuiCol_CheckboxSelectedBg: ImGuiCol_ = 19
+ImGuiCol_SliderGrab: ImGuiCol_ = 20
+ImGuiCol_SliderGrabActive: ImGuiCol_ = 21
+ImGuiCol_Button: ImGuiCol_ = 22
+ImGuiCol_ButtonHovered: ImGuiCol_ = 23
+ImGuiCol_ButtonActive: ImGuiCol_ = 24
+ImGuiCol_Header: ImGuiCol_ = 25
+ImGuiCol_HeaderHovered: ImGuiCol_ = 26
+ImGuiCol_HeaderActive: ImGuiCol_ = 27
+ImGuiCol_Separator: ImGuiCol_ = 28
+ImGuiCol_SeparatorHovered: ImGuiCol_ = 29
+ImGuiCol_SeparatorActive: ImGuiCol_ = 30
+ImGuiCol_ResizeGrip: ImGuiCol_ = 31
+ImGuiCol_ResizeGripHovered: ImGuiCol_ = 32
+ImGuiCol_ResizeGripActive: ImGuiCol_ = 33
+ImGuiCol_InputTextCursor: ImGuiCol_ = 34
+ImGuiCol_TabHovered: ImGuiCol_ = 35
+ImGuiCol_Tab: ImGuiCol_ = 36
+ImGuiCol_TabSelected: ImGuiCol_ = 37
+ImGuiCol_TabSelectedOverline: ImGuiCol_ = 38
+ImGuiCol_TabDimmed: ImGuiCol_ = 39
+ImGuiCol_TabDimmedSelected: ImGuiCol_ = 40
+ImGuiCol_TabDimmedSelectedOverline: ImGuiCol_ = 41
+ImGuiCol_PlotLines: ImGuiCol_ = 42
+ImGuiCol_PlotLinesHovered: ImGuiCol_ = 43
+ImGuiCol_PlotHistogram: ImGuiCol_ = 44
+ImGuiCol_PlotHistogramHovered: ImGuiCol_ = 45
+ImGuiCol_TableHeaderBg: ImGuiCol_ = 46
+ImGuiCol_TableBorderStrong: ImGuiCol_ = 47
+ImGuiCol_TableBorderLight: ImGuiCol_ = 48
+ImGuiCol_TableRowBg: ImGuiCol_ = 49
+ImGuiCol_TableRowBgAlt: ImGuiCol_ = 50
+ImGuiCol_TextLink: ImGuiCol_ = 51
+ImGuiCol_TextSelectedBg: ImGuiCol_ = 52
+ImGuiCol_TreeLines: ImGuiCol_ = 53
+ImGuiCol_DragDropTarget: ImGuiCol_ = 54
+ImGuiCol_DragDropTargetBg: ImGuiCol_ = 55
+ImGuiCol_UnsavedMarker: ImGuiCol_ = 56
+ImGuiCol_NavCursor: ImGuiCol_ = 57
+ImGuiCol_NavWindowingHighlight: ImGuiCol_ = 58
+ImGuiCol_NavWindowingDimBg: ImGuiCol_ = 59
+ImGuiCol_ModalWindowDimBg: ImGuiCol_ = 60
+ImGuiCol_COUNT: ImGuiCol_ = 61
+ImGuiCol_NavHighlight: ImGuiCol_ = 57
 ImGuiStyleVar_Alpha: ImGuiStyleVar_ = 0
 ImGuiStyleVar_DisabledAlpha: ImGuiStyleVar_ = 1
 ImGuiStyleVar_WindowPadding: ImGuiStyleVar_ = 2
@@ -2206,28 +2277,34 @@ ImGuiStyleVar_ScrollbarRounding: ImGuiStyleVar_ = 19
 ImGuiStyleVar_ScrollbarPadding: ImGuiStyleVar_ = 20
 ImGuiStyleVar_GrabMinSize: ImGuiStyleVar_ = 21
 ImGuiStyleVar_GrabRounding: ImGuiStyleVar_ = 22
-ImGuiStyleVar_ImageBorderSize: ImGuiStyleVar_ = 23
-ImGuiStyleVar_TabRounding: ImGuiStyleVar_ = 24
-ImGuiStyleVar_TabBorderSize: ImGuiStyleVar_ = 25
-ImGuiStyleVar_TabMinWidthBase: ImGuiStyleVar_ = 26
-ImGuiStyleVar_TabMinWidthShrink: ImGuiStyleVar_ = 27
-ImGuiStyleVar_TabBarBorderSize: ImGuiStyleVar_ = 28
-ImGuiStyleVar_TabBarOverlineSize: ImGuiStyleVar_ = 29
-ImGuiStyleVar_TableAngledHeadersAngle: ImGuiStyleVar_ = 30
-ImGuiStyleVar_TableAngledHeadersTextAlign: ImGuiStyleVar_ = 31
-ImGuiStyleVar_TreeLinesSize: ImGuiStyleVar_ = 32
-ImGuiStyleVar_TreeLinesRounding: ImGuiStyleVar_ = 33
-ImGuiStyleVar_ButtonTextAlign: ImGuiStyleVar_ = 34
-ImGuiStyleVar_SelectableTextAlign: ImGuiStyleVar_ = 35
-ImGuiStyleVar_SeparatorTextBorderSize: ImGuiStyleVar_ = 36
-ImGuiStyleVar_SeparatorTextAlign: ImGuiStyleVar_ = 37
-ImGuiStyleVar_SeparatorTextPadding: ImGuiStyleVar_ = 38
-ImGuiStyleVar_COUNT: ImGuiStyleVar_ = 39
+ImGuiStyleVar_ImageRounding: ImGuiStyleVar_ = 23
+ImGuiStyleVar_ImageBorderSize: ImGuiStyleVar_ = 24
+ImGuiStyleVar_TabRounding: ImGuiStyleVar_ = 25
+ImGuiStyleVar_TabBorderSize: ImGuiStyleVar_ = 26
+ImGuiStyleVar_TabMinWidthBase: ImGuiStyleVar_ = 27
+ImGuiStyleVar_TabMinWidthShrink: ImGuiStyleVar_ = 28
+ImGuiStyleVar_TabBarBorderSize: ImGuiStyleVar_ = 29
+ImGuiStyleVar_TabBarOverlineSize: ImGuiStyleVar_ = 30
+ImGuiStyleVar_TableAngledHeadersAngle: ImGuiStyleVar_ = 31
+ImGuiStyleVar_TableAngledHeadersTextAlign: ImGuiStyleVar_ = 32
+ImGuiStyleVar_TreeLinesSize: ImGuiStyleVar_ = 33
+ImGuiStyleVar_TreeLinesRounding: ImGuiStyleVar_ = 34
+ImGuiStyleVar_MenuItemRounding: ImGuiStyleVar_ = 35
+ImGuiStyleVar_SelectableRounding: ImGuiStyleVar_ = 36
+ImGuiStyleVar_DragDropTargetRounding: ImGuiStyleVar_ = 37
+ImGuiStyleVar_ButtonTextAlign: ImGuiStyleVar_ = 38
+ImGuiStyleVar_SelectableTextAlign: ImGuiStyleVar_ = 39
+ImGuiStyleVar_SeparatorSize: ImGuiStyleVar_ = 40
+ImGuiStyleVar_SeparatorTextBorderSize: ImGuiStyleVar_ = 41
+ImGuiStyleVar_SeparatorTextAlign: ImGuiStyleVar_ = 42
+ImGuiStyleVar_SeparatorTextPadding: ImGuiStyleVar_ = 43
+ImGuiStyleVar_COUNT: ImGuiStyleVar_ = 44
 ImGuiButtonFlags_None: ImGuiButtonFlags_ = 0
 ImGuiButtonFlags_MouseButtonLeft: ImGuiButtonFlags_ = 1
 ImGuiButtonFlags_MouseButtonRight: ImGuiButtonFlags_ = 2
 ImGuiButtonFlags_MouseButtonMiddle: ImGuiButtonFlags_ = 4
 ImGuiButtonFlags_EnableNav: ImGuiButtonFlags_ = 8
+ImGuiButtonFlags_AllowOverlap: ImGuiButtonFlags_ = 4096
 ImGuiColorEditFlags_None: ImGuiColorEditFlags_ = 0
 ImGuiColorEditFlags_NoAlpha: ImGuiColorEditFlags_ = 2
 ImGuiColorEditFlags_NoPicker: ImGuiColorEditFlags_ = 4
@@ -2252,8 +2329,9 @@ ImGuiColorEditFlags_Uint8: ImGuiColorEditFlags_ = 8388608
 ImGuiColorEditFlags_Float: ImGuiColorEditFlags_ = 16777216
 ImGuiColorEditFlags_PickerHueBar: ImGuiColorEditFlags_ = 33554432
 ImGuiColorEditFlags_PickerHueWheel: ImGuiColorEditFlags_ = 67108864
-ImGuiColorEditFlags_InputRGB: ImGuiColorEditFlags_ = 134217728
-ImGuiColorEditFlags_InputHSV: ImGuiColorEditFlags_ = 268435456
+ImGuiColorEditFlags_PickerNoRotate: ImGuiColorEditFlags_ = 134217728
+ImGuiColorEditFlags_InputRGB: ImGuiColorEditFlags_ = 268435456
+ImGuiColorEditFlags_InputHSV: ImGuiColorEditFlags_ = 536870912
 ImGuiColorEditFlags_AlphaPreview: ImGuiColorEditFlags_ = 0
 ImGuiSliderFlags_None: ImGuiSliderFlags_ = 0
 ImGuiSliderFlags_Logarithmic: ImGuiSliderFlags_ = 32
@@ -2369,37 +2447,65 @@ ImGuiMultiSelectFlags_ClearOnEscape: ImGuiMultiSelectFlags_ = 512
 ImGuiMultiSelectFlags_ClearOnClickVoid: ImGuiMultiSelectFlags_ = 1024
 ImGuiMultiSelectFlags_ScopeWindow: ImGuiMultiSelectFlags_ = 2048
 ImGuiMultiSelectFlags_ScopeRect: ImGuiMultiSelectFlags_ = 4096
-ImGuiMultiSelectFlags_SelectOnClick: ImGuiMultiSelectFlags_ = 8192
-ImGuiMultiSelectFlags_SelectOnClickRelease: ImGuiMultiSelectFlags_ = 16384
+ImGuiMultiSelectFlags_SelectOnAuto: ImGuiMultiSelectFlags_ = 8192
+ImGuiMultiSelectFlags_SelectOnClickAlways: ImGuiMultiSelectFlags_ = 16384
+ImGuiMultiSelectFlags_SelectOnClickRelease: ImGuiMultiSelectFlags_ = 32768
 ImGuiMultiSelectFlags_NavWrapX: ImGuiMultiSelectFlags_ = 65536
 ImGuiMultiSelectFlags_NoSelectOnRightClick: ImGuiMultiSelectFlags_ = 131072
+ImGuiMultiSelectFlags_SelectOnClick: ImGuiMultiSelectFlags_ = 8192
 ImDrawFlags_None: ImDrawFlags_ = 0
-ImDrawFlags_Closed: ImDrawFlags_ = 1
+ImDrawFlags_RoundTopLeft: ImDrawFlags_ = 16
+ImDrawFlags_RoundTopRight: ImDrawFlags_ = 32
+ImDrawFlags_RoundBottomLeft: ImDrawFlags_ = 64
+ImDrawFlags_RoundBottomRight: ImDrawFlags_ = 128
+ImDrawFlags_RoundNone: ImDrawFlags_ = 256
+ImDrawFlags_RoundAll: ImDrawFlags_ = 240
+ImDrawFlags_RoundTop: ImDrawFlags_ = 48
+ImDrawFlags_RoundBottom: ImDrawFlags_ = 192
+ImDrawFlags_RoundLeft: ImDrawFlags_ = 80
+ImDrawFlags_RoundRight: ImDrawFlags_ = 160
+ImDrawFlags_Closed: ImDrawFlags_ = 512
+ImDrawFlags_JoinMiter: ImDrawFlags_ = 1024
+ImDrawFlags_CapSquare: ImDrawFlags_ = 2048
+ImDrawFlags_AAFill: ImDrawFlags_ = 4096
+ImDrawFlags_AALines: ImDrawFlags_ = 8192
+ImDrawFlags_AALineEnds: ImDrawFlags_ = 16384
+ImDrawFlags_StrokeInside: ImDrawFlags_ = 131072
+ImDrawFlags_StrokeCenter: ImDrawFlags_ = 262144
+ImDrawFlags_StrokeCenterBiased: ImDrawFlags_ = 393216
+ImDrawFlags_StrokeOutside: ImDrawFlags_ = 524288
+ImDrawFlags_StrokeLegacy: ImDrawFlags_ = 917504
+ImDrawFlags_TextNoPixelSnap: ImDrawFlags_ = 1048576
+ImDrawFlags_UseTexForRoundCorners: ImDrawFlags_ = 2097152
+ImDrawFlags_UseVtxOffset: ImDrawFlags_ = 4194304
 ImDrawFlags_RoundCornersTopLeft: ImDrawFlags_ = 16
 ImDrawFlags_RoundCornersTopRight: ImDrawFlags_ = 32
 ImDrawFlags_RoundCornersBottomLeft: ImDrawFlags_ = 64
 ImDrawFlags_RoundCornersBottomRight: ImDrawFlags_ = 128
 ImDrawFlags_RoundCornersNone: ImDrawFlags_ = 256
+ImDrawFlags_RoundCornersAll: ImDrawFlags_ = 240
 ImDrawFlags_RoundCornersTop: ImDrawFlags_ = 48
 ImDrawFlags_RoundCornersBottom: ImDrawFlags_ = 192
 ImDrawFlags_RoundCornersLeft: ImDrawFlags_ = 80
 ImDrawFlags_RoundCornersRight: ImDrawFlags_ = 160
-ImDrawFlags_RoundCornersAll: ImDrawFlags_ = 240
-ImDrawListFlags_None: ImDrawListFlags_ = 0
-ImDrawListFlags_AntiAliasedLines: ImDrawListFlags_ = 1
-ImDrawListFlags_AntiAliasedLinesUseTex: ImDrawListFlags_ = 2
-ImDrawListFlags_AntiAliasedFill: ImDrawListFlags_ = 4
-ImDrawListFlags_AllowVtxOffset: ImDrawListFlags_ = 8
 ImFontAtlasFlags_None: ImFontAtlasFlags_ = 0
 ImFontAtlasFlags_NoPowerOfTwoHeight: ImFontAtlasFlags_ = 1
 ImFontAtlasFlags_NoMouseCursors: ImFontAtlasFlags_ = 2
 ImFontAtlasFlags_NoBakedLines: ImFontAtlasFlags_ = 4
+ImFontAtlasFlags_NoBakedRoundCorners: ImFontAtlasFlags_ = 8
 ImFontFlags_None: ImFontFlags_ = 0
 ImFontFlags_NoLoadError: ImFontFlags_ = 2
 ImFontFlags_NoLoadGlyphs: ImFontFlags_ = 4
 ImFontFlags_LockBakedSizes: ImFontFlags_ = 8
+ImFontFlags_ImplicitRefSize: ImFontFlags_ = 16
 ImGuiViewportFlags_None: ImGuiViewportFlags_ = 0
 ImGuiViewportFlags_IsPlatformWindow: ImGuiViewportFlags_ = 1
 ImGuiViewportFlags_IsPlatformMonitor: ImGuiViewportFlags_ = 2
 ImGuiViewportFlags_OwnedByApp: ImGuiViewportFlags_ = 4
+ImDrawListFlags_None: ImDrawListFlags_ = 0
+ImDrawListFlags_AntiAliasedFill: ImDrawListFlags_ = 4096
+ImDrawListFlags_AntiAliasedLines: ImDrawListFlags_ = 8192
+ImDrawListFlags_AntiAliasedLinesUseTex: ImDrawListFlags_ = 8192
+ImDrawListFlags_AllowVtxOffset: ImDrawListFlags_ = 4194304
+ImDrawListFlags_TextNoPixelSnap: ImDrawListFlags_ = 1048576
 ```

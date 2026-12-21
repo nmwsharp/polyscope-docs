@@ -1,4 +1,4 @@
-Polyscope supports Python 3.9-3.14 with prebuilt binaries on all major operating systems. At runtime, your environment must support OpenGL >= `3.3 core`, and have the ability to open windows in a display. This includes nearly all modern desktop/laptop computers, but not all headless servers and virtual machines.
+Polyscope supports Python 3.10-3.14 with prebuilt binaries on all major operating systems. At runtime, your environment must support OpenGL >= `3.3 core`, and have the ability to open windows in a display. This includes nearly all modern desktop/laptop computers, but not all headless servers and virtual machines.
 
 ## Installing with uv or conda
 
@@ -25,7 +25,7 @@ On common platforms, installation should always be able to use a precompiled bin
 Here are some common fixes: 
 
 - Ensure you're targeting the latest Polyscope (see the commands below).
-- Precompiled binaries are only available for supported Python versions (3.9-3.14), so check yours, and update your Python install if needed.
+- Precompiled binaries are only available for supported Python versions (3.10-3.14), so check yours, and update your Python install if needed.
 
 === "uv"
 

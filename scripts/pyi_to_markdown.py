@@ -51,7 +51,7 @@ def format_function(node: ast.FunctionDef, is_method: bool = False) -> str:
         else:
             args.append(arg.arg)
 
-    # Add defaults for keyword args
+    # Add defaults for positional/keyword args
     num_defaults = len(node.args.defaults)
     if num_defaults:
         start = len(node.args.args) - num_defaults
@@ -64,6 +64,16 @@ def format_function(node: ast.FunctionDef, is_method: bool = False) -> str:
             arg_idx = idx - (1 if is_method else 0)
             if 0 <= arg_idx < len(args):
                 args[arg_idx] = f"{args[arg_idx]} = {default_str}"
+
+    # Add keyword-only args
+    if node.args.kwonlyargs:
+        args.append("*")
+        for kwarg, kwdefault in zip(node.args.kwonlyargs, node.args.kw_defaults):
+            ann = simplify_annotation(kwarg.annotation) if kwarg.annotation else ""
+            entry = f"{kwarg.arg}: {ann}" if ann else kwarg.arg
+            if kwdefault is not None:
+                entry = f"{entry} = {ast.unparse(kwdefault)}"
+            args.append(entry)
 
     ret = simplify_annotation(node.returns) if node.returns else ""
     ret_str = f" -> {ret}" if ret else ""

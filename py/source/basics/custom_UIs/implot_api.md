@@ -95,39 +95,60 @@ PlotLine(
     values: NDArray[numpy.float64],
     xscale: float = 1.0,
     xstart: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotLine(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys: NDArray[numpy.float64],
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotScatter(
     label_id: str,
     values: NDArray[numpy.float64],
     xscale: float = 1.0,
     xstart: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotScatter(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys: NDArray[numpy.float64],
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
+    ) -> None
+PlotBubbles(
+    label_id: str,
+    values: NDArray[numpy.float64],
+    szs: NDArray[numpy.float64],
+    xscale: float = 1.0,
+    xstart: float = 0.0,
+    spec: ImPlotSpec = ...,
+    ) -> None
+PlotBubbles(
+    label_id: str,
+    xs: NDArray[numpy.float64],
+    ys: NDArray[numpy.float64],
+    szs: NDArray[numpy.float64],
+    spec: ImPlotSpec = ...,
+    ) -> None
+PlotPolygon(
+    label_id: str,
+    xs: NDArray[numpy.float64],
+    ys: NDArray[numpy.float64],
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotStairs(
     label_id: str,
     values: NDArray[numpy.float64],
     xscale: float = 1.0,
     xstart: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotStairs(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys: NDArray[numpy.float64],
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotShaded(
     label_id: str,
@@ -135,49 +156,49 @@ PlotShaded(
     yref: float = 0.0,
     xscale: float = 1.0,
     xstart: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotShaded(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys: NDArray[numpy.float64],
     yref: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotShaded(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys1: NDArray[numpy.float64],
     ys2: NDArray[numpy.float64],
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotBars(
     label_id: str,
     values: NDArray[numpy.float64],
     bar_size: float = 0.67,
     shift: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotBars(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys: NDArray[numpy.float64],
     bar_size: float,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotBarGroups(
     label_ids: Sequence[str],
     values: NDArray[numpy.float64],
     group_size: float = 0.67,
     shift: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotErrorBars(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys: NDArray[numpy.float64],
     err: NDArray[numpy.float64],
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotErrorBars(
     label_id: str,
@@ -185,7 +206,7 @@ PlotErrorBars(
     ys: NDArray[numpy.float64],
     neg: NDArray[numpy.float64],
     pos: NDArray[numpy.float64],
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotStems(
     label_id: str,
@@ -193,19 +214,19 @@ PlotStems(
     ref: float = 0.0,
     scale: float = 1.0,
     start: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotStems(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys: NDArray[numpy.float64],
     ref: float = 0.0,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotInfLines(
     label_id: str,
     values: NDArray[numpy.float64],
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotPieChart(
     label_ids: Sequence[str],
@@ -215,7 +236,7 @@ PlotPieChart(
     radius: float,
     label_fmt: str = '%.1f',
     angle0: float = 90,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotHeatmap(
     label_id: str,
@@ -225,7 +246,7 @@ PlotHeatmap(
     label_fmt: str = '%.1f',
     bounds_min: tuple[float, float] = (0.0, 0.0),
     bounds_max: tuple[float, float] = (1.0, 1.0),
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotHistogram(
     label_id: str,
@@ -233,8 +254,8 @@ PlotHistogram(
     bins: int = -2,
     bar_scale: float = 1.0,
     range: tuple[float, float] = (0.0, 0.0),
-    flags: int = 0,
-    ) -> None
+    spec: ImPlotSpec = ...,
+    ) -> float
 PlotHistogram2D(
     label_id: str,
     xs: NDArray[numpy.float64],
@@ -242,13 +263,13 @@ PlotHistogram2D(
     x_bins: int = -2,
     y_bins: int = -2,
     range: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0),
-    flags: int = 0,
-    ) -> None
+    spec: ImPlotSpec = ...,
+    ) -> float
 PlotDigital(
     label_id: str,
     xs: NDArray[numpy.float64],
     ys: NDArray[numpy.float64],
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotImage(
     label_id: str,
@@ -258,18 +279,18 @@ PlotImage(
     uv0: tuple[float, float] = (0.0, 0.0),
     uv1: tuple[float, float] = (1.0, 1.0),
     tint_col: tuple[float, float, float, float] = (1.0, 1.0, 1.0, 1.0),
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotText(
     text: str,
     x: float,
     y: float,
     pix_offset: tuple[float, float] = (0.0, 0.0),
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 PlotDummy(
     label_id: str,
-    flags: int = 0,
+    spec: ImPlotSpec = ...,
     ) -> None
 DragPoint(
     id: int,
@@ -388,6 +409,7 @@ HideNextItem(
     hidden: bool = True,
     cond: int = 2,
     ) -> None
+IsItemHidden(label_id: str) -> bool
 BeginAlignedPlots(
     group_id: str,
     vertical: bool = True,
@@ -440,29 +462,11 @@ PushStyleVar(
     val: tuple[float, float],
     ) -> None
 PopStyleVar(count: int = 1) -> None
-SetNextLineStyle(
-    col: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
-    weight: float = -1.0,
-    ) -> None
-SetNextFillStyle(
-    col: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
-    alpha_mod: float = -1.0,
-    ) -> None
-SetNextMarkerStyle(
-    marker: int = -1,
-    size: float = -1.0,
-    fill: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
-    weight: float = -1.0,
-    outline: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
-    ) -> None
-SetNextErrorBarStyle(
-    col: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
-    size: float = -1.0,
-    weight: float = -1.0,
-    ) -> None
 GetLastItemColor() -> tuple[float, float, float, float]
+IsLastItemHidden() -> bool
 GetStyleColorName(idx: int) -> str
 GetMarkerName(idx: int) -> str
+NextMarker() -> int
 AddColormap(
     name: str,
     cols: Sequence[tuple[float, float, float, float]],
@@ -524,20 +528,53 @@ ShowMetricsWindow(p_open: bool = True) -> bool
 
 ## Classes
 
+### ImPlotSpec
+
+**Properties:**
+
+```python
+LineColor: tuple[float, float, float, float]
+LineWeight: float
+FillColor: tuple[float, float, float, float]
+FillAlpha: float
+Marker: int
+MarkerSize: float
+MarkerLineColor: tuple[float, float, float, float]
+MarkerFillColor: tuple[float, float, float, float]
+Size: float
+Offset: int
+Stride: int
+Flags: int
+```
+
+**Methods:**
+
+```python
+__init__() -> None
+__init__(
+    *,
+    LineColor: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
+    LineWeight: float = 1.0,
+    FillColor: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
+    FillAlpha: float = 1.0,
+    Marker: int = -2,
+    MarkerSize: float = 4.0,
+    MarkerLineColor: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
+    MarkerFillColor: tuple[float, float, float, float] = (0.0, 0.0, 0.0, -1.0),
+    Size: float = 4.0,
+    Offset: int = 0,
+    Stride: int = -1,
+    Flags: int = 0,
+    ) -> None
+```
+
 ### ImPlotStyle
 
 **Properties:**
 
 ```python
-LineWeight: float
-Marker: int
-MarkerSize: float
-MarkerWeight: float
-FillAlpha: float
-ErrorBarSize: float
-ErrorBarWeight: float
-DigitalBitHeight: float
-DigitalBitGap: float
+PlotDefaultSize: tuple[float, float]
+PlotMinSize: tuple[float, float]
 PlotBorderSize: float
 MinorAlpha: float
 MajorTickLen: tuple[float, float]
@@ -554,8 +591,8 @@ LegendSpacing: tuple[float, float]
 MousePosPadding: tuple[float, float]
 AnnotationPadding: tuple[float, float]
 FitPadding: tuple[float, float]
-PlotDefaultSize: tuple[float, float]
-PlotMinSize: tuple[float, float]
+DigitalPadding: float
+DigitalSpacing: float
 Colormap: int
 UseLocalTime: bool
 UseISO8601: bool
@@ -592,598 +629,237 @@ ZoomMod: int
 ZoomRate: float
 ```
 
-## Enums
-
-### ImAxis
-
-```python
-ImAxis_X1 = 0
-ImAxis_X2 = 1
-ImAxis_X3 = 2
-ImAxis_Y1 = 3
-ImAxis_Y2 = 4
-ImAxis_Y3 = 5
-ImAxis_COUNT = 6
-```
-
-### ImPlotFlags
-
-```python
-ImPlotFlags_None = 0
-ImPlotFlags_NoTitle = 1
-ImPlotFlags_NoLegend = 2
-ImPlotFlags_NoMouseText = 4
-ImPlotFlags_NoInputs = 8
-ImPlotFlags_NoMenus = 16
-ImPlotFlags_NoBoxSelect = 32
-ImPlotFlags_NoFrame = 64
-ImPlotFlags_Equal = 128
-ImPlotFlags_Crosshairs = 256
-ImPlotFlags_CanvasOnly = 55
-```
-
-### ImPlotAxisFlags
-
-```python
-ImPlotAxisFlags_None = 0
-ImPlotAxisFlags_NoLabel = 1
-ImPlotAxisFlags_NoGridLines = 2
-ImPlotAxisFlags_NoTickMarks = 4
-ImPlotAxisFlags_NoTickLabels = 8
-ImPlotAxisFlags_NoInitialFit = 16
-ImPlotAxisFlags_NoMenus = 32
-ImPlotAxisFlags_NoSideSwitch = 64
-ImPlotAxisFlags_NoHighlight = 128
-ImPlotAxisFlags_Opposite = 256
-ImPlotAxisFlags_Foreground = 512
-ImPlotAxisFlags_Invert = 1024
-ImPlotAxisFlags_AutoFit = 2048
-ImPlotAxisFlags_RangeFit = 4096
-ImPlotAxisFlags_PanStretch = 8192
-ImPlotAxisFlags_LockMin = 16384
-ImPlotAxisFlags_LockMax = 32768
-ImPlotAxisFlags_Lock = 49152
-ImPlotAxisFlags_NoDecorations = 15
-ImPlotAxisFlags_AuxDefault = 258
-```
-
-### ImPlotSubplotFlags
-
-```python
-ImPlotSubplotFlags_None = 0
-ImPlotSubplotFlags_NoTitle = 1
-ImPlotSubplotFlags_NoLegend = 2
-ImPlotSubplotFlags_NoMenus = 4
-ImPlotSubplotFlags_NoResize = 8
-ImPlotSubplotFlags_NoAlign = 16
-ImPlotSubplotFlags_ShareItems = 32
-ImPlotSubplotFlags_LinkRows = 64
-ImPlotSubplotFlags_LinkCols = 128
-ImPlotSubplotFlags_LinkAllX = 256
-ImPlotSubplotFlags_LinkAllY = 512
-ImPlotSubplotFlags_ColMajor = 1024
-```
-
-### ImPlotLegendFlags
-
-```python
-ImPlotLegendFlags_None = 0
-ImPlotLegendFlags_NoButtons = 1
-ImPlotLegendFlags_NoHighlightItem = 2
-ImPlotLegendFlags_NoHighlightAxis = 4
-ImPlotLegendFlags_NoMenus = 8
-ImPlotLegendFlags_Outside = 16
-ImPlotLegendFlags_Horizontal = 32
-ImPlotLegendFlags_Sort = 64
-```
-
-### ImPlotMouseTextFlags
-
-```python
-ImPlotMouseTextFlags_None = 0
-ImPlotMouseTextFlags_NoAuxAxes = 1
-ImPlotMouseTextFlags_NoFormat = 2
-ImPlotMouseTextFlags_ShowAlways = 4
-```
-
-### ImPlotDragToolFlags
-
-```python
-ImPlotDragToolFlags_None = 0
-ImPlotDragToolFlags_NoCursors = 1
-ImPlotDragToolFlags_NoFit = 2
-ImPlotDragToolFlags_NoInputs = 4
-ImPlotDragToolFlags_Delayed = 8
-```
-
-### ImPlotColormapScaleFlags
-
-```python
-ImPlotColormapScaleFlags_None = 0
-ImPlotColormapScaleFlags_NoLabel = 1
-ImPlotColormapScaleFlags_Opposite = 2
-ImPlotColormapScaleFlags_Invert = 4
-```
-
-### ImPlotItemFlags
-
-```python
-ImPlotItemFlags_None = 0
-ImPlotItemFlags_NoLegend = 1
-ImPlotItemFlags_NoFit = 2
-```
-
-### ImPlotLineFlags
-
-```python
-ImPlotLineFlags_None = 0
-ImPlotLineFlags_Segments = 1024
-ImPlotLineFlags_Loop = 2048
-ImPlotLineFlags_SkipNaN = 4096
-ImPlotLineFlags_NoClip = 8192
-ImPlotLineFlags_Shaded = 16384
-```
-
-### ImPlotScatterFlags
-
-```python
-ImPlotScatterFlags_None = 0
-ImPlotScatterFlags_NoClip = 1024
-```
-
-### ImPlotStairsFlags
-
-```python
-ImPlotStairsFlags_None = 0
-ImPlotStairsFlags_PreStep = 1024
-ImPlotStairsFlags_Shaded = 2048
-```
-
-### ImPlotShadedFlags
-
-```python
-ImPlotShadedFlags_None = 0
-```
-
-### ImPlotBarsFlags
-
-```python
-ImPlotBarsFlags_None = 0
-ImPlotBarsFlags_Horizontal = 1024
-```
-
-### ImPlotBarGroupsFlags
-
-```python
-ImPlotBarGroupsFlags_None = 0
-ImPlotBarGroupsFlags_Horizontal = 1024
-ImPlotBarGroupsFlags_Stacked = 2048
-```
-
-### ImPlotErrorBarsFlags
-
-```python
-ImPlotErrorBarsFlags_None = 0
-ImPlotErrorBarsFlags_Horizontal = 1024
-```
-
-### ImPlotStemsFlags
-
-```python
-ImPlotStemsFlags_None = 0
-ImPlotStemsFlags_Horizontal = 1024
-```
-
-### ImPlotInfLinesFlags
-
-```python
-ImPlotInfLinesFlags_None = 0
-ImPlotInfLinesFlags_Horizontal = 1024
-```
-
-### ImPlotPieChartFlags
-
-```python
-ImPlotPieChartFlags_None = 0
-ImPlotPieChartFlags_Normalize = 1024
-ImPlotPieChartFlags_IgnoreHidden = 2048
-ImPlotPieChartFlags_Exploding = 4096
-```
-
-### ImPlotHeatmapFlags
-
-```python
-ImPlotHeatmapFlags_None = 0
-ImPlotHeatmapFlags_ColMajor = 1024
-```
-
-### ImPlotHistogramFlags
-
-```python
-ImPlotHistogramFlags_None = 0
-ImPlotHistogramFlags_Horizontal = 1024
-ImPlotHistogramFlags_Cumulative = 2048
-ImPlotHistogramFlags_Density = 4096
-ImPlotHistogramFlags_NoOutliers = 8192
-ImPlotHistogramFlags_ColMajor = 16384
-```
-
-### ImPlotDigitalFlags
-
-```python
-ImPlotDigitalFlags_None = 0
-```
-
-### ImPlotImageFlags
-
-```python
-ImPlotImageFlags_None = 0
-```
-
-### ImPlotTextFlags
-
-```python
-ImPlotTextFlags_None = 0
-ImPlotTextFlags_Vertical = 1024
-```
-
-### ImPlotDummyFlags
-
-```python
-ImPlotDummyFlags_None = 0
-```
-
-### ImPlotCond
-
-```python
-ImPlotCond_None = 0
-ImPlotCond_Always = 1
-ImPlotCond_Once = 2
-```
-
-### ImPlotCol
-
-```python
-ImPlotCol_Line = 0
-ImPlotCol_Fill = 1
-ImPlotCol_MarkerOutline = 2
-ImPlotCol_MarkerFill = 3
-ImPlotCol_ErrorBar = 4
-ImPlotCol_FrameBg = 5
-ImPlotCol_PlotBg = 6
-ImPlotCol_PlotBorder = 7
-ImPlotCol_LegendBg = 8
-ImPlotCol_LegendBorder = 9
-ImPlotCol_LegendText = 10
-ImPlotCol_TitleText = 11
-ImPlotCol_InlayText = 12
-ImPlotCol_AxisText = 13
-ImPlotCol_AxisGrid = 14
-ImPlotCol_AxisTick = 15
-ImPlotCol_AxisBg = 16
-ImPlotCol_AxisBgHovered = 17
-ImPlotCol_AxisBgActive = 18
-ImPlotCol_Selection = 19
-ImPlotCol_Crosshairs = 20
-ImPlotCol_COUNT = 21
-```
-
-### ImPlotStyleVar
-
-```python
-ImPlotStyleVar_LineWeight = 0
-ImPlotStyleVar_Marker = 1
-ImPlotStyleVar_MarkerSize = 2
-ImPlotStyleVar_MarkerWeight = 3
-ImPlotStyleVar_FillAlpha = 4
-ImPlotStyleVar_ErrorBarSize = 5
-ImPlotStyleVar_ErrorBarWeight = 6
-ImPlotStyleVar_DigitalBitHeight = 7
-ImPlotStyleVar_DigitalBitGap = 8
-ImPlotStyleVar_PlotBorderSize = 9
-ImPlotStyleVar_MinorAlpha = 10
-ImPlotStyleVar_MajorTickLen = 11
-ImPlotStyleVar_MinorTickLen = 12
-ImPlotStyleVar_MajorTickSize = 13
-ImPlotStyleVar_MinorTickSize = 14
-ImPlotStyleVar_MajorGridSize = 15
-ImPlotStyleVar_MinorGridSize = 16
-ImPlotStyleVar_PlotPadding = 17
-ImPlotStyleVar_LabelPadding = 18
-ImPlotStyleVar_LegendPadding = 19
-ImPlotStyleVar_LegendInnerPadding = 20
-ImPlotStyleVar_LegendSpacing = 21
-ImPlotStyleVar_MousePosPadding = 22
-ImPlotStyleVar_AnnotationPadding = 23
-ImPlotStyleVar_FitPadding = 24
-ImPlotStyleVar_PlotDefaultSize = 25
-ImPlotStyleVar_PlotMinSize = 26
-ImPlotStyleVar_COUNT = 27
-```
-
-### ImPlotScale
-
-```python
-ImPlotScale_Linear = 0
-ImPlotScale_Time = 1
-ImPlotScale_Log10 = 2
-ImPlotScale_SymLog = 3
-```
-
-### ImPlotMarker
-
-```python
-ImPlotMarker_None = -1
-ImPlotMarker_Circle = 0
-ImPlotMarker_Square = 1
-ImPlotMarker_Diamond = 2
-ImPlotMarker_Up = 3
-ImPlotMarker_Down = 4
-ImPlotMarker_Left = 5
-ImPlotMarker_Right = 6
-ImPlotMarker_Cross = 7
-ImPlotMarker_Plus = 8
-ImPlotMarker_Asterisk = 9
-ImPlotMarker_COUNT = 10
-```
-
-### ImPlotColormap
-
-```python
-ImPlotColormap_Deep = 0
-ImPlotColormap_Dark = 1
-ImPlotColormap_Pastel = 2
-ImPlotColormap_Paired = 3
-ImPlotColormap_Viridis = 4
-ImPlotColormap_Plasma = 5
-ImPlotColormap_Hot = 6
-ImPlotColormap_Cool = 7
-ImPlotColormap_Pink = 8
-ImPlotColormap_Jet = 9
-ImPlotColormap_Twilight = 10
-ImPlotColormap_RdBu = 11
-ImPlotColormap_BrBG = 12
-ImPlotColormap_PiYG = 13
-ImPlotColormap_Spectral = 14
-ImPlotColormap_Greys = 15
-```
-
-### ImPlotLocation
-
-```python
-ImPlotLocation_Center = 0
-ImPlotLocation_North = 1
-ImPlotLocation_South = 2
-ImPlotLocation_West = 4
-ImPlotLocation_East = 8
-ImPlotLocation_NorthWest = 5
-ImPlotLocation_NorthEast = 9
-ImPlotLocation_SouthWest = 6
-ImPlotLocation_SouthEast = 10
-```
-
-### ImPlotBin
-
-```python
-ImPlotBin_Sqrt = -1
-ImPlotBin_Sturges = -2
-ImPlotBin_Rice = -3
-ImPlotBin_Scott = -4
-```
-
 ## Constants
 
 ```python
-ImAxis_X1: int = 0
-ImAxis_X2: int = 1
-ImAxis_X3: int = 2
-ImAxis_Y1: int = 3
-ImAxis_Y2: int = 4
-ImAxis_Y3: int = 5
-ImAxis_COUNT: int = 6
-ImPlotFlags_None: int = 0
-ImPlotFlags_NoTitle: int = 1
-ImPlotFlags_NoLegend: int = 2
-ImPlotFlags_NoMouseText: int = 4
-ImPlotFlags_NoInputs: int = 8
-ImPlotFlags_NoMenus: int = 16
-ImPlotFlags_NoBoxSelect: int = 32
-ImPlotFlags_NoFrame: int = 64
-ImPlotFlags_Equal: int = 128
-ImPlotFlags_Crosshairs: int = 256
-ImPlotFlags_CanvasOnly: int = 55
-ImPlotAxisFlags_None: int = 0
-ImPlotAxisFlags_NoLabel: int = 1
-ImPlotAxisFlags_NoGridLines: int = 2
-ImPlotAxisFlags_NoTickMarks: int = 4
-ImPlotAxisFlags_NoTickLabels: int = 8
-ImPlotAxisFlags_NoInitialFit: int = 16
-ImPlotAxisFlags_NoMenus: int = 32
-ImPlotAxisFlags_NoSideSwitch: int = 64
-ImPlotAxisFlags_NoHighlight: int = 128
-ImPlotAxisFlags_Opposite: int = 256
-ImPlotAxisFlags_Foreground: int = 512
-ImPlotAxisFlags_Invert: int = 1024
-ImPlotAxisFlags_AutoFit: int = 2048
-ImPlotAxisFlags_RangeFit: int = 4096
-ImPlotAxisFlags_PanStretch: int = 8192
-ImPlotAxisFlags_LockMin: int = 16384
-ImPlotAxisFlags_LockMax: int = 32768
-ImPlotAxisFlags_Lock: int = 49152
-ImPlotAxisFlags_NoDecorations: int = 15
-ImPlotAxisFlags_AuxDefault: int = 258
-ImPlotSubplotFlags_None: int = 0
-ImPlotSubplotFlags_NoTitle: int = 1
-ImPlotSubplotFlags_NoLegend: int = 2
-ImPlotSubplotFlags_NoMenus: int = 4
-ImPlotSubplotFlags_NoResize: int = 8
-ImPlotSubplotFlags_NoAlign: int = 16
-ImPlotSubplotFlags_ShareItems: int = 32
-ImPlotSubplotFlags_LinkRows: int = 64
-ImPlotSubplotFlags_LinkCols: int = 128
-ImPlotSubplotFlags_LinkAllX: int = 256
-ImPlotSubplotFlags_LinkAllY: int = 512
-ImPlotSubplotFlags_ColMajor: int = 1024
-ImPlotLegendFlags_None: int = 0
-ImPlotLegendFlags_NoButtons: int = 1
-ImPlotLegendFlags_NoHighlightItem: int = 2
-ImPlotLegendFlags_NoHighlightAxis: int = 4
-ImPlotLegendFlags_NoMenus: int = 8
-ImPlotLegendFlags_Outside: int = 16
-ImPlotLegendFlags_Horizontal: int = 32
-ImPlotLegendFlags_Sort: int = 64
-ImPlotMouseTextFlags_None: int = 0
-ImPlotMouseTextFlags_NoAuxAxes: int = 1
-ImPlotMouseTextFlags_NoFormat: int = 2
-ImPlotMouseTextFlags_ShowAlways: int = 4
-ImPlotDragToolFlags_None: int = 0
-ImPlotDragToolFlags_NoCursors: int = 1
-ImPlotDragToolFlags_NoFit: int = 2
-ImPlotDragToolFlags_NoInputs: int = 4
-ImPlotDragToolFlags_Delayed: int = 8
-ImPlotColormapScaleFlags_None: int = 0
-ImPlotColormapScaleFlags_NoLabel: int = 1
-ImPlotColormapScaleFlags_Opposite: int = 2
-ImPlotColormapScaleFlags_Invert: int = 4
-ImPlotItemFlags_None: int = 0
-ImPlotItemFlags_NoLegend: int = 1
-ImPlotItemFlags_NoFit: int = 2
-ImPlotLineFlags_None: int = 0
-ImPlotLineFlags_Segments: int = 1024
-ImPlotLineFlags_Loop: int = 2048
-ImPlotLineFlags_SkipNaN: int = 4096
-ImPlotLineFlags_NoClip: int = 8192
-ImPlotLineFlags_Shaded: int = 16384
-ImPlotScatterFlags_None: int = 0
-ImPlotScatterFlags_NoClip: int = 1024
-ImPlotStairsFlags_None: int = 0
-ImPlotStairsFlags_PreStep: int = 1024
-ImPlotStairsFlags_Shaded: int = 2048
-ImPlotShadedFlags_None: int = 0
-ImPlotBarsFlags_None: int = 0
-ImPlotBarsFlags_Horizontal: int = 1024
-ImPlotBarGroupsFlags_None: int = 0
-ImPlotBarGroupsFlags_Horizontal: int = 1024
-ImPlotBarGroupsFlags_Stacked: int = 2048
-ImPlotErrorBarsFlags_None: int = 0
-ImPlotErrorBarsFlags_Horizontal: int = 1024
-ImPlotStemsFlags_None: int = 0
-ImPlotStemsFlags_Horizontal: int = 1024
-ImPlotInfLinesFlags_None: int = 0
-ImPlotInfLinesFlags_Horizontal: int = 1024
-ImPlotPieChartFlags_None: int = 0
-ImPlotPieChartFlags_Normalize: int = 1024
-ImPlotPieChartFlags_IgnoreHidden: int = 2048
-ImPlotPieChartFlags_Exploding: int = 4096
-ImPlotHeatmapFlags_None: int = 0
-ImPlotHeatmapFlags_ColMajor: int = 1024
-ImPlotHistogramFlags_None: int = 0
-ImPlotHistogramFlags_Horizontal: int = 1024
-ImPlotHistogramFlags_Cumulative: int = 2048
-ImPlotHistogramFlags_Density: int = 4096
-ImPlotHistogramFlags_NoOutliers: int = 8192
-ImPlotHistogramFlags_ColMajor: int = 16384
-ImPlotDigitalFlags_None: int = 0
-ImPlotImageFlags_None: int = 0
-ImPlotTextFlags_None: int = 0
-ImPlotTextFlags_Vertical: int = 1024
-ImPlotDummyFlags_None: int = 0
-ImPlotCond_None: int = 0
-ImPlotCond_Always: int = 1
-ImPlotCond_Once: int = 2
-ImPlotCol_Line: int = 0
-ImPlotCol_Fill: int = 1
-ImPlotCol_MarkerOutline: int = 2
-ImPlotCol_MarkerFill: int = 3
-ImPlotCol_ErrorBar: int = 4
-ImPlotCol_FrameBg: int = 5
-ImPlotCol_PlotBg: int = 6
-ImPlotCol_PlotBorder: int = 7
-ImPlotCol_LegendBg: int = 8
-ImPlotCol_LegendBorder: int = 9
-ImPlotCol_LegendText: int = 10
-ImPlotCol_TitleText: int = 11
-ImPlotCol_InlayText: int = 12
-ImPlotCol_AxisText: int = 13
-ImPlotCol_AxisGrid: int = 14
-ImPlotCol_AxisTick: int = 15
-ImPlotCol_AxisBg: int = 16
-ImPlotCol_AxisBgHovered: int = 17
-ImPlotCol_AxisBgActive: int = 18
-ImPlotCol_Selection: int = 19
-ImPlotCol_Crosshairs: int = 20
-ImPlotCol_COUNT: int = 21
-ImPlotStyleVar_LineWeight: int = 0
-ImPlotStyleVar_Marker: int = 1
-ImPlotStyleVar_MarkerSize: int = 2
-ImPlotStyleVar_MarkerWeight: int = 3
-ImPlotStyleVar_FillAlpha: int = 4
-ImPlotStyleVar_ErrorBarSize: int = 5
-ImPlotStyleVar_ErrorBarWeight: int = 6
-ImPlotStyleVar_DigitalBitHeight: int = 7
-ImPlotStyleVar_DigitalBitGap: int = 8
-ImPlotStyleVar_PlotBorderSize: int = 9
-ImPlotStyleVar_MinorAlpha: int = 10
-ImPlotStyleVar_MajorTickLen: int = 11
-ImPlotStyleVar_MinorTickLen: int = 12
-ImPlotStyleVar_MajorTickSize: int = 13
-ImPlotStyleVar_MinorTickSize: int = 14
-ImPlotStyleVar_MajorGridSize: int = 15
-ImPlotStyleVar_MinorGridSize: int = 16
-ImPlotStyleVar_PlotPadding: int = 17
-ImPlotStyleVar_LabelPadding: int = 18
-ImPlotStyleVar_LegendPadding: int = 19
-ImPlotStyleVar_LegendInnerPadding: int = 20
-ImPlotStyleVar_LegendSpacing: int = 21
-ImPlotStyleVar_MousePosPadding: int = 22
-ImPlotStyleVar_AnnotationPadding: int = 23
-ImPlotStyleVar_FitPadding: int = 24
-ImPlotStyleVar_PlotDefaultSize: int = 25
-ImPlotStyleVar_PlotMinSize: int = 26
-ImPlotStyleVar_COUNT: int = 27
-ImPlotScale_Linear: int = 0
-ImPlotScale_Time: int = 1
-ImPlotScale_Log10: int = 2
-ImPlotScale_SymLog: int = 3
-ImPlotMarker_None: int = -1
-ImPlotMarker_Circle: int = 0
-ImPlotMarker_Square: int = 1
-ImPlotMarker_Diamond: int = 2
-ImPlotMarker_Up: int = 3
-ImPlotMarker_Down: int = 4
-ImPlotMarker_Left: int = 5
-ImPlotMarker_Right: int = 6
-ImPlotMarker_Cross: int = 7
-ImPlotMarker_Plus: int = 8
-ImPlotMarker_Asterisk: int = 9
-ImPlotMarker_COUNT: int = 10
-ImPlotColormap_Deep: int = 0
-ImPlotColormap_Dark: int = 1
-ImPlotColormap_Pastel: int = 2
-ImPlotColormap_Paired: int = 3
-ImPlotColormap_Viridis: int = 4
-ImPlotColormap_Plasma: int = 5
-ImPlotColormap_Hot: int = 6
-ImPlotColormap_Cool: int = 7
-ImPlotColormap_Pink: int = 8
-ImPlotColormap_Jet: int = 9
-ImPlotColormap_Twilight: int = 10
-ImPlotColormap_RdBu: int = 11
-ImPlotColormap_BrBG: int = 12
-ImPlotColormap_PiYG: int = 13
-ImPlotColormap_Spectral: int = 14
-ImPlotColormap_Greys: int = 15
-ImPlotLocation_Center: int = 0
-ImPlotLocation_North: int = 1
-ImPlotLocation_South: int = 2
-ImPlotLocation_West: int = 4
-ImPlotLocation_East: int = 8
-ImPlotLocation_NorthWest: int = 5
-ImPlotLocation_NorthEast: int = 9
-ImPlotLocation_SouthWest: int = 6
-ImPlotLocation_SouthEast: int = 10
-ImPlotBin_Sqrt: int = -1
-ImPlotBin_Sturges: int = -2
-ImPlotBin_Rice: int = -3
-ImPlotBin_Scott: int = -4
+IMPLOT_AUTO: int = -1
+IMPLOT_AUTO_COL: tuple = (0.0, 0.0, 0.0, -1.0)
+ImAxis_X1: ImAxis_ = 0
+ImAxis_X2: ImAxis_ = 1
+ImAxis_X3: ImAxis_ = 2
+ImAxis_Y1: ImAxis_ = 3
+ImAxis_Y2: ImAxis_ = 4
+ImAxis_Y3: ImAxis_ = 5
+ImAxis_COUNT: ImAxis_ = 6
+ImPlotProp_LineColor: ImPlotProp_ = 0
+ImPlotProp_LineColors: ImPlotProp_ = 1
+ImPlotProp_LineWeight: ImPlotProp_ = 2
+ImPlotProp_FillColor: ImPlotProp_ = 3
+ImPlotProp_FillColors: ImPlotProp_ = 4
+ImPlotProp_FillAlpha: ImPlotProp_ = 5
+ImPlotProp_Marker: ImPlotProp_ = 6
+ImPlotProp_MarkerSize: ImPlotProp_ = 7
+ImPlotProp_MarkerSizes: ImPlotProp_ = 8
+ImPlotProp_MarkerLineColor: ImPlotProp_ = 9
+ImPlotProp_MarkerLineColors: ImPlotProp_ = 10
+ImPlotProp_MarkerFillColor: ImPlotProp_ = 11
+ImPlotProp_MarkerFillColors: ImPlotProp_ = 12
+ImPlotProp_Size: ImPlotProp_ = 13
+ImPlotProp_Offset: ImPlotProp_ = 14
+ImPlotProp_Stride: ImPlotProp_ = 15
+ImPlotProp_Flags: ImPlotProp_ = 16
+ImPlotFlags_None: ImPlotFlags_ = 0
+ImPlotFlags_NoTitle: ImPlotFlags_ = 1
+ImPlotFlags_NoLegend: ImPlotFlags_ = 2
+ImPlotFlags_NoMouseText: ImPlotFlags_ = 4
+ImPlotFlags_NoInputs: ImPlotFlags_ = 8
+ImPlotFlags_NoMenus: ImPlotFlags_ = 16
+ImPlotFlags_NoBoxSelect: ImPlotFlags_ = 32
+ImPlotFlags_NoFrame: ImPlotFlags_ = 64
+ImPlotFlags_Equal: ImPlotFlags_ = 128
+ImPlotFlags_Crosshairs: ImPlotFlags_ = 256
+ImPlotFlags_CanvasOnly: ImPlotFlags_ = 55
+ImPlotAxisFlags_None: ImPlotAxisFlags_ = 0
+ImPlotAxisFlags_NoLabel: ImPlotAxisFlags_ = 1
+ImPlotAxisFlags_NoGridLines: ImPlotAxisFlags_ = 2
+ImPlotAxisFlags_NoTickMarks: ImPlotAxisFlags_ = 4
+ImPlotAxisFlags_NoTickLabels: ImPlotAxisFlags_ = 8
+ImPlotAxisFlags_NoInitialFit: ImPlotAxisFlags_ = 16
+ImPlotAxisFlags_NoMenus: ImPlotAxisFlags_ = 32
+ImPlotAxisFlags_NoSideSwitch: ImPlotAxisFlags_ = 64
+ImPlotAxisFlags_NoHighlight: ImPlotAxisFlags_ = 128
+ImPlotAxisFlags_Opposite: ImPlotAxisFlags_ = 256
+ImPlotAxisFlags_Foreground: ImPlotAxisFlags_ = 512
+ImPlotAxisFlags_Invert: ImPlotAxisFlags_ = 1024
+ImPlotAxisFlags_AutoFit: ImPlotAxisFlags_ = 2048
+ImPlotAxisFlags_RangeFit: ImPlotAxisFlags_ = 4096
+ImPlotAxisFlags_PanStretch: ImPlotAxisFlags_ = 8192
+ImPlotAxisFlags_LockMin: ImPlotAxisFlags_ = 16384
+ImPlotAxisFlags_LockMax: ImPlotAxisFlags_ = 32768
+ImPlotAxisFlags_TickLabelsInside: ImPlotAxisFlags_ = 65536
+ImPlotAxisFlags_Lock: ImPlotAxisFlags_ = 49152
+ImPlotAxisFlags_NoDecorations: ImPlotAxisFlags_ = 15
+ImPlotAxisFlags_AuxDefault: ImPlotAxisFlags_ = 258
+ImPlotSubplotFlags_None: ImPlotSubplotFlags_ = 0
+ImPlotSubplotFlags_NoTitle: ImPlotSubplotFlags_ = 1
+ImPlotSubplotFlags_NoLegend: ImPlotSubplotFlags_ = 2
+ImPlotSubplotFlags_NoMenus: ImPlotSubplotFlags_ = 4
+ImPlotSubplotFlags_NoResize: ImPlotSubplotFlags_ = 8
+ImPlotSubplotFlags_NoAlign: ImPlotSubplotFlags_ = 16
+ImPlotSubplotFlags_ShareItems: ImPlotSubplotFlags_ = 32
+ImPlotSubplotFlags_LinkRows: ImPlotSubplotFlags_ = 64
+ImPlotSubplotFlags_LinkCols: ImPlotSubplotFlags_ = 128
+ImPlotSubplotFlags_LinkAllX: ImPlotSubplotFlags_ = 256
+ImPlotSubplotFlags_LinkAllY: ImPlotSubplotFlags_ = 512
+ImPlotSubplotFlags_ColMajor: ImPlotSubplotFlags_ = 1024
+ImPlotLegendFlags_None: ImPlotLegendFlags_ = 0
+ImPlotLegendFlags_NoButtons: ImPlotLegendFlags_ = 1
+ImPlotLegendFlags_NoHighlightItem: ImPlotLegendFlags_ = 2
+ImPlotLegendFlags_NoHighlightAxis: ImPlotLegendFlags_ = 4
+ImPlotLegendFlags_NoMenus: ImPlotLegendFlags_ = 8
+ImPlotLegendFlags_Outside: ImPlotLegendFlags_ = 16
+ImPlotLegendFlags_Horizontal: ImPlotLegendFlags_ = 32
+ImPlotLegendFlags_Sort: ImPlotLegendFlags_ = 64
+ImPlotLegendFlags_Reverse: ImPlotLegendFlags_ = 128
+ImPlotMouseTextFlags_None: ImPlotMouseTextFlags_ = 0
+ImPlotMouseTextFlags_NoAuxAxes: ImPlotMouseTextFlags_ = 1
+ImPlotMouseTextFlags_NoFormat: ImPlotMouseTextFlags_ = 2
+ImPlotMouseTextFlags_ShowAlways: ImPlotMouseTextFlags_ = 4
+ImPlotDragToolFlags_None: ImPlotDragToolFlags_ = 0
+ImPlotDragToolFlags_NoCursors: ImPlotDragToolFlags_ = 1
+ImPlotDragToolFlags_NoFit: ImPlotDragToolFlags_ = 2
+ImPlotDragToolFlags_NoInputs: ImPlotDragToolFlags_ = 4
+ImPlotDragToolFlags_Delayed: ImPlotDragToolFlags_ = 8
+ImPlotDragToolFlags_NoMove: ImPlotDragToolFlags_ = 16
+ImPlotDragToolFlags_NoResize: ImPlotDragToolFlags_ = 32
+ImPlotColormapScaleFlags_None: ImPlotColormapScaleFlags_ = 0
+ImPlotColormapScaleFlags_NoLabel: ImPlotColormapScaleFlags_ = 1
+ImPlotColormapScaleFlags_Opposite: ImPlotColormapScaleFlags_ = 2
+ImPlotColormapScaleFlags_Invert: ImPlotColormapScaleFlags_ = 4
+ImPlotItemFlags_None: ImPlotItemFlags_ = 0
+ImPlotItemFlags_NoLegend: ImPlotItemFlags_ = 1
+ImPlotItemFlags_NoFit: ImPlotItemFlags_ = 2
+ImPlotLineFlags_None: ImPlotLineFlags_ = 0
+ImPlotLineFlags_Segments: ImPlotLineFlags_ = 1024
+ImPlotLineFlags_Loop: ImPlotLineFlags_ = 2048
+ImPlotLineFlags_SkipNaN: ImPlotLineFlags_ = 4096
+ImPlotLineFlags_NoClip: ImPlotLineFlags_ = 8192
+ImPlotLineFlags_Shaded: ImPlotLineFlags_ = 16384
+ImPlotScatterFlags_None: ImPlotScatterFlags_ = 0
+ImPlotScatterFlags_NoClip: ImPlotScatterFlags_ = 1024
+ImPlotBubblesFlags_None: ImPlotBubblesFlags_ = 0
+ImPlotPolygonFlags_None: ImPlotPolygonFlags_ = 0
+ImPlotPolygonFlags_Concave: ImPlotPolygonFlags_ = 1024
+ImPlotStairsFlags_None: ImPlotStairsFlags_ = 0
+ImPlotStairsFlags_PreStep: ImPlotStairsFlags_ = 1024
+ImPlotStairsFlags_Shaded: ImPlotStairsFlags_ = 2048
+ImPlotShadedFlags_None: ImPlotShadedFlags_ = 0
+ImPlotBarsFlags_None: ImPlotBarsFlags_ = 0
+ImPlotBarsFlags_Horizontal: ImPlotBarsFlags_ = 1024
+ImPlotBarGroupsFlags_None: ImPlotBarGroupsFlags_ = 0
+ImPlotBarGroupsFlags_Horizontal: ImPlotBarGroupsFlags_ = 1024
+ImPlotBarGroupsFlags_Stacked: ImPlotBarGroupsFlags_ = 2048
+ImPlotErrorBarsFlags_None: ImPlotErrorBarsFlags_ = 0
+ImPlotErrorBarsFlags_Horizontal: ImPlotErrorBarsFlags_ = 1024
+ImPlotStemsFlags_None: ImPlotStemsFlags_ = 0
+ImPlotStemsFlags_Horizontal: ImPlotStemsFlags_ = 1024
+ImPlotInfLinesFlags_None: ImPlotInfLinesFlags_ = 0
+ImPlotInfLinesFlags_Horizontal: ImPlotInfLinesFlags_ = 1024
+ImPlotPieChartFlags_None: ImPlotPieChartFlags_ = 0
+ImPlotPieChartFlags_Normalize: ImPlotPieChartFlags_ = 1024
+ImPlotPieChartFlags_IgnoreHidden: ImPlotPieChartFlags_ = 2048
+ImPlotPieChartFlags_Exploding: ImPlotPieChartFlags_ = 4096
+ImPlotPieChartFlags_NoSliceBorder: ImPlotPieChartFlags_ = 8192
+ImPlotHeatmapFlags_None: ImPlotHeatmapFlags_ = 0
+ImPlotHeatmapFlags_ColMajor: ImPlotHeatmapFlags_ = 1024
+ImPlotHistogramFlags_None: ImPlotHistogramFlags_ = 0
+ImPlotHistogramFlags_Horizontal: ImPlotHistogramFlags_ = 1024
+ImPlotHistogramFlags_Cumulative: ImPlotHistogramFlags_ = 2048
+ImPlotHistogramFlags_Density: ImPlotHistogramFlags_ = 4096
+ImPlotHistogramFlags_NoOutliers: ImPlotHistogramFlags_ = 8192
+ImPlotHistogramFlags_ColMajor: ImPlotHistogramFlags_ = 16384
+ImPlotDigitalFlags_None: ImPlotDigitalFlags_ = 0
+ImPlotImageFlags_None: ImPlotImageFlags_ = 0
+ImPlotTextFlags_None: ImPlotTextFlags_ = 0
+ImPlotTextFlags_Vertical: ImPlotTextFlags_ = 1024
+ImPlotDummyFlags_None: ImPlotDummyFlags_ = 0
+ImPlotCond_None: ImPlotCond_ = 0
+ImPlotCond_Always: ImPlotCond_ = 1
+ImPlotCond_Once: ImPlotCond_ = 2
+ImPlotCol_FrameBg: ImPlotCol_ = 0
+ImPlotCol_PlotBg: ImPlotCol_ = 1
+ImPlotCol_PlotBorder: ImPlotCol_ = 2
+ImPlotCol_LegendBg: ImPlotCol_ = 3
+ImPlotCol_LegendBorder: ImPlotCol_ = 4
+ImPlotCol_LegendText: ImPlotCol_ = 5
+ImPlotCol_TitleText: ImPlotCol_ = 6
+ImPlotCol_InlayText: ImPlotCol_ = 7
+ImPlotCol_AxisText: ImPlotCol_ = 8
+ImPlotCol_AxisGrid: ImPlotCol_ = 9
+ImPlotCol_AxisTick: ImPlotCol_ = 10
+ImPlotCol_AxisBg: ImPlotCol_ = 11
+ImPlotCol_AxisBgHovered: ImPlotCol_ = 12
+ImPlotCol_AxisBgActive: ImPlotCol_ = 13
+ImPlotCol_Selection: ImPlotCol_ = 14
+ImPlotCol_Crosshairs: ImPlotCol_ = 15
+ImPlotCol_COUNT: ImPlotCol_ = 16
+ImPlotStyleVar_PlotDefaultSize: ImPlotStyleVar_ = 0
+ImPlotStyleVar_PlotMinSize: ImPlotStyleVar_ = 1
+ImPlotStyleVar_PlotBorderSize: ImPlotStyleVar_ = 2
+ImPlotStyleVar_MinorAlpha: ImPlotStyleVar_ = 3
+ImPlotStyleVar_MajorTickLen: ImPlotStyleVar_ = 4
+ImPlotStyleVar_MinorTickLen: ImPlotStyleVar_ = 5
+ImPlotStyleVar_MajorTickSize: ImPlotStyleVar_ = 6
+ImPlotStyleVar_MinorTickSize: ImPlotStyleVar_ = 7
+ImPlotStyleVar_MajorGridSize: ImPlotStyleVar_ = 8
+ImPlotStyleVar_MinorGridSize: ImPlotStyleVar_ = 9
+ImPlotStyleVar_PlotPadding: ImPlotStyleVar_ = 10
+ImPlotStyleVar_LabelPadding: ImPlotStyleVar_ = 11
+ImPlotStyleVar_LegendPadding: ImPlotStyleVar_ = 12
+ImPlotStyleVar_LegendInnerPadding: ImPlotStyleVar_ = 13
+ImPlotStyleVar_LegendSpacing: ImPlotStyleVar_ = 14
+ImPlotStyleVar_MousePosPadding: ImPlotStyleVar_ = 15
+ImPlotStyleVar_AnnotationPadding: ImPlotStyleVar_ = 16
+ImPlotStyleVar_FitPadding: ImPlotStyleVar_ = 17
+ImPlotStyleVar_DigitalPadding: ImPlotStyleVar_ = 18
+ImPlotStyleVar_DigitalSpacing: ImPlotStyleVar_ = 19
+ImPlotStyleVar_COUNT: ImPlotStyleVar_ = 20
+ImPlotScale_Linear: ImPlotScale_ = 0
+ImPlotScale_Time: ImPlotScale_ = 1
+ImPlotScale_Log10: ImPlotScale_ = 2
+ImPlotScale_SymLog: ImPlotScale_ = 3
+ImPlotMarker_None: ImPlotMarker_ = -2
+ImPlotMarker_Auto: ImPlotMarker_ = -1
+ImPlotMarker_Circle: ImPlotMarker_ = 0
+ImPlotMarker_Square: ImPlotMarker_ = 1
+ImPlotMarker_Diamond: ImPlotMarker_ = 2
+ImPlotMarker_Up: ImPlotMarker_ = 3
+ImPlotMarker_Down: ImPlotMarker_ = 4
+ImPlotMarker_Left: ImPlotMarker_ = 5
+ImPlotMarker_Right: ImPlotMarker_ = 6
+ImPlotMarker_Cross: ImPlotMarker_ = 7
+ImPlotMarker_Plus: ImPlotMarker_ = 8
+ImPlotMarker_Asterisk: ImPlotMarker_ = 9
+ImPlotMarker_Vertical: ImPlotMarker_ = 10
+ImPlotMarker_Horizontal: ImPlotMarker_ = 11
+ImPlotMarker_COUNT: ImPlotMarker_ = 12
+ImPlotColormap_Deep: ImPlotColormap_ = 0
+ImPlotColormap_Dark: ImPlotColormap_ = 1
+ImPlotColormap_Pastel: ImPlotColormap_ = 2
+ImPlotColormap_Paired: ImPlotColormap_ = 3
+ImPlotColormap_Viridis: ImPlotColormap_ = 4
+ImPlotColormap_Plasma: ImPlotColormap_ = 5
+ImPlotColormap_Hot: ImPlotColormap_ = 6
+ImPlotColormap_Cool: ImPlotColormap_ = 7
+ImPlotColormap_Pink: ImPlotColormap_ = 8
+ImPlotColormap_Jet: ImPlotColormap_ = 9
+ImPlotColormap_Twilight: ImPlotColormap_ = 10
+ImPlotColormap_RdBu: ImPlotColormap_ = 11
+ImPlotColormap_BrBG: ImPlotColormap_ = 12
+ImPlotColormap_PiYG: ImPlotColormap_ = 13
+ImPlotColormap_Spectral: ImPlotColormap_ = 14
+ImPlotColormap_Greys: ImPlotColormap_ = 15
+ImPlotLocation_Center: ImPlotLocation_ = 0
+ImPlotLocation_North: ImPlotLocation_ = 1
+ImPlotLocation_South: ImPlotLocation_ = 2
+ImPlotLocation_West: ImPlotLocation_ = 4
+ImPlotLocation_East: ImPlotLocation_ = 8
+ImPlotLocation_NorthWest: ImPlotLocation_ = 5
+ImPlotLocation_NorthEast: ImPlotLocation_ = 9
+ImPlotLocation_SouthWest: ImPlotLocation_ = 6
+ImPlotLocation_SouthEast: ImPlotLocation_ = 10
+ImPlotBin_Sqrt: ImPlotBin_ = -1
+ImPlotBin_Sturges: ImPlotBin_ = -2
+ImPlotBin_Rice: ImPlotBin_ = -3
+ImPlotBin_Scott: ImPlotBin_ = -4
 ```

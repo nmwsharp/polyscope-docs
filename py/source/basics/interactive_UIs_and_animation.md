@@ -463,7 +463,7 @@ def callback():
     # Add a plot            
     if psimplot.BeginPlot("test line plot"):
         psimplot.PlotLine("line plot", np.random.rand(10))
-        psimplot.PlotInfLines("horizontal lines", np.random.rand(3), psimplot.ImPlotInfLinesFlags_Horizontal)
+        psimplot.PlotInfLines("horizontal lines", np.random.rand(3), psimplot.ImPlotSpec(Flags=psimplot.ImPlotInfLinesFlags_Horizontal))
         psimplot.EndPlot()
 
 
