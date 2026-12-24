@@ -61,6 +61,22 @@ To integrate Polyscope with an existing Visual Studio project:
 
 Polyscope has been verified to compile in Visual Studio 2019 & 2017; other versions should work but have not been tested! Polyscope uses only C++11 language features, but does make advanced use of templates (for instance, SFINAE), which some older versions of MSVC do not fully support.  To test Polyscope on your machine, you can compile the demo app with `examples/demo-app/CMakeLists.txt`.
 
+### Bazel
+
+Polyscope is also available as a [Bazel](https://bazel.build/) module in the [Bazel Central Registry](https://registry.bazel.build/modules/polyscope). Copy the `bazel_dep(...)` line for the latest version from that page into your `MODULE.bazel`, then add Polyscope to the `deps` of your target:
+
+```python
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "main",
+    srcs = ["main.cpp"],
+    deps = ["@polyscope"],
+)
+```
+
+The `load()` line also requires a `bazel_dep` on [`rules_cc`](https://registry.bazel.build/modules/rules_cc). For tests on headless machines, depend on `@polyscope//:polyscope_mock` instead, which is built with only the [mock backend](#backends).
+
 ### Dependencies
 
 Polyscope packages all of its source code dependencies with the repository. You may need to install a few standard OS-level packages for things like openGL and windowing support.
