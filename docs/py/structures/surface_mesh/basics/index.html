@@ -900,8 +900,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating-a-mesh" class="md-nav__link">
-    Updating a mesh
+  <a href="#back-face-policies" class="md-nav__link">
+    Back face policies
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
   </a>
   
 </li>
@@ -914,8 +921,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#back-face-policies" class="md-nav__link">
-    Back face policies
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1400,6 +1407,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1464,20 +1485,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1493,7 +1500,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1618,6 +1625,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1652,8 +1724,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating-a-mesh" class="md-nav__link">
-    Updating a mesh
+  <a href="#back-face-policies" class="md-nav__link">
+    Back face policies
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
   </a>
   
 </li>
@@ -1666,8 +1745,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#back-face-policies" class="md-nav__link">
-    Back face policies
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1714,7 +1793,7 @@
 </code></pre></div></p>
 <p>Surface meshes are registered with Polyscope by passing the location of each vertex in the mesh, as well as the vertex indices for each face.</p>
 <details class="func" open="open">
-<summary><code class="highlight"><span class="n">register_surface_mesh</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">smooth_shade</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></summary>
+<summary><code class="highlight"><span class="n">register_surface_mesh</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">smooth_shade</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shade_style</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></summary>
 <p>Add a new surface mesh structure to Polyscope.</p>
 <ul>
 <li><code>name</code> string, a name for the structure</li>
@@ -1728,6 +1807,7 @@
 <li><code>edge_color</code> float 3-tuple, default color values for edges of the mesh as rgb in [0,1] (be sure to set <code>edge_width</code> too)</li>
 <li><code>edge_width</code> float, width of edges in rendered mesh; default sets <code>0</code> to disable edges, <code>1</code> is a reasonable value to enable</li>
 <li><code>smooth_shade</code> boolean, if <code>True</code> use smooth shading (default: <code>False</code> for flat shading)</li>
+<li><code>shade_style</code> string, one of <code>smooth</code> or <code>flat</code> (see options below)</li>
 <li><code>material</code> string, name of material to use for the mesh</li>
 </ul>
 <p>if not specified, these optional parameters will assume a reasonable default value, or a <a href="../../../basics/parameters/#persistent-values">persistent value</a> if previously set.</p>
@@ -1739,32 +1819,6 @@
 <p>Polyscope quantities are ordered arrays of data, but not everyone can agree on the ordering of elements in a mesh. See <a href="../indexing_convention/">indexing conventions</a>.</p>
 <p>The default ordering is probably the same as yours for data on <strong>vertices, faces, and corners</strong>. However, data on <strong>edges and halfedges</strong> is much more likely to require setting an ordering.</p>
 </div>
-<h2 id="updating-a-mesh">Updating a mesh<a class="headerlink" href="#updating-a-mesh" title="Permanent link">&para;</a></h2>
-<p>The locations of the vertices in a mesh can be updated with the member function <code>update_vertex_positions(newPositions)</code>. All quantities will be preserved. Changing the connectivity or element counts in a mesh is not supported, you will need to register a new mesh (perhaps with the same name to overwrite).</p>
-<details class="func">
-<summary><code class="highlight"><span class="n">SurfaceMesh</span><span class="o">.</span><span class="n">update_vertex_positions</span><span class="p">(</span><span class="n">newPos</span><span class="p">)</span></code></summary>
-<p>Update the vertex positions in a surface mesh structure. <code>newPos</code> must be valid input as to initially construct the vertex positions, with the same number of vertices.</p>
-</details>
-<div class="admonition note">
-<p class="admonition-title">SimpleTriangleMesh is made for speed</p>
-<p>Updating a <code>SurfaceMesh</code> is already pretty efficient, and for small-medium sized meshes you can even do it every frame. Even re-registering a new mesh from scratch each frame is probably faster than you&rsquo;d think.</p>
-<p>However, if you are working with large meshes and just want to put triangles on the screen as efficiently as possible, check out the alternate <a href="/py//structures/surface_mesh/simple_triangle_mesh"><code>SimpleTriangleMesh</code></a> structure. It has a limited feature set, but is more performant and supports faster updates to both vertex positions and face connectivity, as well as on-device GPU updates without a CPU round-trip.</p>
-</div>
-<h2 id="picking-and-selection">Picking and Selection<a class="headerlink" href="#picking-and-selection" title="Permanent link">&para;</a></h2>
-<p>&ldquo;Picking&rdquo; refers to selecting and inspecting elements by clicking on the object in the scene.  <a href="/py//basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene">See the section on picking for more info</a>.</p>
-<p>Additional information about a pick which hits a mesh can be retrieved from the <code>PickResult.structure_data</code> dictionary field.</p>
-<p>We can also set which mesh elements are selectable (for instance, to make only vertices be returned from pick queries). This option can be set programmatically as <code>SurfaceMesh.set_selection_mode(newMode)</code>, or from the UI. The available selection modes are:</p>
-<ul>
-<li>
-<p><code>"auto"</code>: Vertices and faces can always be selected. Edges, corners, halfedges can only be selected once they are in-use by some quantity. You can manually call <code>SurfaceMesh.mark_edges_as_used()</code>, to act as if edges are in use and make them pickable, etc. The same goes for <code>SurfaceMesh.mark_corners_as_used()</code> and <code>SurfaceMesh.mark_halfedges_as_used()</code>. If you mark edges or halfedges as used, you much also set their element ordering as described in the <a href="../indexing_convention/">indexing conventions</a>.</p>
-</li>
-<li>
-<p><code>"vertices_only"</code>: Only vertices can be selected</p>
-</li>
-<li>
-<p><code>"faces_only"</code>: Only faces can be selected</p>
-</li>
-</ul>
 <h2 id="back-face-policies">Back face policies<a class="headerlink" href="#back-face-policies" title="Permanent link">&para;</a></h2>
 <p>The faces of a mesh are implicitly given an outward orientation by the order in which the vertices are listed. The standard convention, which Polyscope respects, is that a counter-clockwise ordering of vertices defines the &ldquo;outward&rdquo; direction. Faces which are viewed from behind are referred to as <em>back faces</em>; they can arise when a surface is viewed from the inside, or if a mesh is not properly oriented. Polyscope offers several options for how back faces are displayed.</p>
 <p><img alt="backface policies diagram" src="../../../media/backface_diagram.png" /></p>
@@ -1789,6 +1843,44 @@
 <p>Set the color to be used for custom back face coloring as a 3-tuple of floats on [0,1]. Has no effect unless the back face policy is <code>custom</code>.</p>
 <p>There is also a corresponding <code>get_back_face_color()</code>.</p>
 </details>
+<h2 id="updates-and-animation">Updates and Animation<a class="headerlink" href="#updates-and-animation" title="Permanent link">&para;</a></h2>
+<p>The locations of the vertices in a mesh can be updated in-place with <code>update_vertex_positions(newPositions)</code>. All quantities are preserved and can be updated via their <code>update_data()</code> function. Changing connectivity or element counts is not supported on <code>SurfaceMesh</code>—use <a href="/py//structures/surface_mesh/simple_triangle_mesh"><code>SimpleTriangleMesh</code></a> for dynamic topology, or re-register with the same name.</p>
+<p>Direct GPU updates are also possible by passing <a href="/py//features/direct_gpu_updates/">CUDA-resident GPU arrays</a> directly to this function. Note that flat shading, face normals, and face centers stay on the GPU, while smooth shading and tangent-space vectors incur a CPU readback of vertex positions.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps_mesh</span><span class="o">.</span><span class="n">update_vertex_positions</span><span class="p">(</span><span class="n">new_vertices</span><span class="p">)</span>
+<span class="n">scalar_q</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_values</span><span class="p">)</span>
+</code></pre></div>
+<details class="func">
+<summary><code class="highlight"><span class="n">SurfaceMesh</span><span class="o">.</span><span class="n">update_vertex_positions</span><span class="p">(</span><span class="n">newPos</span><span class="p">)</span></code></summary>
+<p>Update the vertex positions in a surface mesh structure. <code>newPos</code> must be valid input as to initially construct the vertex positions, with the same number of vertices.</p>
+</details>
+<div class="admonition note">
+<p class="admonition-title">SimpleTriangleMesh is made for speed</p>
+<p>Updating a <code>SurfaceMesh</code> is already pretty efficient, and for small-medium sized meshes you can even do it every frame. Even re-registering a new mesh from scratch each frame is probably faster than you&rsquo;d think.</p>
+<p>However, if you are working with large meshes and just want to put triangles on the screen as efficiently as possible, check out the alternate <a href="/py//structures/surface_mesh/simple_triangle_mesh"><code>SimpleTriangleMesh</code></a> structure. It has a limited feature set, but is more performant and supports faster updates to both vertex positions and face connectivity, as well as on-device GPU updates without a CPU round-trip.</p>
+</div>
+<h2 id="picking-and-selection">Picking and Selection<a class="headerlink" href="#picking-and-selection" title="Permanent link">&para;</a></h2>
+<p>&ldquo;Picking&rdquo; refers to selecting and inspecting elements by clicking on the object in the scene.  <a href="/py//basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene">See the section on picking for more info</a>.</p>
+<p>Additional information about a pick which hits a mesh can be retrieved from the <code>PickResult.structure_data</code> dictionary field.</p>
+<p>We can also set which mesh elements are selectable (for instance, to make only vertices be returned from pick queries). This option can be set programmatically as <code>SurfaceMesh.set_selection_mode(newMode)</code>, or from the UI. The available selection modes are:</p>
+<ul>
+<li>
+<p><code>"auto"</code>: Vertices and faces can always be selected. Edges, corners, halfedges can only be selected once they are in-use by some quantity. You can manually call <code>SurfaceMesh.mark_edges_as_used()</code>, to act as if edges are in use and make them pickable, etc. The same goes for <code>SurfaceMesh.mark_corners_as_used()</code> and <code>SurfaceMesh.mark_halfedges_as_used()</code>. If you mark edges or halfedges as used, you much also set their element ordering as described in the <a href="../indexing_convention/">indexing conventions</a>.</p>
+</li>
+<li>
+<p><code>"vertices_only"</code>: Only vertices can be selected</p>
+</li>
+<li>
+<p><code>"faces_only"</code>: Only faces can be selected</p>
+</li>
+</ul>
+<h2 id="index-labels">Index labels<a class="headerlink" href="#index-labels" title="Permanent link">&para;</a></h2>
+<p>To debug indexing, label the vertex and face indices in the scene with <code>add_vertex_index_labels()</code> and <code>add_face_index_labels()</code>. This is also available in the &ldquo;Index Labels&rdquo; submenu in the UI. See <a href="/py//features/messages/#integer-labels">Annotations</a> for options.</p>
+<p><img alt="index labels" src="/py//media/index_labels_surface_mesh.jpg" style="display: block; margin: 0 auto;" width="450" /></p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="n">mesh</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_surface_mesh</span><span class="p">(</span><span class="s2">"mesh"</span><span class="p">,</span> <span class="n">verts</span><span class="p">,</span> <span class="n">faces</span><span class="p">)</span>
+<span class="n">mesh</span><span class="o">.</span><span class="n">add_vertex_index_labels</span><span class="p">()</span>
+<span class="n">mesh</span><span class="o">.</span><span class="n">add_face_index_labels</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">background_color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">))</span>
+</code></pre></div></p>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h2>
 <p>Options control the appearance of the mesh. These options can also be passed as keyword arguments to the initial <code>register_surface_mesh()</code>, as noted above.  See <a href="/py//structures/structure_management/#structure-options">structure management</a> for options common to all structures such as enabling/disabling, transforms, and transparency.</p>
 <table>
@@ -1828,6 +1920,13 @@
 <td>use smooth shading along faces or simple flat faces</td>
 <td><code class="highlight"><span class="n">get_smoooth_shade</span><span class="p">()</span></code></td>
 <td><code class="highlight"><span class="n">set_smooth_shade</span><span class="p">(</span><span class="n">isSmooth</span><span class="p">)</span></code></td>
+<td><a href="../../../basics/parameters/#persistent-values">yes</a></td>
+</tr>
+<tr>
+<td>shade style</td>
+<td><code>smooth</code> or <code>flat</code> (one normal per polygon face)</td>
+<td><code class="highlight"><span class="n">get_shade_style</span><span class="p">()</span></code></td>
+<td><code class="highlight"><span class="n">set_shade_style</span><span class="p">(</span><span class="n">val</span><span class="p">)</span></code></td>
 <td><a href="../../../basics/parameters/#persistent-values">yes</a></td>
 </tr>
 <tr>

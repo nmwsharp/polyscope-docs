@@ -928,20 +928,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1401,6 +1387,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updating-images" class="md-nav__link">
+    Updating Images
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#image-options" class="md-nav__link">
     Image Options
   </a>
@@ -1424,6 +1417,20 @@
     <li class="md-nav__item">
       <a href="../render_images/" class="md-nav__link">
         Render Images
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integer_labels/" class="md-nav__link">
+        Integer Labels
       </a>
     </li>
   
@@ -1494,20 +1501,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1523,7 +1516,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1668,12 +1661,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1823,6 +1881,13 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating-images" class="md-nav__link">
+    Updating Images
+  </a>
   
 </li>
       
@@ -2059,16 +2124,16 @@ The limits (<code>vminmax</code>) of the colormap range are given by the two num
 <p>RGB values are interpreted in the range <code>[0,1]</code>.</p>
 </details>
 <details class="func">
-<summary><code class="highlight"><span class="n">ColorImageQuantiy</span><span class="o">*</span><span class="w"> </span><span class="n">addColorAlphaImageQuantity</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">height</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">values_rgba</span><span class="p">,</span><span class="w"> </span><span class="n">ImageOrigin</span><span class="w"> </span><span class="n">imageOrigin</span><span class="p">)</span></code></summary>
-<p>Add an image of rgb color values</p>
+<summary><code class="highlight"><span class="n">ColorAlphaImageQuantity</span><span class="o">*</span><span class="w"> </span><span class="n">addColorAlphaImageQuantity</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">height</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">values_rgba</span><span class="p">,</span><span class="w"> </span><span class="n">ImageOrigin</span><span class="w"> </span><span class="n">imageOrigin</span><span class="p">)</span></code></summary>
+<p>Add an image of rgba color values</p>
 <ul>
 <li><code>width</code> and <code>height</code> are dimensions in pixels</li>
 <li><code>values_rgba</code> is a <strong>flattened</strong> array of rgba values per pixel. The type should be <a href="/data_adaptors">adaptable</a> to a 4-vector array of <code>float</code>s. See the note above about image array layouts.</li>
 <li><code>imageOrigin</code> is the row origin convention, see above</li>
 </ul>
-<p>RGB values are interpreted in the range <code>[0,1]</code>.</p>
+<p>RGBA values are interpreted in the range <code>[0,1]</code>.</p>
 </details>
-<p>By default, alpha values are interpreted to be non-premultiplied. Use  <code>colorAlphaImage-&gt;setIsPremultiplied(true);</code> to directly pass premultiplied alpha images.</p>
+<p>By default, alpha values are interpreted to be non-premultiplied. Use <code>colorAlphaImage-&gt;setIsPremultiplied(true);</code> to directly pass premultiplied alpha images.</p>
 <h3 id="color-quantity-options">Color Quantity Options<a class="headerlink" href="#color-quantity-options" title="Permanent link">&para;</a></h3>
 <p>These options and behaviors are available for all types of color quantities on any structure.</p>
 <table>
@@ -2091,6 +2156,13 @@ The limits (<code>vminmax</code>) of the colormap range are given by the two num
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="updating-images">Updating Images<a class="headerlink" href="#updating-images" title="Permanent link">&para;</a></h2>
+<p>Image pixel values can be updated in-place via <code>updateData()</code>, keeping the image resolution fixed; changing resolution is not supported (re-register with the same name instead). <code>ScalarImageQuantity::values</code> and <code>ColorAlphaImageQuantity::colors</code> also support direct 2D texture <a href="/features/direct_gpu_updates/">CUDA interop</a>. Note that CUDA–OpenGL does not support 3-channel <code>RGB</code> textures (<code>ColorImageQuantity</code>), so use the 4-channel RGBA <code>ColorAlphaImageQuantity</code> (with alpha set to <code>1.0</code>) for direct GPU updates.</p>
+<div class="highlight"><pre><span></span><code><span class="n">scalarImage</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newScalarVals</span><span class="p">);</span><span class="w">     </span><span class="c1">// must match width * height</span>
+<span class="n">colorImage</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newColorRGB</span><span class="p">);</span><span class="w">        </span><span class="c1">// 3-channel RGB</span>
+<span class="n">colorAlphaImage</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newColorRGBA</span><span class="p">);</span><span class="w">  </span><span class="c1">// 4-channel RGBA</span>
+</code></pre></div>
 <hr />
 <h2 id="image-options">Image Options<a class="headerlink" href="#image-options" title="Permanent link">&para;</a></h2>
 <p>These options are common to all images</p>

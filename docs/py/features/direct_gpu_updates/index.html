@@ -8,27 +8,25 @@
       
       
       
-        <link rel="canonical" href="https://polyscope.run/structures/surface_mesh/misc_quantities/">
+        <link rel="canonical" href="https://polyscope.run/py/features/direct_gpu_updates/">
       
       
-        <link rel="prev" href="../parameterization_quantities/">
+        <link rel="prev" href="../headless_rendering/">
       
       
-        <link rel="next" href="../indexing_convention/">
-      
-      <link rel="icon" href="../../../media/icons/material/baseline_highlight_black_18dp.png">
+      <link rel="icon" href="../../media/icons/material/baseline_highlight_black_18dp.png">
       <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.13">
     
     
       
-        <title>Misc Quantities - Polyscope - C++</title>
+        <title>Direct GPU Updates - Polyscope - Python</title>
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ffa9267a.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ffa9267a.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a0c5b2b5.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.a0c5b2b5.min.css">
       
       
 
@@ -44,9 +42,9 @@
       
     
     
-      <link rel="stylesheet" href="../../../extras.css">
+      <link rel="stylesheet" href="../../extras.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -71,7 +69,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#surface-graph-quantity" class="md-skip">
+        <a href="#direct-gpu-updates" class="md-skip">
           Skip to content
         </a>
       
@@ -113,10 +111,10 @@
 
     <!-- Link to home -->
     <a
-      href="../../.."
-      title="Polyscope - C++"
+      href="../.."
+      title="Polyscope - Python"
       class="md-header__button md-logo"
-      aria-label="Polyscope - C++"
+      aria-label="Polyscope - Python"
       data-md-component="logo"
     >
       
@@ -135,13 +133,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Polyscope - C++
+            Polyscope - Python
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Misc Quantities
+              Direct GPU Updates
             
           </span>
         </div>
@@ -194,12 +192,12 @@
     
     <!-- ADDED BY NSHARP language selector -->
     <div class="md-flex__cell md-flex__cell--shrink">
-      <a href="https://polyscope.run" class="lang-button">
+      <a href="https://polyscope.run" class="lang-button lang-button-inactive">
         C++
       </a>
     </div>
     <div class="md-flex__cell md-flex__cell--shrink">
-      <a href="https://polyscope.run/py" class="lang-button lang-button-inactive">
+      <a href="https://polyscope.run/py" class="lang-button">
         Python
       </a>
     </div>
@@ -245,13 +243,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Polyscope - C++" class="md-nav__button md-logo" aria-label="Polyscope - C++" data-md-component="logo">
+    <a href="../.." title="Polyscope - Python" class="md-nav__button md-logo" aria-label="Polyscope - Python" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 10 6 5h12l-3 5H9m9-6H6V2h12v2M9 22V11h6v11H9m3-9a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1Z"/></svg>
 
     </a>
-    Polyscope - C++
+    Polyscope - Python
   </label>
   
     <div class="md-nav__source">
@@ -276,7 +274,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../.." class="md-nav__link">
+      <a href="../.." class="md-nav__link">
         Home
       </a>
     </li>
@@ -320,7 +318,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../about/release_notes/" class="md-nav__link">
+      <a href="../../about/release_notes/" class="md-nav__link">
         Release Notes
       </a>
     </li>
@@ -334,7 +332,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../about/license/" class="md-nav__link">
+      <a href="../../about/license/" class="md-nav__link">
         License
       </a>
     </li>
@@ -348,7 +346,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../about/dependencies/" class="md-nav__link">
+      <a href="../../about/dependencies/" class="md-nav__link">
         Dependencies
       </a>
     </li>
@@ -362,7 +360,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../about/contributing/" class="md-nav__link">
+      <a href="../../about/contributing/" class="md-nav__link">
         Contributing
       </a>
     </li>
@@ -384,8 +382,8 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../building/" class="md-nav__link">
-        Building
+      <a href="../../installing/" class="md-nav__link">
+        Installing
       </a>
     </li>
   
@@ -399,7 +397,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../FAQ/" class="md-nav__link">
+      <a href="../../FAQ/" class="md-nav__link">
         FAQ, Tips, and Tricks
       </a>
     </li>
@@ -413,10 +411,130 @@
   
   
   
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          Basics
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Basics
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
     <li class="md-nav__item">
-      <a href="../../../data_adaptors/" class="md-nav__link">
-        Data Adaptors
+      <a href="../../basics/flow/" class="md-nav__link">
+        Basic Flow
       </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/program_options/" class="md-nav__link">
+        Program Options
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/scene_options/" class="md-nav__link">
+        Scene Options
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/camera_controls/" class="md-nav__link">
+        Managing Views & Cameras
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/interactive_UIs_and_animation/" class="md-nav__link">
+        Interactive UIs & Animation
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/custom_UIs/imgui_api/" class="md-nav__link">
+        ImGui Python API
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/custom_UIs/implot_api/" class="md-nav__link">
+        ImPlot Python API
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -441,14 +559,14 @@
       
       
         <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-          Basics
+          Structures and Quantities
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_6">
           <span class="md-nav__icon md-icon"></span>
-          Basics
+          Structures and Quantities
         </label>
         <ul class="md-nav__list" data-md-scrollfix>
           
@@ -458,8 +576,49 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../basics/flow/" class="md-nav__link">
-        Basic Flow
+      <a href="../../structures/structure_management/" class="md-nav__link">
+        Structure Management
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          Point Cloud
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          Point Cloud
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/point_cloud/basics/" class="md-nav__link">
+        Basics
       </a>
     </li>
   
@@ -472,8 +631,8 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../basics/program_options/" class="md-nav__link">
-        Program Options
+      <a href="../../structures/point_cloud/scalar_quantities/" class="md-nav__link">
+        Scalar Quantities
       </a>
     </li>
   
@@ -486,8 +645,8 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../basics/scene_options/" class="md-nav__link">
-        Scene Options
+      <a href="../../structures/point_cloud/color_quantities/" class="md-nav__link">
+        Color Quantities
       </a>
     </li>
   
@@ -500,8 +659,8 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../basics/camera_controls/" class="md-nav__link">
-        Managing Views & Cameras
+      <a href="../../structures/point_cloud/vector_quantities/" class="md-nav__link">
+        Vector Quantities
       </a>
     </li>
   
@@ -514,8 +673,864 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../basics/interactive_UIs_and_animation/" class="md-nav__link">
-        Interactive UIs & Animation
+      <a href="../../structures/point_cloud/parameterization_quantities/" class="md-nav__link">
+        Parameterization Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/point_cloud/variable_radius/" class="md-nav__link">
+        Variable Radius
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/point_cloud/variable_transparency/" class="md-nav__link">
+        Variable Transparency
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+          Curve Network
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          Curve Network
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/curve_network/basics/" class="md-nav__link">
+        Basics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/curve_network/scalar_quantities/" class="md-nav__link">
+        Scalar Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/curve_network/color_quantities/" class="md-nav__link">
+        Color Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/curve_network/vector_quantities/" class="md-nav__link">
+        Vector Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/curve_network/variable_radius/" class="md-nav__link">
+        Variable Radius
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          Surface Mesh
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Surface Mesh
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/basics/" class="md-nav__link">
+        Basics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/scalar_quantities/" class="md-nav__link">
+        Scalar Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/color_quantities/" class="md-nav__link">
+        Color Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/texture_map_quantities/" class="md-nav__link">
+        Texture Map Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/vector_quantities/" class="md-nav__link">
+        Vector Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/parameterization_quantities/" class="md-nav__link">
+        Parameterization Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/indexing_convention/" class="md-nav__link">
+        Indexing Convention
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/variable_transparency/" class="md-nav__link">
+        Variable Transparency
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/surface_mesh/simple_triangle_mesh/" class="md-nav__link">
+        Simple Triangle Mesh
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+          Volume Mesh
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_6_5">
+          <span class="md-nav__icon md-icon"></span>
+          Volume Mesh
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/volume_mesh/basics/" class="md-nav__link">
+        Basics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/volume_mesh/scalar_quantities/" class="md-nav__link">
+        Scalar Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/volume_mesh/color_quantities/" class="md-nav__link">
+        Color Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/volume_mesh/vector_quantities/" class="md-nav__link">
+        Vector Quantities
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+          Volume Grid
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_6_6">
+          <span class="md-nav__icon md-icon"></span>
+          Volume Grid
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/volume_grid/basics/" class="md-nav__link">
+        Basics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/volume_grid/scalar_quantities/" class="md-nav__link">
+        Scalar Quantities
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+          Sparse Volume Grid
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_6_7">
+          <span class="md-nav__icon md-icon"></span>
+          Sparse Volume Grid
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/sparse_volume_grid/basics/" class="md-nav__link">
+        Basics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/sparse_volume_grid/scalar_quantities/" class="md-nav__link">
+        Scalar Quantities
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/sparse_volume_grid/color_quantities/" class="md-nav__link">
+        Color Quantities
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+          Camera View
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_6_8">
+          <span class="md-nav__icon md-icon"></span>
+          Camera View
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/camera_view/basics/" class="md-nav__link">
+        Basics
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
+          Floating Quantities
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_6_9">
+          <span class="md-nav__icon md-icon"></span>
+          Floating Quantities
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/basics/" class="md-nav__link">
+        Basics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/images/" class="md-nav__link">
+        Images
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/render_images/" class="md-nav__link">
+        Render Images
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          Features
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_7">
+          <span class="md-nav__icon md-icon"></span>
+          Features
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screenshots/" class="md-nav__link">
+        Screenshots
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/parameters/" class="md-nav__link">
+        Parameters
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../messages/" class="md-nav__link">
+        Annotations and Messages
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../materials/" class="md-nav__link">
+        Materials
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../color_maps/" class="md-nav__link">
+        Color Maps
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transparency/" class="md-nav__link">
+        Transparency
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ground_and_shadows/" class="md-nav__link">
+        Ground and Shadows
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slice_planes/" class="md-nav__link">
+        Slice Planes
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2D_data/" class="md-nav__link">
+        2D Data
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../groups/" class="md-nav__link">
+        Groups
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implicit_helpers/" class="md-nav__link">
+        Implicit Helpers
       </a>
     </li>
   
@@ -545,60 +1560,19 @@
       
       
       
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
       
       
       
-        <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-          Structures and Quantities
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
-        <label class="md-nav__title" for="__nav_7">
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+        <label class="md-nav__title" for="__nav_8">
           <span class="md-nav__icon md-icon"></span>
-          Structures and Quantities
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../structure_management/" class="md-nav__link">
-        Structure Management
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
-          Point Cloud
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_7_2">
-          <span class="md-nav__icon md-icon"></span>
-          Point Cloud
+          Advanced
         </label>
         <ul class="md-nav__list" data-md-scrollfix>
           
@@ -608,316 +1582,8 @@
   
   
     <li class="md-nav__item">
-      <a href="../../point_cloud/basics/" class="md-nav__link">
-        Basics
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../point_cloud/scalar_quantities/" class="md-nav__link">
-        Scalar Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../point_cloud/color_quantities/" class="md-nav__link">
-        Color Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../point_cloud/vector_quantities/" class="md-nav__link">
-        Vector Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../point_cloud/parameterization_quantities/" class="md-nav__link">
-        Parameterization Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../point_cloud/variable_radius/" class="md-nav__link">
-        Variable Radius
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../point_cloud/variable_transparency/" class="md-nav__link">
-        Variable Transparency
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
-          Curve Network
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_7_3">
-          <span class="md-nav__icon md-icon"></span>
-          Curve Network
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../curve_network/basics/" class="md-nav__link">
-        Basics
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../curve_network/scalar_quantities/" class="md-nav__link">
-        Scalar Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../curve_network/color_quantities/" class="md-nav__link">
-        Color Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../curve_network/vector_quantities/" class="md-nav__link">
-        Vector Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../curve_network/variable_radius/" class="md-nav__link">
-        Variable Radius
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-    
-  
-  
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" checked>
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
-          Surface Mesh
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="true">
-        <label class="md-nav__title" for="__nav_7_4">
-          <span class="md-nav__icon md-icon"></span>
-          Surface Mesh
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../basics/" class="md-nav__link">
-        Basics
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scalar_quantities/" class="md-nav__link">
-        Scalar Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../color_quantities/" class="md-nav__link">
-        Color Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../texture_map_quantities/" class="md-nav__link">
-        Texture Map Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../vector_quantities/" class="md-nav__link">
-        Vector Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../parameterization_quantities/" class="md-nav__link">
-        Parameterization Quantities
+      <a href="../headless_rendering/" class="md-nav__link">
+        Headless Rendering
       </a>
     </li>
   
@@ -936,14 +1602,16 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Misc Quantities
+          Direct GPU Updates
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        Misc Quantities
+        Direct GPU Updates
       </a>
       
         
@@ -951,6 +1619,8 @@
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
+  
+    
   
   
     <label class="md-nav__title" for="__toc">
@@ -960,15 +1630,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#surface-graph-quantity" class="md-nav__link">
-    Surface Graph Quantity
+  <a href="#cudaopengl-interop" class="md-nav__link">
+    CUDA–OpenGL Interop
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#options" class="md-nav__link">
-    Options
+  <a href="#limitations-gotchas" class="md-nav__link">
+    Limitations &amp; Gotchas
   </a>
   
 </li>
@@ -977,705 +1647,6 @@
   
 </nav>
       
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../indexing_convention/" class="md-nav__link">
-        Indexing Convention
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../variable_transparency/" class="md-nav__link">
-        Variable Transparency
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../simple_triangle_mesh/" class="md-nav__link">
-        Simple Triangle Mesh
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
-          Volume Mesh
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_7_5">
-          <span class="md-nav__icon md-icon"></span>
-          Volume Mesh
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../volume_mesh/basics/" class="md-nav__link">
-        Basics
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../volume_mesh/scalar_quantities/" class="md-nav__link">
-        Scalar Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../volume_mesh/color_quantities/" class="md-nav__link">
-        Color Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../volume_mesh/vector_quantities/" class="md-nav__link">
-        Vector Quantities
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
-          Volume Grid
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_7_6">
-          <span class="md-nav__icon md-icon"></span>
-          Volume Grid
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../volume_grid/basics/" class="md-nav__link">
-        Basics
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../volume_grid/scalar_quantities/" class="md-nav__link">
-        Scalar Quantities
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
-          Sparse Volume Grid
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_7_7">
-          <span class="md-nav__icon md-icon"></span>
-          Sparse Volume Grid
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sparse_volume_grid/basics/" class="md-nav__link">
-        Basics
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sparse_volume_grid/scalar_quantities/" class="md-nav__link">
-        Scalar Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sparse_volume_grid/color_quantities/" class="md-nav__link">
-        Color Quantities
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
-          Camera View
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_7_8">
-          <span class="md-nav__icon md-icon"></span>
-          Camera View
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../camera_view/basics/" class="md-nav__link">
-        Basics
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_9" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7_9" id="__nav_7_9_label" tabindex="0">
-          Floating Quantities
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_9_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_7_9">
-          <span class="md-nav__icon md-icon"></span>
-          Floating Quantities
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../floating_quantities/basics/" class="md-nav__link">
-        Basics
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../floating_quantities/images/" class="md-nav__link">
-        Images
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../floating_quantities/render_images/" class="md-nav__link">
-        Render Images
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-    
-      
-      
-      
-
-  
-  
-  
-    
-      
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
-          Features
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_8">
-          <span class="md-nav__icon md-icon"></span>
-          Features
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/screenshots/" class="md-nav__link">
-        Screenshots
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../basics/parameters/" class="md-nav__link">
-        Parameters
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/messages/" class="md-nav__link">
-        Messages
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/materials/" class="md-nav__link">
-        Materials
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/color_maps/" class="md-nav__link">
-        Color Maps
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/transparency/" class="md-nav__link">
-        Transparency
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/ground_and_shadows/" class="md-nav__link">
-        Ground and Shadows
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/slice_planes/" class="md-nav__link">
-        Slice Planes
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/2D_data/" class="md-nav__link">
-        2D Data
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/groups/" class="md-nav__link">
-        Groups
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../features/implicit_helpers/" class="md-nav__link">
-        Implicit Helpers
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-    
-      
-      
-      
-
-  
-  
-  
-    
-      
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-      
-      
-      
-      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-      
-      
-      
-        <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-        <label class="md-nav__title" for="__nav_9">
-          <span class="md-nav__icon md-icon"></span>
-          Integrations
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../integrations/geometry_central/" class="md-nav__link">
-        Geometry Central
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../integrations/libIGL/" class="md-nav__link">
-        libIGL
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../integrations/DGtal/" class="md-nav__link">
-        DGtal
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../integrations/openMesh/" class="md-nav__link">
-        openMesh
-      </a>
     </li>
   
 
@@ -1704,6 +1675,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1712,15 +1685,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#surface-graph-quantity" class="md-nav__link">
-    Surface Graph Quantity
+  <a href="#cudaopengl-interop" class="md-nav__link">
+    CUDA–OpenGL Interop
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#options" class="md-nav__link">
-    Options
+  <a href="#limitations-gotchas" class="md-nav__link">
+    Limitations &amp; Gotchas
   </a>
   
 </li>
@@ -1740,91 +1713,60 @@
                   
 
 
-  <h1>Misc Quantities</h1>
+<h1 id="direct-gpu-updates">Direct GPU Updates<a class="headerlink" href="#direct-gpu-updates" title="Permanent link">&para;</a></h1>
+<p>If your simulation, ML model, or renderer already produces data on the GPU (PyTorch, JAX, Warp, etc.), you can pass CUDA-resident arrays directly to Polyscope&rsquo;s <code>update_*()</code> methods. Polyscope copies them directly into its OpenGL buffers on-device—avoiding a GPU → CPU → GPU round-trip every frame.</p>
+<div class="admonition tip">
+<p class="admonition-title">CPU updates are already pretty fast</p>
+<p>You only need GPU interop if your data already lives on the GPU and CPU transfers are a bottleneck. Standard NumPy in-place updates (<code>update_vertex_positions()</code>, <code>update_points()</code>, <code>update_mesh()</code>, <code>quantity.update_data()</code>, etc.)&ndash;and even re-registering small-to-medium structures in a tight loop&ndash;are already fast enough for most interactive applications. See the <strong>Updates and Animation</strong> section on each structure&rsquo;s page for standard update options.</p>
+</div>
+<h2 id="cudaopengl-interop">CUDA–OpenGL Interop<a class="headerlink" href="#cudaopengl-interop" title="Permanent link">&para;</a></h2>
+<p>Polyscope includes a <strong>zero-dependency</strong> CUDA–OpenGL interop backend: it loads the CUDA Driver API via <code>ctypes</code> and accepts any contiguous GPU array exposing <code>__cuda_array_interface__</code> or <code>__dlpack__</code> (including PyTorch, CuPy, JAX, Numba, and Warp).</p>
+<p>Just pass your GPU array directly to any <code>update_*()</code> method. Initial <code>register_*()</code> / <code>add_*()</code> calls also accept GPU arrays, although initial construction often requires a CPU roundtrip; only the <code>update_*()</code> methods allow for true zero-copy GPU updates.</p>
+<p><strong>Example:</strong> updating a point cloud and scalar quantity directly from PyTorch CUDA tensors
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polyscope</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ps</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
-<h3 id="surface-graph-quantity">Surface Graph Quantity<a class="headerlink" href="#surface-graph-quantity" title="Permanent link">&para;</a></h3>
-<p>The surface graph quantity is a collection of nodes and straight-line edges between them. Each node is given as a position in 3D space&mdash;this quantity does not really have any relationship to the underlying surface, execpt that it is managed as a surface quantity.</p>
-<p>Nodes will be drawn as spheres, and the connecting edges drawn as cylinders. This quantity can be useful for visualizing paths on the surface, or wireframes.</p>
-<p><strong>Example</strong>: drawing mesh&rsquo;s dual with <a href="../../../integrations/geometry_central/">geometry-central</a>.</p>
-<p><img alt="surface_graph_demo" src="../../../media/surface_graph_demo.png" /></p>
-<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/surface_mesh.h"</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
 
-<span class="c1">// geometry-central things</span>
-<span class="n">geom</span><span class="o">-&gt;</span><span class="n">requireFaceIndices</span><span class="p">();</span>
+<span class="n">pos</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda"</span><span class="p">)</span>
+<span class="n">vals</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Vector3</span><span class="o">&gt;</span><span class="w"> </span><span class="n">positions</span><span class="p">;</span>
-<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">edgeInds</span><span class="p">;</span>
+<span class="n">cloud</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_point_cloud</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">pos</span><span class="p">)</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">cloud</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"speed"</span><span class="p">,</span> <span class="n">vals</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">cloud</span><span class="o">.</span><span class="n">reserve_point_capacity</span><span class="p">(</span><span class="mi">5_000_000</span><span class="p">)</span>  <span class="c1"># optional: reserve capacity to avoid reallocations</span>
+<span class="n">q</span><span class="o">.</span><span class="n">reserve_capacity</span><span class="p">(</span><span class="mi">5_000_000</span><span class="p">)</span>
 
-<span class="c1">// Build the node positions</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Face</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">mesh</span><span class="o">-&gt;</span><span class="n">faces</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="k">while</span> <span class="ow">not</span> <span class="n">ps</span><span class="o">.</span><span class="n">window_requests_close</span><span class="p">():</span>
+    <span class="c1"># Direct GPU -&gt; OpenGL copy (no CPU round-trip)</span>
+    <span class="n">new_pos</span> <span class="o">=</span> <span class="n">step_simulation_on_gpu</span><span class="p">()</span>   <span class="c1"># contiguous (N, 3) float32 CUDA tensor</span>
+    <span class="n">new_vals</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">new_pos</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">cloud</span><span class="o">.</span><span class="n">update_points</span><span class="p">(</span><span class="n">new_pos</span><span class="p">)</span>
+    <span class="n">q</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_vals</span><span class="p">)</span>
 
-<span class="w">  </span><span class="c1">// Compute center for face</span>
-<span class="w">  </span><span class="n">Vector3</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vector3</span><span class="o">::</span><span class="n">zero</span><span class="p">();</span>
-<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Vertex</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">adjacentVertices</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">c</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">geom</span><span class="o">-&gt;</span><span class="n">inputVertexPositions</span><span class="p">[</span><span class="n">v</span><span class="p">];</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="w">  </span><span class="n">c</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">degree</span><span class="p">();</span>
-
-<span class="w">  </span><span class="n">positions</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="c1">// Build the edge indices</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Edge</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">mesh</span><span class="o">-&gt;</span><span class="n">edges</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-
-<span class="w">  </span><span class="c1">// Connect the nodes from the two faces adjacent to each edge</span>
-<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">fa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geom</span><span class="o">-&gt;</span><span class="n">faceIndices</span><span class="p">[</span><span class="n">e</span><span class="p">.</span><span class="n">halfedge</span><span class="p">().</span><span class="n">face</span><span class="p">()];</span>
-<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">fb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geom</span><span class="o">-&gt;</span><span class="n">faceIndices</span><span class="p">[</span><span class="n">e</span><span class="p">.</span><span class="n">halfedge</span><span class="p">().</span><span class="n">twin</span><span class="p">().</span><span class="n">face</span><span class="p">()];</span>
-
-<span class="w">  </span><span class="n">edgeInds</span><span class="p">.</span><span class="n">push_back</span><span class="p">({</span><span class="n">fa</span><span class="p">,</span><span class="w"> </span><span class="n">fb</span><span class="p">});</span>
-<span class="p">}</span>
-
-<span class="n">polyscope</span><span class="o">::</span><span class="n">getSurfaceMesh</span><span class="p">(</span><span class="s">"my mesh"</span><span class="p">)</span><span class="o">-&gt;</span>
-<span class="w">  </span><span class="n">addSurfaceGraphQuantity</span><span class="p">(</span><span class="s">"dual graph"</span><span class="p">,</span><span class="w"> </span><span class="n">positions</span><span class="p">,</span><span class="w"> </span><span class="n">edgeInds</span><span class="p">);</span>
-</code></pre></div>
-<details class="func">
-<summary><code class="highlight"><span class="n">SurfaceMesh</span><span class="o">::</span><span class="n">addSurfaceGraphQuantity</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">P</span><span class="o">&amp;</span><span class="w"> </span><span class="n">nodes</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">E</span><span class="o">&amp;</span><span class="w"> </span><span class="n">edges</span><span class="p">)</span></code></summary>
-<p>Add a new surface graph quantity to the structure.</p>
+    <span class="n">ps</span><span class="o">.</span><span class="n">frame_tick</span><span class="p">()</span>
+</code></pre></div></p>
+<h2 id="limitations-gotchas">Limitations &amp; Gotchas<a class="headerlink" href="#limitations-gotchas" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Per-buffer overhead</p>
+<p>Mapping a CUDA–OpenGL resource incurs a constant synchronization overhead of roughly <strong>0.1–1.0 ms</strong> per buffer on typical machines. Direct GPU updates are therefore most worthwhile for a handful of large buffers (e.g., dense point clouds, meshes, or full-resolution images), rather than hundreds of tiny structures.</p>
+</div>
 <ul>
-<li><code>nodes</code> is the list of 3D positions for the graph nodes. The type should be <a href="../../../basics/array_adaptors">adaptable</a> to a list of <code>float</code>-valued 3-vectors.</li>
-<li><code>edges</code> is the list of edges for the graph, where each entry is two 0-based indices in to the <code>nodes</code> array. The type should be <a href="../../../basics/array_adaptors">adaptable</a> to a list of <code>size_t</code>-valued 2-vectors (aka pairs of indices).</li>
+<li><strong>Platform support</strong>: Direct CUDA–OpenGL interop requires OpenGL to run on the NVIDIA driver (native Linux or native Windows). If direct GPU interop fails (for example on unsupported OpenGL contexts such as WSL2 / Mesa D3D12 or software Mesa), Polyscope prints a one-time warning and falls back to copying GPU arrays through the CPU.</li>
+<li><strong>Dtype &amp; layout</strong>: Direct GPU copies require contiguous <code>float32</code> arrays for floating-point buffers (<code>int32</code> or <code>uint32</code> for index/integer buffers).</li>
+<li><strong>Keeping quantities in sync</strong>: If you resize a dynamic structure (<code>PointCloud</code>, <code>CurveNetwork</code>, <code>SimpleTriangleMesh</code>, <code>SparseVolumeGrid</code>) on-device, also update any attached quantities via <code>update_data()</code> to match the new count before drawing.</li>
+<li><strong>2D &amp; 3D textures</strong>: CUDA–OpenGL image interop supports 1- and 4-channel float textures directly (<code>ScalarImageQuantity</code>, <code>ColorAlphaImageQuantity</code>, render-image depths/scalars/raw-RGBA, <code>SurfaceMesh</code> scalar textures, and <code>VolumeGrid.update_data_zyx()</code>). CUDA–OpenGL does <em>not</em> support 3-channel <code>RGB</code> textures directly (<code>ColorImageQuantity</code>, <code>SurfaceMesh</code> color textures, render-image normals/RGB), so those (as well as <code>VolumeGrid.update_data()</code>, which transposes axes) automatically fall back through a host copy—for direct zero-copy GPU color image updates, use the 4-channel RGBA variants (<code>ColorAlphaImageQuantity</code> or <code>RawColorAlphaRenderImageQuantity</code>, with alpha set to <code>1.0</code>) instead.</li>
+<li><strong>Custom / non-CUDA backends</strong>: Advanced users with custom linking requirements or non-CUDA GPU platforms (such as ROCm/HIP) can override the interop callback table via <code>ps.set_device_interop_funcs(func_dict)</code> (see <code>polyscope/device_interop.py</code> for the expected callback keys).</li>
+<li>A few structures place additional requirements for on-GPU updates, or incur CPU round-trips for certain features:<ul>
+<li><strong>SurfaceMesh</strong>: Updating vertex count or connectivity is not supported, only vertex positions. Use <a href="/py//structures/surface_mesh/simple_triangle_mesh/"><code>SimpleTriangleMesh</code></a> instead for updates to connectivity.</li>
+<li><strong>SurfaceMesh</strong>: Flat shading, face normals, and face centers stay on GPU, but smooth shading (<code>vertexNormals</code>) and tangent-space vector quantities read back vertex positions to CPU.</li>
+<li><strong>CurveNetwork</strong>: Updating edge scalar/color quantities triggers a readback to the CPU.</li>
+<li><strong>VolumeMesh</strong>: Updating vertex count or connectivity is not supported, only vertex positions.</li>
+<li><strong>VolumeMesh</strong>: Standard rendering stays on GPU, but active level-sets and inspecting slice planes read back vertex positions / vertex quantities to CPU.</li>
+<li><strong>VolumeGrid</strong>: OpenGL 3D textures expect <code>(dimZ, dimY, dimX)</code> C-contiguous layout—use <code>VolumeGridScalarQuantity.update_data_zyx()</code> for direct on-device updates. Grid cube rendering stays on GPU, but isosurface extraction (marching cubes) runs on CPU and reads back the 3D texture.</li>
+<li><strong>SparseVolumeGrid</strong>: If any per-node quantities or indices are used, occupied-cell updates trigger a readback to the CPU.</li>
 </ul>
-<p>The resulting class has <code>color</code> and <code>radius</code> fields which can be set to adjust the appearance of the resulting graph.</p>
-</details>
-<h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th><strong>Parameter</strong></th>
-<th><strong>Meaning</strong></th>
-<th><strong>Getter</strong></th>
-<th><strong>Setter</strong></th>
-<th><strong>Persistent?</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>enabled</td>
-<td>is the quantity enabled?</td>
-<td><code class="highlight"><span class="kt">bool</span><span class="w"> </span><span class="n">isEnabled</span><span class="p">()</span></code></td>
-<td><code class="highlight"><span class="n">setEnabled</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">newVal</span><span class="p">)</span></code></td>
-<td><a href="/basics/parameters/#persistent-values">yes</a></td>
-</tr>
-<tr>
-<td>radius</td>
-<td>the radius the graph is drawn with</td>
-<td><code class="highlight"><span class="kt">double</span><span class="w"> </span><span class="n">getRadius</span><span class="p">()</span></code></td>
-<td><code class="highlight"><span class="n">setRadius</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isRelative</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span></code></td>
-<td><a href="/basics/parameters/#persistent-values">yes</a></td>
-</tr>
-<tr>
-<td>color</td>
-<td>the color to draw the graph with</td>
-<td><code class="highlight"><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">getVectorColor</span><span class="p">()</span></code></td>
-<td><code class="highlight"><span class="n">setVectorColor</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">val</span><span class="p">)</span></code></td>
-<td><a href="/basics/parameters/#persistent-values">yes</a></td>
-</tr>
-</tbody>
-</table>
+</li>
+</ul>
 
 
 
@@ -1864,14 +1806,14 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.208ed371.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.208ed371.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.2a6f1dda.min.js"></script>
+      <script src="../../assets/javascripts/bundle.2a6f1dda.min.js"></script>
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
       
-        <script src="../../../extra.js"></script>
+        <script src="../../extra.js"></script>
       
     
   </body>

@@ -1060,15 +1060,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating-a-mesh" class="md-nav__link">
-    Updating a mesh
+  <a href="#slice-planes" class="md-nav__link">
+    Slice planes
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#slice-planes" class="md-nav__link">
-    Slice planes
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1393,6 +1400,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1457,20 +1478,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1486,7 +1493,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1611,6 +1618,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1645,15 +1717,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating-a-mesh" class="md-nav__link">
-    Updating a mesh
+  <a href="#slice-planes" class="md-nav__link">
+    Slice planes
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#slice-planes" class="md-nav__link">
-    Slice planes
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1715,7 +1794,7 @@
 <span class="n">ps</span><span class="o">.</span><span class="n">show</span><span class="p">()</span> 
 </code></pre></div>
 <p>Volume meshes are registered with Polyscope by passing the location of each vertex in the mesh, as well as the vertex indices for each cell. There are a few different argument variants to register meshes with tets, hexes, or a general mix of element types.</p>
-<p><img alt="element ordering conventions" src="/py//media/tet_element_orderings.jpg" /></p>
+<p><img alt="element ordering conventions" src="/py//media/volume_mesh_element_orderings.jpg" /></p>
 <details class="func" open="open">
 <summary><code class="highlight"><span class="n">register_volume_mesh</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">tets</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">hexes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mixed_cells</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">interior_color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></summary>
 <p>Add a new volume mesh structure to Polyscope.</p>
@@ -1747,15 +1826,27 @@
 <p class="admonition-title">No support for 2D</p>
 <p>Unlike other structures, 2D volume meshes are not supported; they don&rsquo;t make much sense (see <a href="/py//features/2D_data">2D data</a>).</p>
 </div>
-<h3 id="updating-a-mesh">Updating a mesh<a class="headerlink" href="#updating-a-mesh" title="Permanent link">&para;</a></h3>
-<p>The locations of the vertices in a mesh can be updated with the member function <code>update_vertex_positions(newPositions)</code>. All quantities will be preserved. Changing the connectivity or element counts in a mesh is not supported, you will need to register a new mesh (perhaps with the same name to overwrite).</p>
+<h3 id="slice-planes">Slice planes<a class="headerlink" href="#slice-planes" title="Permanent link">&para;</a></h3>
+<p><a href="/py//features/slice_planes">Slice planes</a> are particularly useful for inspecting the internal structure of a volume mesh, as shown in the demo video at the top. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.</p>
+<p>Slice planes have <a href="/py//features/slice_planes/#inspecting-volume-meshes">special functionality</a> for volume mesh vertex values&mdash;they can <em>inspect</em> quantities on volume meshes and render them on the interior of the volume. See the slice plane documentation for details.</p>
+<h3 id="updates-and-animation">Updates and Animation<a class="headerlink" href="#updates-and-animation" title="Permanent link">&para;</a></h3>
+<p>The locations of the vertices in a volume mesh can be updated in-place with <code>update_vertex_positions(newPositions)</code>. All quantities, active level-sets, and inspecting slice planes refresh automatically. Changing connectivity or element counts is not supported; re-register with the same name if topology changes.</p>
+<p>Direct GPU updates are also possible by passing <a href="/py//features/direct_gpu_updates/">CUDA-resident GPU arrays</a> directly to this function. Note that standard rendering stays on the GPU, while active level-sets and inspecting slice planes incur a CPU readback.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps_vol</span><span class="o">.</span><span class="n">update_vertex_positions</span><span class="p">(</span><span class="n">new_verts</span><span class="p">)</span>
+<span class="n">scalar_q</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_values</span><span class="p">)</span>
+</code></pre></div>
 <details class="func">
 <summary><code class="highlight"><span class="n">VolumeMesh</span><span class="o">.</span><span class="n">update_vertex_positions</span><span class="p">(</span><span class="n">newPos</span><span class="p">)</span></code></summary>
 <p>Update the vertex positions in a volume mesh structure. <code>newPos</code> must be valid input to initially construct the vertex positions, with the same number of vertices.</p>
 </details>
-<h3 id="slice-planes">Slice planes<a class="headerlink" href="#slice-planes" title="Permanent link">&para;</a></h3>
-<p><a href="/py//features/slice_planes">Slice planes</a> are particularly useful for inspecting the internal structure of a volume mesh, as shown in the demo video at the top. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.</p>
-<p>Slice planes have <a href="/py//features/slice_planes/#inspecting-volume-meshes">special functionality</a> for volume mesh vertex values&mdash;they can <em>inspect</em> quantities on volume meshes and render them on the interior of the volume. See the slice plane documentation for details.</p>
+<h3 id="index-labels">Index labels<a class="headerlink" href="#index-labels" title="Permanent link">&para;</a></h3>
+<p>To debug indexing, label the vertex and cell indices in the scene with <code>add_vertex_index_labels()</code> and <code>add_cell_index_labels()</code>. This is also available in the &ldquo;Index Labels&rdquo; submenu in the UI. See <a href="/py//features/messages/#integer-labels">Annotations</a> for options.</p>
+<p><img alt="index labels" src="/py//media/index_labels_volume_mesh.jpg" style="display: block; margin: 0 auto;" width="300" /></p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="n">mesh</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_volume_mesh</span><span class="p">(</span><span class="s2">"mesh"</span><span class="p">,</span> <span class="n">verts</span><span class="p">,</span> <span class="n">tets</span><span class="o">=</span><span class="n">tets</span><span class="p">)</span>
+<span class="n">mesh</span><span class="o">.</span><span class="n">add_vertex_index_labels</span><span class="p">()</span>
+<span class="n">mesh</span><span class="o">.</span><span class="n">add_cell_index_labels</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">background_color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">))</span>
+</code></pre></div></p>
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
 <p>Options control the appearance of the mesh. These options can also be passed as keyword arguments to the initial <code>register_volume_mesh()</code>, as noted above.  See <a href="/py//structures/structure_management/#structure-options">structure management</a> for options common to all structures such as enabling/disabling, transforms, and transparency.</p>
 <table>

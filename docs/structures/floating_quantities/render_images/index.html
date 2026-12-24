@@ -14,7 +14,7 @@
         <link rel="prev" href="../images/">
       
       
-        <link rel="next" href="../../../features/screenshots/">
+        <link rel="next" href="../integer_labels/">
       
       <link rel="icon" href="../../../media/icons/material/baseline_highlight_black_18dp.png">
       <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.13">
@@ -928,20 +928,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1436,6 +1422,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updating-render-images" class="md-nav__link">
+    Updating Render Images
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#render-image-options" class="md-nav__link">
     Render Image Options
   </a>
@@ -1446,6 +1439,20 @@
   
 </nav>
       
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
     </li>
   
 
@@ -1515,20 +1522,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1544,7 +1537,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1689,12 +1682,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1864,6 +1922,13 @@
         <li class="md-nav__item">
   <a href="#raw-color-alpha-render-image-quantity" class="md-nav__link">
     Raw Color Alpha Render Image Quantity
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating-render-images" class="md-nav__link">
+    Updating Render Images
   </a>
   
 </li>
@@ -2194,6 +2259,13 @@ The limits (<code>vminmax</code>) of the colormap range are given by the two num
 <p>RGBA values are interpreted in the range <code>[0,1]</code>.</p>
 </details>
 <p>By default, alpha values are interpreted to be non-premultiplied. Use  <code>rawColorAlphaRenderImage-&gt;setIsPremultiplied(true);</code> to directly pass premultiplied alpha images.</p>
+<hr />
+<h2 id="updating-render-images">Updating Render Images<a class="headerlink" href="#updating-render-images" title="Permanent link">&para;</a></h2>
+<p>All render image quantities support fixed-resolution in-place updates via <code>updateBuffers(...)</code> with the same buffer arguments used at creation; changing resolution is not supported (re-register with the same name instead). Pass an empty normal vector to leave normals unchanged. For on-device updates, <code>depths</code>, <code>ScalarRenderImageQuantity::values</code>, and <code>RawColorAlphaRenderImageQuantity::colors</code> support direct 2D texture <a href="/features/direct_gpu_updates/">CUDA interop</a>. Note that CUDA–OpenGL does not support 3-channel <code>RGB</code> textures (normals or 3-channel RGB colors), so use the 4-channel RGBA <code>RawColorAlphaRenderImageQuantity</code> (with alpha set to <code>1.0</code>) for direct GPU raw-color updates.</p>
+<div class="highlight"><pre><span></span><code><span class="n">depthImg</span><span class="o">-&gt;</span><span class="n">updateBuffers</span><span class="p">(</span><span class="n">newDepths</span><span class="p">,</span><span class="w"> </span><span class="n">newNormals</span><span class="p">);</span>
+<span class="n">colorImg</span><span class="o">-&gt;</span><span class="n">updateBuffers</span><span class="p">(</span><span class="n">newDepths</span><span class="p">,</span><span class="w"> </span><span class="n">newNormals</span><span class="p">,</span><span class="w"> </span><span class="n">newColors</span><span class="p">);</span>
+<span class="n">rawColorImg</span><span class="o">-&gt;</span><span class="n">updateBuffers</span><span class="p">(</span><span class="n">newDepths</span><span class="p">,</span><span class="w"> </span><span class="n">newColors</span><span class="p">);</span>
+</code></pre></div>
 <hr />
 <h2 id="render-image-options">Render Image Options<a class="headerlink" href="#render-image-options" title="Permanent link">&para;</a></h2>
 <p>These options are common to all render images</p>

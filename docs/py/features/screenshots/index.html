@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://polyscope.run/py/features/screenshots/">
       
       
-        <link rel="prev" href="../../structures/floating_quantities/render_images/">
+        <link rel="prev" href="../../structures/floating_quantities/integer_labels/">
       
       
-        <link rel="next" href="../headless_rendering/">
+        <link rel="next" href="../../basics/parameters/">
       
       <link rel="icon" href="../../media/icons/material/baseline_highlight_black_18dp.png">
       <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.13">
@@ -71,7 +71,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#screenshot-extension" class="md-skip">
+        <a href="#screenshots-with-the-ui" class="md-skip">
           Skip to content
         </a>
       
@@ -1327,6 +1327,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1409,16 +1423,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#screenshot-extension" class="md-nav__link">
-    screenshot extension
+  <a href="#screenshots-with-the-ui" class="md-nav__link">
+    Screenshots with the UI
   </a>
   
 </li>
       
         <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    Functions
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#screenshot-extension" class="md-nav__link">
+    screenshot extension
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#screenshot-to-buffer" class="md-nav__link">
     screenshot to buffer
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1426,20 +1460,6 @@
   
 </nav>
       
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
     </li>
   
 
@@ -1466,7 +1486,7 @@
   
     <li class="md-nav__item">
       <a href="../messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1591,6 +1611,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1616,16 +1701,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#screenshot-extension" class="md-nav__link">
-    screenshot extension
+  <a href="#screenshots-with-the-ui" class="md-nav__link">
+    Screenshots with the UI
   </a>
   
 </li>
       
         <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    Functions
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#screenshot-extension" class="md-nav__link">
+    screenshot extension
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#screenshot-to-buffer" class="md-nav__link">
     screenshot to buffer
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1646,9 +1751,9 @@
 
   <h1>Screenshots</h1>
 
-<p>Polyscope includes simple functionality for saving screenshots from the current camera view to disk. The ImGUI interface windows will be automatically hidden when taking a screenshot.</p>
-<p>Screenshots can be taken manually by pressing the <code>[screenshot]</code> button in the options GUI window, or programmatically using the functions below. Clicking the GUI button generates a numbered screenshot file in the current directory; the arrow to the side of the button can be used to adjust file format and transparency settings for these screenshots.</p>
-<p>It is <strong>not</strong> necessary to call <code>show()</code> before taking screenshots. You can set up you scene and programmatically <a href="/py//basics/camera_controls">configure the camera view</a>, then call <code>screenshot()</code> to save a rendered image to disk, all without any user interaction.</p>
+<p>Polyscope includes simple functionality for saving screenshots from the current camera view to disk. The ImGui interface windows are hidden in screenshots by default, but <a href="/py//features/screenshots/#screenshots-with-the-ui">they can be included</a>.</p>
+<p>Screenshots can be taken manually by pressing the <code>[screenshot]</code> button in the options GUI window, or programmatically using the functions below. Clicking the GUI button generates a numbered screenshot file in the current directory; the arrow to the side of the button can be used to adjust the file format, transparency, and whether the UI is included.</p>
+<p>It is <strong>not</strong> necessary to call <code>show()</code> before taking screenshots. You can set up your scene and programmatically <a href="/py//basics/camera_controls">configure the camera view</a>, then call <code>screenshot()</code> to save a rendered image to disk, all without any user interaction.</p>
 <p><strong>Example:</strong> Register a mesh, position the camera, and take a screenshot
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polyscope</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ps</span>
 
@@ -1664,39 +1769,69 @@
 <span class="n">ps</span><span class="o">.</span><span class="n">look_at</span><span class="p">((</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">))</span>
 
 <span class="c1"># Adjust some screenshot default settings if you'd like</span>
-<span class="n">ps</span><span class="o">.</span><span class="n">set_screenshot_extension</span><span class="p">(</span><span class="s2">".jpg"</span><span class="p">);</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">set_screenshot_extension</span><span class="p">(</span><span class="s2">".jpg"</span><span class="p">)</span>
 
 <span class="c1"># Take a screenshot</span>
 <span class="c1"># It will be written to your current directory as screenshot_000000.jpg, etc</span>
 <span class="n">ps</span><span class="o">.</span><span class="n">screenshot</span><span class="p">()</span>
 
+<span class="c1"># Set some options and save a named screenshot</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">screenshot</span><span class="p">(</span><span class="s2">"my_scene.jpg"</span><span class="p">,</span> <span class="n">transparent_bg</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
 <span class="c1"># Get the screenshot image as a numpy array</span>
-<span class="n">img</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">screenshot_to_buffer</span><span class="p">()</span>
+<span class="n">img</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">screenshot_to_buffer</span><span class="p">(</span><span class="n">transparent_bg</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div></p>
+<h2 id="screenshots-with-the-ui">Screenshots with the UI<a class="headerlink" href="#screenshots-with-the-ui" title="Permanent link">&para;</a></h2>
+<p>The <code>include_UI</code> argument can be used to include the ImGui panels in a screenshot. Because Polyscope uses ImGui&rsquo;s immediate-mode UI, capturing the UI is surprisingly complicated, and comes with some restrictions. In particular: it cannot be performed while the UI is already being built, and it requires invoking your callback additional times, which may have side effects. Both are explained in more detail below.</p>
+<p>When <code>screenshot()</code> is called outside of a frame, such as between calls to <a href="/py//basics/flow/#frame_tick"><code>frame_tick()</code></a>, or without calling <code>show()</code> at all, setting <code>include_UI=True</code> will work as usual and take the screenshot immediately, including the UI. However, we cannot screenshot the UI while already in the midst of drawing the UI, as occurs inside the per-frame <a href="/py//basics/interactive_UIs_and_animation/"><code>user_callback</code></a>, and attempting to do so raises an error. Instead, pass <code>after_frame_finishes=True</code> to take the screenshot once the current frame is done.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">psim</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Save with UI"</span><span class="p">):</span>
+        <span class="n">ps</span><span class="o">.</span><span class="n">screenshot</span><span class="p">(</span><span class="s2">"with_ui.png"</span><span class="p">,</span> <span class="n">transparent_bg</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">include_UI</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">after_frame_finishes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>Keep in mind: a delayed screenshot shows the scene and UI as they are after the frame finishes, not at the moment of the call. For instance, a structure removed later in the callback will not appear, and mid-frame ImGui UI changes will appear as they are at the end of the frame.</p>
 <div class="admonition warning">
-<p class="admonition-title">include_UI may not match</p>
-<p>The screenshot <code>include_UI=True</code> setting is imperfect, the UI will be visible, but may be in a different state compared to what you see in your own window. This is a known bug, and we hope to fix it in future version.</p>
+<p class="admonition-title">Capturing the UI runs your callback again</p>
+<p>To capture screenshots with <code>include_UI=True</code>, Polyscope must rebuild the UI, and invoke your <a href="/py//basics/interactive_UIs_and_animation/">callback</a> again to do so, one or possibly multiple times. Anything your callback does on every run happens again, and the image shows the result. For instance, a callback which steps a simulation and saves every frame with <code>include_UI=True, after_frame_finishes=True</code> will actually advance two steps per saved image.</p>
+<p>To work around this, set up your program flow to use <code>frame_tick()</code> rather than <code>show()</code> (see <a href="/py//basics/flow/#program-structure">basic flow</a>), or ensure that the callback does not have any side effects. For instance, to step a simulation and save one image per step:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># initialize sim data</span>
+<span class="c1"># register structures to visualize it</span>
+
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+    <span class="c1"># timestep sim, update positions and velocities, etc</span>
+    <span class="c1"># update the visualized structures</span>
+
+    <span class="n">ps</span><span class="o">.</span><span class="n">frame_tick</span><span class="p">()</span> <span class="c1"># update the window and handle UI input</span>
+
+    <span class="c1"># saves screenshot_000000.png, etc</span>
+    <span class="n">ps</span><span class="o">.</span><span class="n">screenshot</span><span class="p">(</span><span class="n">transparent_bg</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                  <span class="n">include_UI</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># this part makes it tricky!</span>
+</code></pre></div>
 </div>
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
 <details class="func" open="open">
-<summary><code class="highlight"><span class="n">screenshot</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transparent_bg</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">include_UI</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code></summary>
+<summary><code class="highlight"><span class="n">screenshot</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transparent_bg</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">include_UI</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">after_frame_finishes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code></summary>
 <p>Saves a screenshot to the path given as <code>filename</code>, with format inferred from the file extension. </p>
 <p>The extension should be one of <code>.png</code>, or <code>.jpg</code>.</p>
-<p>If no name is is given, screenshots are saved to the current directory, with file named like <code>screenshot_000000.png</code> numbered automatically in increasing order. The numbering is reset to <code>0</code> for each run of the program; existing files will be silently overwritten.</p>
-<p>If <code>transparent_bg</code> is <code>true</code>, the background will be rendered as transparent, and set as transparency alpha in the saved image if the file format supports it.</p>
-<p>If <code>include_UI</code> is true, the screenshot with be captured with the ImGui UI (panels, buttons, etc) visible (default: <code>False</code>).</p>
+<p>If no name is given, screenshots are saved to the current directory, with file named like <code>screenshot_000000.png</code> numbered automatically in increasing order. The numbering is reset to <code>0</code> for each run of the program; existing files will be silently overwritten.</p>
+<p>If <code>transparent_bg</code> is <code>True</code>, the background will be rendered as transparent, and set as transparency alpha in the saved image if the file format supports it.</p>
+<p>If <code>include_UI</code> is true, the screenshot will be captured with the ImGui UI (panels, buttons, etc) visible (default: <code>False</code>). See <a href="/py//features/screenshots/#screenshots-with-the-ui">screenshots with the UI</a> for restrictions.</p>
+<p>If <code>after_frame_finishes</code> is true and a frame is being drawn, the screenshot is taken once that frame is finished, rather than immediately (default: <code>False</code>). The main value of this option is that it allows you to set <code>include_UI=True</code> no matter when <code>screenshot()</code> is called.</p>
 </details>
 <details class="func">
 <summary><code class="highlight"><span class="n">set_screenshot_extension</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span></code></summary>
 <h5 id="screenshot-extension">screenshot extension<a class="headerlink" href="#screenshot-extension" title="Permanent link">&para;</a></h5>
 <p>Set the extension used when taking automatically-numbered screenshots, either with <code>screenshot()</code> or by clicking the GUI button.</p>
 <p>The extension should be <code>.png</code>, or <code>.jpg</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps</span><span class="o">.</span><span class="n">set_screenshot_extension</span><span class="p">(</span><span class="s2">".jpg"</span><span class="p">)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">screenshot</span><span class="p">()</span> <span class="c1"># saves screenshot_000000.jpg, etc</span>
+</code></pre></div>
 </details>
 <details class="func">
 <summary><code class="highlight"><span class="n">screenshot_to_buffer</span><span class="p">(</span><span class="n">transparent_bg</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">vertical_flip</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">include_UI</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code></summary>
 <h5 id="screenshot-to-buffer">screenshot to buffer<a class="headerlink" href="#screenshot-to-buffer" title="Permanent link">&para;</a></h5>
 <p>Take a screenshot of the current view and return it as a numpy array of (h,w,4).</p>
 <p>See <code>screenshot()</code> for the meaning of most arguments.</p>
-<p>The openGL buffer layout is vertically-flipped from the usual image convention in Python. The if <code>vertical_flip=True</code>, the buffer is flipped vertically before returning to match the usual convention.</p>
+<p>The openGL buffer layout is vertically-flipped from the usual image convention in Python. If <code>vertical_flip=True</code>, the buffer is flipped vertically before returning to match the usual convention.</p>
 </details>
 
 

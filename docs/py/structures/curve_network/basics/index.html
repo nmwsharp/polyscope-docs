@@ -796,15 +796,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating-a-curve-network" class="md-nav__link">
-    Updating a curve network
+  <a href="#adjusting-the-node-and-edge-radius" class="md-nav__link">
+    Adjusting the node and edge radius
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#adjusting-the-node-and-edge-radius" class="md-nav__link">
-    Adjusting the node and edge radius
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1393,6 +1400,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1457,20 +1478,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1486,7 +1493,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1611,6 +1618,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1645,15 +1717,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating-a-curve-network" class="md-nav__link">
-    Updating a curve network
+  <a href="#adjusting-the-node-and-edge-radius" class="md-nav__link">
+    Adjusting the node and edge radius
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#adjusting-the-node-and-edge-radius" class="md-nav__link">
-    Adjusting the node and edge radius
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1726,12 +1805,6 @@
 <p>if not specified, these optional parameters will assume a reasonable default value, or a <a href="../../../basics/parameters/#persistent-values">persistent value</a> if previously set.</p>
 <p>2D node positions are also supported, see <a href="../../../features/2D_data">2D data</a>.</p>
 </details>
-<h3 id="updating-a-curve-network">Updating a curve network<a class="headerlink" href="#updating-a-curve-network" title="Permanent link">&para;</a></h3>
-<p>The locations of the nodes in a curve network can be updated with the member function <code>update_node_positions(newPositions)</code>. All quantities will be preserved. Changing the connectivity or number of nodes/edges is not supported, you will need to register a new curve network (perhaps with the same name to overwrite).</p>
-<details class="func">
-<summary><code class="highlight"><span class="n">CurveNetwork</span><span class="o">.</span><span class="n">update_node_positions</span><span class="p">(</span><span class="n">newPos</span><span class="p">)</span></code></summary>
-<p>Update the node positions in a curve network structure. <code>newPos</code> must be valid input as to initially construct the nodes of the network, with the same number of nodes as the network curently has.</p>
-</details>
 <h3 id="adjusting-the-node-and-edge-radius">Adjusting the node and edge radius<a class="headerlink" href="#adjusting-the-node-and-edge-radius" title="Permanent link">&para;</a></h3>
 <p>Set the radius of the nodes and edges in the curve network with <code>CurveNetwork.set_radius(newRad)</code>, or in the constructor. By default, the radius is a <a href="/py//basics/parameters/#scaled-values">relative value</a> which gets scaled by the content in the scene, so for example a default of <code>0.02</code> will always be a reasonable size no matter what the scale of the content in your scene is. Or, set <code>relative=False</code> to set an absolute radius in world units.</p>
 <details class="func">
@@ -1740,6 +1813,35 @@
 <p>By default the radius is interpreted as a relative value, setting <code>relative=False</code> will treat is as an absolute length in world units.</p>
 </details>
 <p>To set a variable radius which is different for each node and/or edge in the curve network, see the <a href="/py//structures/curve_network/variable_radius/">variable radius page</a>.</p>
+<h3 id="updates-and-animation">Updates and Animation<a class="headerlink" href="#updates-and-animation" title="Permanent link">&para;</a></h3>
+<p>An existing curve network can be updated in-place to set new node positions, or even change the number of nodes, edges, and connectivity. When changing counts, you must also update any attached quantities via their <code>update_data()</code> function to match the new size before drawing.</p>
+<p>Direct GPU updates are also possible by passing <a href="/py//features/direct_gpu_updates/">CUDA-resident GPU arrays</a> directly to these functions (including <code>"line"</code>, <code>"loop"</code>, and <code>"segments"</code> edge presets, which build connectivity on the GPU). Note that node quantities stay on the GPU, while updating edge scalar and color quantities incurs a CPU readback.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps_net</span><span class="o">.</span><span class="n">update_node_positions</span><span class="p">(</span><span class="n">moved_nodes</span><span class="p">)</span> <span class="c1"># update positions</span>
+
+<span class="n">ps_net</span><span class="o">.</span><span class="n">reserve_curve_network_capacity</span><span class="p">(</span><span class="mi">500_000</span><span class="p">,</span> <span class="mi">500_000</span><span class="p">)</span> <span class="c1"># optional, to avoid later allocations</span>
+<span class="n">ps_net</span><span class="o">.</span><span class="n">update_curve_network</span><span class="p">(</span><span class="n">new_nodes</span><span class="p">,</span> <span class="n">new_edges</span><span class="p">)</span>       <span class="c1"># can be different number of nodes/edges</span>
+<span class="n">ps_net</span><span class="o">.</span><span class="n">update_curve_network</span><span class="p">(</span><span class="n">new_nodes</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">)</span>          <span class="c1"># or use "line", "loop", "segments" presets</span>
+</code></pre></div>
+<details class="func">
+<summary><code class="highlight"><span class="n">CurveNetwork</span><span class="o">.</span><span class="n">update_node_positions</span><span class="p">(</span><span class="n">newPos</span><span class="p">)</span></code></summary>
+<p>Update node positions in-place while keeping node count and connectivity fixed.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">CurveNetwork</span><span class="o">.</span><span class="n">update_curve_network</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span><span class="p">)</span></code></summary>
+<p>Update both nodes and edges, allowing node/edge counts and connectivity to change. <code>edges</code> may be an <code>(E, 2)</code> integer array or one of <code>"line"</code>, <code>"loop"</code>, or <code>"segments"</code>.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">CurveNetwork</span><span class="o">.</span><span class="n">reserve_curve_network_capacity</span><span class="p">(</span><span class="n">n_nodes</span><span class="p">,</span> <span class="n">n_edges</span><span class="p">)</span></code></summary>
+<p>Pre-allocate capacity for at least <code>n_nodes</code> nodes and <code>n_edges</code> edges so subsequent updates within that bound do not reallocate.</p>
+</details>
+<h3 id="index-labels">Index labels<a class="headerlink" href="#index-labels" title="Permanent link">&para;</a></h3>
+<p>To debug indexing, label the node and edge indices in the scene with <code>add_node_index_labels()</code> and <code>add_edge_index_labels()</code>. This is also available in the &ldquo;Index Labels&rdquo; submenu in the UI. See <a href="/py//features/messages/#integer-labels">Annotations</a> for options.</p>
+<p><img alt="index labels" src="/py//media/index_labels_curve_network.jpg" style="display: block; margin: 0 auto;" width="450" /></p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="n">net</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_curve_network</span><span class="p">(</span><span class="s2">"network"</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span><span class="p">)</span>
+<span class="n">net</span><span class="o">.</span><span class="n">add_node_index_labels</span><span class="p">()</span>
+<span class="n">net</span><span class="o">.</span><span class="n">add_edge_index_labels</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">background_color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">))</span>
+</code></pre></div></p>
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
 <p>Options control the appearance of the curve network. These options can also be passed as keyword arguments to the initial <code>register_curve_network()</code>, as noted above.  See <a href="/py//structures/structure_management/#structure-options">structure management</a> for options common to all structures such as enabling/disabling, transforms, and transparency.</p>
 <table>

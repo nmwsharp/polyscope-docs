@@ -1020,20 +1020,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../structures/surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../structures/surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1422,6 +1408,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1486,20 +1486,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1515,7 +1501,7 @@
   
     <li class="md-nav__item">
       <a href="../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1660,12 +1646,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1840,7 +1891,7 @@
 <p>Polyscope needs to be initialized exactly once by calling <code>init()</code>, typically near the beginning of your program. You can then register structures to the scene, and show the window using either of two methods.</p>
 <h2 id="program-structure">Program Structure<a class="headerlink" href="#program-structure" title="Permanent link">&para;</a></h2>
 <p>There are two separate ways to structure your program&rsquo;s control flow with polyscope.  Either way, <code>init()</code> must be called first.</p>
-<p><strong>Option 1: show()</strong> The simpler, and more-common approach is to call <code>show()</code>, which will run Polyscope&rsquo;s window continuously. The <code>show()</code> function will not return until the window is closed. If you want to execute your own code while the Polyscope window is active, you must do so via <a href="/features/callbacks_and_UIs">the <code>userCallback</code></a>.</p>
+<p><strong>Option 1: show()</strong> The simpler, and more-common approach is to call <code>show()</code>, which will run Polyscope&rsquo;s window continuously. The <code>show()</code> function will not return until the window is closed. If you want to execute your own code while the Polyscope window is active, you must do so via <a href="/basics/interactive_UIs_and_animation/">the <code>userCallback</code></a>.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/polyscope.h"</span>
 
 <span class="n">polyscope</span><span class="o">::</span><span class="n">init</span><span class="p">();</span>
@@ -1860,7 +1911,7 @@
 <span class="c1">// ... your code ...</span>
 <span class="n">polyscope</span><span class="o">::</span><span class="n">show</span><span class="p">();</span>
 </code></pre></div>
-<p><strong>Option 2: frameTick()</strong> An alternate approach is to manually call <code>frameTick()</code> in a tight loop to run the UI. This is useful to quickly integrate Polyscope into existing programs which already have a main loop. <a href="/features/callbacks_and_UIs">The <code>userCallback</code></a> is still necessary to add ImGui UI elements.</p>
+<p><strong>Option 2: frameTick()</strong> An alternate approach is to manually call <code>frameTick()</code> in a tight loop to run the UI. This is useful to quickly integrate Polyscope into existing programs which already have a main loop. <a href="/basics/interactive_UIs_and_animation/">The <code>userCallback</code></a> is still necessary to add ImGui UI elements.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/polyscope.h"</span>
 
 <span class="n">polyscope</span><span class="o">::</span><span class="n">init</span><span class="p">();</span>
@@ -1880,7 +1931,7 @@
 <div class="admonition info">
 <p class="admonition-title">Where to make ImGui calls</p>
 <p>Polyscope includes ImGui, allowing you to build custom UI elements like buttons and fields. </p>
-<p>Regardless of which control flow method you use, ImGui calls can <em>only</em> be made within <a href="/features/callbacks_and_UIs">the <code>userCallback</code> function</a>. Making ImGui calls elsewhere will lead to errors and crashes.</p>
+<p>Regardless of which control flow method you use, ImGui calls can <em>only</em> be made within <a href="/basics/interactive_UIs_and_animation/">the <code>userCallback</code> function</a>. Making ImGui calls elsewhere will lead to errors and crashes.</p>
 </div>
 <h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
 <p><code class="highlight"><span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/polyscope.h"</span></code></p>

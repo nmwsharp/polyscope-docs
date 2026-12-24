@@ -928,20 +928,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1080,6 +1066,13 @@
         <li class="md-nav__item">
   <a href="#add-colors-to-elements" class="md-nav__link">
     Add colors to elements
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    Updating
   </a>
   
 </li>
@@ -1376,6 +1369,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1440,20 +1447,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1469,7 +1462,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1614,12 +1607,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1719,6 +1777,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    Updating
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#color-quantity-options" class="md-nav__link">
     Color Quantity Options
   </a>
@@ -1779,6 +1844,11 @@
 </ul>
 <p>RGB values are interpreted in the range <code>[0,1]</code>.</p>
 </details>
+<h3 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h3>
+<p>Color values can be updated in-place via <code>updateData()</code>, keeping the vertex/cell count fixed; changing element counts is not supported on <code>VolumeMesh</code>. Direct on-GPU updates are also possible via <a href="/features/direct_gpu_updates/">CUDA interop</a> on <code>q-&gt;colors</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">psMesh</span><span class="o">-&gt;</span><span class="n">addVertexColorQuantity</span><span class="p">(</span><span class="s">"my colors"</span><span class="p">,</span><span class="w"> </span><span class="n">colors</span><span class="p">);</span>
+<span class="n">q</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newColors</span><span class="p">);</span><span class="w"> </span><span class="c1">// must match element count</span>
+</code></pre></div>
 <h3 id="color-quantity-options">Color Quantity Options<a class="headerlink" href="#color-quantity-options" title="Permanent link">&para;</a></h3>
 <p>These options and behaviors are available for all types of color quantities on any structure.</p>
 <table>

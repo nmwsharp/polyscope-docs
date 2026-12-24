@@ -14,7 +14,7 @@
         <link rel="prev" href="../images/">
       
       
-        <link rel="next" href="../../../features/screenshots/">
+        <link rel="next" href="../integer_labels/">
       
       <link rel="icon" href="../../../media/icons/material/baseline_highlight_black_18dp.png">
       <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.13">
@@ -1435,6 +1435,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updating-render-images" class="md-nav__link">
+    Updating Render Images
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#render-image-options" class="md-nav__link">
     Render Image Options
   </a>
@@ -1445,6 +1452,20 @@
   
 </nav>
       
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
     </li>
   
 
@@ -1514,20 +1535,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1543,7 +1550,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1668,6 +1675,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1775,6 +1847,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updating-render-images" class="md-nav__link">
+    Updating Render Images
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#render-image-options" class="md-nav__link">
     Render Image Options
   </a>
@@ -1847,7 +1926,7 @@
 <p>A color render image quantity takes a depth value per-pixel, (optionally) a world-space normal per-pixel, and a color value per-pixel. The depth image will be rendered with surface shading using Polyscope&rsquo;s <a href="/py//features/materials/">materials</a>, colored according to the given color.</p>
 <div class="admonition info">
 <p class="admonition-title">Color vs. Raw Color Render Images</p>
-<p>A <em>color</em> render image applies <a href="/features/materials/">materials</a> shading and lighting to the image, just like Polyscope usually does for meshes and other objects. A <em>raw color</em> render image does not do any additional shading, and simply displays the given colors directly onto the screen.</p>
+<p>A <em>color</em> render image applies <a href="/py//features/materials/">materials</a> shading and lighting to the image, just like Polyscope usually does for meshes and other objects. A <em>raw color</em> render image does not do any additional shading, and simply displays the given colors directly onto the screen.</p>
 </div>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polyscope</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ps</span>
@@ -2013,6 +2092,13 @@ The limits (<code>vminmax</code>) of the colormap range are given by the two num
 <p>This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.</p>
 </details>
 <p>By default, alpha values are interpreted to be non-premultiplied. Use <code>is_premultiplied=True</code> to directly pass premultiplied alpha images.</p>
+<hr />
+<h2 id="updating-render-images">Updating Render Images<a class="headerlink" href="#updating-render-images" title="Permanent link">&para;</a></h2>
+<p>All render image quantities support fixed-resolution in-place updates via <code>update_buffers(...)</code> with the same buffer arguments used at creation (pass <code>normal_values=None</code> to leave normals unchanged), and color/scalar variants also support <code>update_data(...)</code> to update just the color or scalar image; changing resolution is not supported. Passing <code>float32</code> CUDA tensors uses direct 2D texture <a href="/py//features/direct_gpu_updates/">GPU interop</a> for 1-channel (<code>depths</code>, <code>values</code>) and 4-channel (<code>RawColorAlphaRenderImageQuantity.colors</code>) buffers. Note that CUDA–OpenGL does not support 3-channel <code>RGB</code> textures directly (normals or 3-channel RGB colors fall back via a host copy)—use the 4-channel RGBA <code>RawColorAlphaRenderImageQuantity</code> (with alpha set to <code>1.0</code>) for direct zero-copy GPU raw-color updates.</p>
+<div class="highlight"><pre><span></span><code><span class="n">depth_img</span><span class="o">.</span><span class="n">update_buffers</span><span class="p">(</span><span class="n">new_depths</span><span class="p">,</span> <span class="n">new_normals</span><span class="p">)</span>
+<span class="n">color_img</span><span class="o">.</span><span class="n">update_buffers</span><span class="p">(</span><span class="n">new_depths</span><span class="p">,</span> <span class="n">new_normals</span><span class="p">,</span> <span class="n">new_colors</span><span class="p">)</span>
+<span class="n">color_img</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_colors</span><span class="p">)</span> <span class="c1"># update color image only</span>
+</code></pre></div>
 <hr />
 <h2 id="render-image-options">Render Image Options<a class="headerlink" href="#render-image-options" title="Permanent link">&para;</a></h2>
 <p>These options are common to all render images</p>

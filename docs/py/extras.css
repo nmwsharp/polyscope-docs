@@ -5,18 +5,22 @@ html {
     font-size: 125%;
 }
 
-/* justify and slightly increase spacing */
-p {
+/* justify prose with automatic hyphenation */
+p, ul, li {
   text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 8 3 3;
   line-height: 1.25;
 }
-ul {
-  text-align: justify;
-  line-height: 1.25;
-}
-li {
-  text-align: justify;
-  line-height: 1.25;
+
+/* allow long inline code identifiers to wrap in prose without hyphenating */
+.md-typeset p code,
+.md-typeset li > code,
+.md-typeset li :not(pre) > code {
+  word-break: break-all;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 
 /* Emphasise sections of nav on left hand side */

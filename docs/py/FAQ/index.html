@@ -466,6 +466,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-do-i-show-multiple-views-split-the-window-into-panels" class="md-nav__link">
+    How do I show multiple views / split the window into panels?
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-do-i-show-animated-data" class="md-nav__link">
     How do I show animated data
   </a>
@@ -1443,6 +1450,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1507,20 +1528,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1536,7 +1543,7 @@
   
     <li class="md-nav__item">
       <a href="../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1661,6 +1668,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1718,6 +1790,13 @@
         <li class="md-nav__item">
   <a href="#managing-large-numbers-of-structures-and-quantities" class="md-nav__link">
     Managing large numbers of structures and quantities
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-do-i-show-multiple-views-split-the-window-into-panels" class="md-nav__link">
+    How do I show multiple views / split the window into panels?
   </a>
   
 </li>
@@ -1797,6 +1876,7 @@
 <li><a href="#how-do-i-take-a-screenshot-save-an-image">How do I take a screenshot / save an image?</a></li>
 <li><a href="#positioning-objects-in-the-scene-and-reading-back-results">Positioning objects in the scene and reading back results</a></li>
 <li><a href="#managing-large-numbers-of-structures-and-quantities">Managing large numbers of structures and quantities</a></li>
+<li><a href="#how-do-i-show-multiple-views-split-the-window-into-panels">How do I show multiple views / split the window into panels?</a></li>
 </ul>
 </li>
 <li>
@@ -1846,7 +1926,9 @@ You can also create <a href="/py//basics/interactive_UIs_and_animation/#transfor
 <p>Polyscope generally scales just fine with 100s or even 1000s of distinctly named structures in the scene. However, with this many structures, it may become difficult to select what you want in the UI. Polyscope has a few features which can help:</p>
 <p>Every structure has controls in its options UI menu under <code>Options --&gt; Structure Selection</code> and <code>Options --&gt; Quantity Selection</code> which can be used to enable/disable all structures and quantities, or isolate to viewing a single structure.</p>
 <p>Use <a href="/py//features/groups/">Groups</a> to group your structures in to categories which can be enabled/disabled all together. Notice the <code>hide descendants</code> and <code>show details</code> options on groups, which can totally hide structures from the UI while still offering some control via the group.</p>
-<p>You can always use the <a href="/py//features/callbacks_and_UIs/">Custom UIs</a> to create your own interface buttons and selectors which programmatically enable or disable registered objects or adjust their settings.</p>
+<p>You can always use the <a href="/py//basics/interactive_UIs_and_animation/#custom-uis-with-imgui">Custom UIs</a> to create your own interface buttons and selectors which programmatically enable or disable registered objects or adjust their settings.</p>
+<h3 id="how-do-i-show-multiple-views-split-the-window-into-panels"><strong>How do I show multiple views / split the window into panels?</strong><a class="headerlink" href="#how-do-i-show-multiple-views-split-the-window-into-panels" title="Permanent link">&para;</a></h3>
+<p>See <a href="/py//basics/camera_controls/#multiple-viewports">Multiple Viewports</a>. Polyscope can split its window into any number of independent viewports, each with its own camera, navigation state, and projection mode — and each viewport can show different content by toggling per-structure visibility. Call <code>create_viewport_grid(w, h)</code> to get started with a simple grid layout, or position viewports manually for a custom arrangement.</p>
 <h3 id="how-do-i-show-animated-data"><strong>How do I show animated data</strong><a class="headerlink" href="#how-do-i-show-animated-data" title="Permanent link">&para;</a></h3>
 <p>There is no explicit built-in functionality for animated or time-series data, but it is easy and common to <a href="/py//basics/interactive_UIs_and_animation/">do it yourself with a per-frame callback function</a>.</p>
 <h3 id="how-do-i-create-custom-uis-with-buttons-sliders-text-boxes-etc"><strong>How do I create custom UIs with buttons, sliders, text boxes, etc</strong><a class="headerlink" href="#how-do-i-create-custom-uis-with-buttons-sliders-text-boxes-etc" title="Permanent link">&para;</a></h3>

@@ -1327,6 +1327,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1393,20 +1407,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1422,7 +1422,7 @@
   
     <li class="md-nav__item">
       <a href="../messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1646,6 +1646,20 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#get-child-structures" class="md-nav__link">
+    get child structures
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-child-groups" class="md-nav__link">
+    get child groups
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-child-structure-names" class="md-nav__link">
     get child structure names
   </a>
@@ -1715,6 +1729,71 @@
     <li class="md-nav__item">
       <a href="../implicit_helpers/" class="md-nav__link">
         Implicit Helpers
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
       </a>
     </li>
   
@@ -1847,6 +1926,20 @@
   
     <nav class="md-nav" aria-label="Iterate over children in a group">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-child-structures" class="md-nav__link">
+    get child structures
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-child-groups" class="md-nav__link">
+    get child groups
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#get-child-structure-names" class="md-nav__link">
@@ -2013,19 +2106,42 @@
 <p>The <code>group</code> argument can be either a group object or a group name string.</p>
 </details>
 <h3 id="iterate-over-children-in-a-group">Iterate over children in a group<a class="headerlink" href="#iterate-over-children-in-a-group" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">group</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">get_group</span><span class="p">(</span><span class="s2">"my group"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">structure</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">get_child_structures</span><span class="p">():</span>
+    <span class="n">structure</span><span class="o">.</span><span class="n">set_transparency</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">ps</span><span class="o">.</span><span class="n">PointCloud</span><span class="p">):</span>
+        <span class="n">structure</span><span class="o">.</span><span class="n">set_radius</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">child_group</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">get_child_groups</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">child_group</span><span class="o">.</span><span class="n">get_name</span><span class="p">())</span>
+</code></pre></div>
+<details class="func">
+<summary><code class="highlight"><span class="n">Group</span><span class="o">.</span><span class="n">get_child_structures</span><span class="p">()</span></code></summary>
+<h5 id="get-child-structures">get child structures<a class="headerlink" href="#get-child-structures" title="Permanent link">&para;</a></h5>
+<p>Get a list of all structures contained in the group. Each entry is an object of the corresponding type, such as a <code>SurfaceMesh</code> or a <code>PointCloud</code>.</p>
+<p>Only returns top-level children, does not recurse into sub-groups.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">Group</span><span class="o">.</span><span class="n">get_child_groups</span><span class="p">()</span></code></summary>
+<h5 id="get-child-groups">get child groups<a class="headerlink" href="#get-child-groups" title="Permanent link">&para;</a></h5>
+<p>Get a list of all nested groups contained in the group, as <code>Group</code> objects.</p>
+<p>Only returns top-level children, does not recurse into sub-groups.</p>
+</details>
 <details class="func">
 <summary><code class="highlight"><span class="n">Group</span><span class="o">.</span><span class="n">get_child_structure_names</span><span class="p">()</span></code></summary>
 <h5 id="get-child-structure-names">get child structure names<a class="headerlink" href="#get-child-structure-names" title="Permanent link">&para;</a></h5>
 <p>Get a list of the string names of all structures contained in the group.</p>
 <p>Only returns top-level children, does not recurse into sub-groups.</p>
-<p>You can get the underlying structures like <code>get_surface_mesh(structure_name)</code>, etc, and process as desired.</p>
+<p>To work with the structures themselves, use <code>get_child_structures()</code> instead.</p>
 </details>
 <details class="func">
 <summary><code class="highlight"><span class="n">Group</span><span class="o">.</span><span class="n">get_child_group_names</span><span class="p">()</span></code></summary>
 <h5 id="get-child-group-names">get child group names<a class="headerlink" href="#get-child-group-names" title="Permanent link">&para;</a></h5>
 <p>Get a list of the group names of all nested groups contained in the group.</p>
 <p>Only returns top-level children, does not recurse into sub-groups.</p>
-<p>You can get the underlying groups like <code>get_group(group_name)</code>, etc, and process as desired.</p>
+<p>To work with the groups themselves, use <code>get_child_groups()</code> instead.</p>
 </details>
 <h3 id="group-settings">Group settings<a class="headerlink" href="#group-settings" title="Permanent link">&para;</a></h3>
 <details class="func">

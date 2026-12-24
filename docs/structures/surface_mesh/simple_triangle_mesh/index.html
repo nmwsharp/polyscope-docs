@@ -930,20 +930,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1013,8 +999,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating" class="md-nav__link">
-    Updating
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
   </a>
   
 </li>
@@ -1022,6 +1008,13 @@
         <li class="md-nav__item">
   <a href="#selection-picking" class="md-nav__link">
     Selection / Picking
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1462,6 +1455,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1526,20 +1533,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1555,7 +1548,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1700,12 +1693,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1807,8 +1865,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating" class="md-nav__link">
-    Updating
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
   </a>
   
 </li>
@@ -1816,6 +1874,13 @@
         <li class="md-nav__item">
   <a href="#selection-picking" class="md-nav__link">
     Selection / Picking
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1911,8 +1976,11 @@
 
 
 <h1 id="simple-triangle-mesh">Simple Triangle Mesh<a class="headerlink" href="#simple-triangle-mesh" title="Permanent link">&para;</a></h1>
-<p><code>SimpleTriangleMesh</code> is an alternate minimal-and-efficient structure for displaying triangle meshes. It only supports pure triangle meshes and a limited set of quantities and other features, but it is higher-performance and supports more general updates (including changing the <em>number</em> of vertex and faces without creating a new mesh).</p>
-<p>The <a href="/structures/surface_mesh/basics/">Surface Mesh</a> structure is the primary way to display surface meshes in Polyscope for almost all use cases, and has a much larger feature set. Only use <code>SimpleTriangleMesh</code> if you particularly need for fast performance, large meshes, or dynamic updates.</p>
+<p><code>SimpleTriangleMesh</code> is an alternate minimal-and-efficient structure for displaying triangle meshes. It only supports pure triangle meshes and a limited set of quantities and other features, but it is higher-performance and supports more general updates (including changing the <em>number</em> of vertices and faces without creating a new mesh).</p>
+<div class="admonition note">
+<p class="admonition-title">Use SurfaceMesh by default</p>
+<p>The <a href="/structures/surface_mesh/basics/">Surface Mesh</a> structure is the primary way to display surface meshes in Polyscope for almost all use cases, and has a much larger feature set. Only use <code>SimpleTriangleMesh</code> if you particularly need fast performance, large meshes, or dynamic updates.</p>
+</div>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/polyscope.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/simple_triangle_mesh.h"</span>
@@ -1948,8 +2016,14 @@
 <p>Only triangle faces are supported; quad or polygonal input is not accepted.</p>
 </details>
 <p>As with all structures, there are also <code>getSimpleTriangleMesh("name")</code>, <code>hasSimpleTriangleMesh("name")</code>, and <code>removeSimpleTriangleMesh("name")</code>.</p>
-<h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h2>
-<p>The <code>SimpleTriangleMesh</code> structure supports a wider range of updates than the standard <code>SurfaceMesh</code>, and all updates are faster.  In particular, it is possible to change the number of vertices and faces on an existing <code>SimpleTriangleMesh</code>, and update any quantities accordingly.</p>
+<h2 id="updates-and-animation">Updates and Animation<a class="headerlink" href="#updates-and-animation" title="Permanent link">&para;</a></h2>
+<p>The <code>SimpleTriangleMesh</code> structure supports a wider range of updates than the standard <code>SurfaceMesh</code>, and all updates are faster. In particular, you can update vertex positions in-place, or change the number of vertices and faces on an existing mesh. When changing vertex or face counts, you must also update any attached quantities via their <code>updateData()</code> function to match the new mesh size before drawing.</p>
+<p>Low-level direct buffer access and on-GPU updates are also possible via <a href="/features/direct_gpu_updates/">CUDA interop</a>, through the <code>mesh-&gt;vertices</code> and <code>mesh-&gt;faces</code> buffer members.</p>
+<div class="highlight"><pre><span></span><code><span class="n">mesh</span><span class="o">-&gt;</span><span class="n">updateVertexPositions</span><span class="p">(</span><span class="n">movedVerts</span><span class="p">);</span><span class="w"> </span><span class="c1">// update positions</span>
+
+<span class="n">mesh</span><span class="o">-&gt;</span><span class="n">reserveMeshCapacity</span><span class="p">(</span><span class="mi">500000</span><span class="p">,</span><span class="w"> </span><span class="mi">1000000</span><span class="p">);</span><span class="w"> </span><span class="c1">// optional, to avoid later allocations</span>
+<span class="n">mesh</span><span class="o">-&gt;</span><span class="n">updateMesh</span><span class="p">(</span><span class="n">newVerts</span><span class="p">,</span><span class="w"> </span><span class="n">newFaces</span><span class="p">);</span><span class="w">       </span><span class="c1">// can be different number of vertices/faces</span>
+</code></pre></div>
 <details class="func">
 <summary><code class="highlight"><span class="kt">void</span><span class="w"> </span><span class="n">SimpleTriangleMesh</span><span class="o">::</span><span class="n">updateVertexPositions</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">V</span><span class="o">&amp;</span><span class="w"> </span><span class="n">newPositions</span><span class="p">)</span></code></summary>
 <p>Update the vertex positions. The vertex count and face connectivity must remain the same.</p>
@@ -1971,10 +2045,8 @@
 <p>Pre-allocate buffer capacity for at least <code>nVerts</code> vertices and <code>nFaces</code> faces. Subsequent calls to <code>updateMesh()</code> that stay within this capacity will not trigger any memory reallocation.</p>
 <p>Even naively calling <code>updateMesh()</code> each time will not <em>always</em> trigger a reallocation, since the internal buffers use amortized doubling. However, if you know the maximum size of your mesh in advance, calling <code>reserveMeshCapacity()</code> can guarantee that no reallocations will occur during updates, which can improve performance and avoid stutters.</p>
 </details>
-<!-- TODO document on-device GPU updates here -->
-
 <h2 id="selection-picking">Selection / Picking<a class="headerlink" href="#selection-picking" title="Permanent link">&para;</a></h2>
-<p>&ldquo;Picking&rdquo; refers to selecting and inspecting elements by clicking on the object in the scene. As with other structures, call <code>interpretPickResult()</code> to get element-level information about a click. See <a href="/basics/interactive_UIs_and_animation/#selection-picking">the overview of Selection / Picking</a> for general information.</p>
+<p>&ldquo;Picking&rdquo; refers to selecting and inspecting elements by clicking on the object in the scene. As with other structures, call <code>interpretPickResult()</code> to get element-level information about a click. See <a href="/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene">the overview of Selection / Picking</a> for general information.</p>
 <div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">SimpleTriangleMeshPickResult</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">MeshElement</span><span class="w"> </span><span class="n">elementType</span><span class="p">;</span><span class="w">  </span><span class="c1">// which kind of element was clicked (VERTEX or FACE)</span>
 <span class="w">  </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">index</span><span class="p">;</span><span class="w">            </span><span class="c1">// index of the clicked element</span>
@@ -1997,6 +2069,12 @@
 <details class="func">
 <summary><code class="highlight"><span class="n">MeshSelectionMode</span><span class="w"> </span><span class="n">SimpleTriangleMesh</span><span class="o">::</span><span class="n">getSelectionMode</span><span class="p">()</span></code></summary>
 </details>
+<h2 id="index-labels">Index labels<a class="headerlink" href="#index-labels" title="Permanent link">&para;</a></h2>
+<p>To debug indexing, label the vertex indices in the scene with <code>addVertexIndexLabels()</code>. This is also available in the &ldquo;Index Labels&rdquo; submenu in the UI. See <a href="/features/messages/#integer-labels">Annotations</a> for options.</p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="n">polyscope</span><span class="o">::</span><span class="n">SimpleTriangleMesh</span><span class="o">*</span><span class="w"> </span><span class="n">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">polyscope</span><span class="o">::</span><span class="n">registerSimpleTriangleMesh</span><span class="p">(</span><span class="s">"mesh"</span><span class="p">,</span><span class="w"> </span><span class="n">verts</span><span class="p">,</span><span class="w"> </span><span class="n">faces</span><span class="p">);</span>
+<span class="n">mesh</span><span class="o">-&gt;</span><span class="n">addVertexIndexLabels</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">setSize</span><span class="p">(</span><span class="mf">1.5f</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">setBackgroundColor</span><span class="p">({</span><span class="mf">0.f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.f</span><span class="p">});</span>
+</code></pre></div></p>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h2>
 <p>See <a href="/structures/structure_management/#structure-options">structure management</a> for options common to all structures such as enabling/disabling, transforms, and transparency.</p>
 <table>
@@ -2015,6 +2093,20 @@
 <td>surface color</td>
 <td><code class="highlight"><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">getSurfaceColor</span><span class="p">()</span></code></td>
 <td><code class="highlight"><span class="n">setSurfaceColor</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">val</span><span class="p">)</span></code></td>
+<td><a href="/basics/parameters/#persistent-values">yes</a></td>
+</tr>
+<tr>
+<td>edge color</td>
+<td>color of the edges of the mesh</td>
+<td><code class="highlight"><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">getEdgeColor</span><span class="p">()</span></code></td>
+<td><code class="highlight"><span class="n">setEdgeColor</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">val</span><span class="p">)</span></code></td>
+<td><a href="/basics/parameters/#persistent-values">yes</a></td>
+</tr>
+<tr>
+<td>edge width</td>
+<td>how thick to draw mesh edges, use <code>0.</code> to disable and <code>1.</code> for reasonable edges</td>
+<td><code class="highlight"><span class="kt">double</span><span class="w"> </span><span class="n">getEdgeWidth</span><span class="p">()</span></code></td>
+<td><code class="highlight"><span class="n">setEdgeWidth</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">val</span><span class="p">)</span></code></td>
 <td><a href="/basics/parameters/#persistent-values">yes</a></td>
 </tr>
 <tr>
@@ -2071,7 +2163,7 @@
 <p>Add a scalar quantity defined at the vertices of the mesh.</p>
 <ul>
 <li><code>values</code> is the array of scalars at vertices. The type should be <a href="/data_adaptors">adaptable</a> to a <code>float</code> scalar array. The length must equal the current vertex count.</li>
-<li><code>type</code> is the <a href="/features/scalar_quantities/#data-type">data type</a> hint used for color mapping. Default is <code>DataType::STANDARD</code>.</li>
+<li><code>type</code> is the <a href="/structures/surface_mesh/scalar_quantities/#scalar-quantity-options">data type</a> hint used for color mapping. Default is <code>DataType::STANDARD</code>.</li>
 </ul>
 </details>
 <details class="func">
@@ -2079,11 +2171,14 @@
 <p>Add a scalar quantity defined at the faces of the mesh.</p>
 <ul>
 <li><code>values</code> is the array of scalars at faces. The type should be <a href="/data_adaptors">adaptable</a> to a <code>float</code> scalar array. The length must equal the current face count.</li>
-<li><code>type</code> is the <a href="/features/scalar_quantities/#data-type">data type</a> hint used for color mapping. Default is <code>DataType::STANDARD</code>.</li>
+<li><code>type</code> is the <a href="/structures/surface_mesh/scalar_quantities/#scalar-quantity-options">data type</a> hint used for color mapping. Default is <code>DataType::STANDARD</code>.</li>
 </ul>
 </details>
 <h3 id="updating-scalar-data">Updating Scalar Data<a class="headerlink" href="#updating-scalar-data" title="Permanent link">&para;</a></h3>
-<p>Scalar quantity values can be updated in-place without removing and re-adding the quantity. The new data must have the same count as the original.</p>
+<p>Scalar values can be updated in-place via <code>updateData()</code>, including changing the number of values to match a resized mesh after <code>updateMesh()</code>. Direct on-GPU updates are also possible via <a href="/features/direct_gpu_updates/">CUDA interop</a> on <code>q-&gt;values</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">q</span><span class="o">-&gt;</span><span class="n">reserveCapacity</span><span class="p">(</span><span class="mi">500000</span><span class="p">);</span><span class="w"> </span><span class="c1">// optional, to avoid later allocations</span>
+<span class="n">q</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newValues</span><span class="p">);</span><span class="w">   </span><span class="c1">// number of values may change if mesh size changes</span>
+</code></pre></div>
 <details class="func">
 <summary><code class="highlight"><span class="kt">void</span><span class="w"> </span><span class="n">SimpleTriangleMeshVertexScalarQuantity</span><span class="o">::</span><span class="n">updateData</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">newValues</span><span class="p">)</span></code></summary>
 <p>Update the scalar values for a vertex scalar quantity. Length must match the current vertex count.</p>
@@ -2232,7 +2327,10 @@ The limits (<code>vminmax</code>) of the colormap range are given by the two num
 <p>RGB values are interpreted in the range <code>[0,1]</code>.</p>
 </details>
 <h3 id="updating-color-data">Updating Color Data<a class="headerlink" href="#updating-color-data" title="Permanent link">&para;</a></h3>
-<p>Color quantity values can be updated in-place without removing and re-adding the quantity. The new data must have the same count as the original.</p>
+<p>Color values can be updated in-place via <code>updateData()</code>, including changing the number of values to match a resized mesh after <code>updateMesh()</code>. Direct on-GPU updates are also possible via <a href="/features/direct_gpu_updates/">CUDA interop</a> on <code>q-&gt;colors</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">qv</span><span class="o">-&gt;</span><span class="n">reserveCapacity</span><span class="p">(</span><span class="mi">500000</span><span class="p">);</span><span class="w"> </span><span class="c1">// optional, to avoid later allocations</span>
+<span class="n">qv</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newColors</span><span class="p">);</span><span class="w">   </span><span class="c1">// number of values may change if mesh size changes</span>
+</code></pre></div>
 <details class="func">
 <summary><code class="highlight"><span class="kt">void</span><span class="w"> </span><span class="n">SimpleTriangleMeshVertexColorQuantity</span><span class="o">::</span><span class="n">updateData</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">newValues</span><span class="p">)</span></code></summary>
 <p>Update the color values for a vertex color quantity. Length must match the current vertex count.</p>

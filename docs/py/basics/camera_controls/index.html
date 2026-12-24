@@ -632,6 +632,54 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#multiple-viewports" class="md-nav__link">
+    Multiple Viewports
+  </a>
+  
+    <nav class="md-nav" aria-label="Multiple Viewports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-viewports" class="md-nav__link">
+    Creating viewports
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activating-and-positioning-viewports" class="md-nav__link">
+    Activating and positioning viewports
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navigation-sharing" class="md-nav__link">
+    Navigation sharing
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-structure-viewport-visibility" class="md-nav__link">
+    Per-structure viewport visibility
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coordinate-conversions" class="md-nav__link">
+    Coordinate conversions
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1475,6 +1523,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1539,20 +1601,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1568,7 +1616,7 @@
   
     <li class="md-nav__item">
       <a href="../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1681,6 +1729,71 @@
     <li class="md-nav__item">
       <a href="../../features/implicit_helpers/" class="md-nav__link">
         Implicit Helpers
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
       </a>
     </li>
   
@@ -1825,6 +1938,54 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-viewports" class="md-nav__link">
+    Multiple Viewports
+  </a>
+  
+    <nav class="md-nav" aria-label="Multiple Viewports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-viewports" class="md-nav__link">
+    Creating viewports
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activating-and-positioning-viewports" class="md-nav__link">
+    Activating and positioning viewports
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navigation-sharing" class="md-nav__link">
+    Navigation sharing
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-structure-viewport-visibility" class="md-nav__link">
+    Per-structure viewport visibility
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coordinate-conversions" class="md-nav__link">
+    Coordinate conversions
+  </a>
   
 </li>
         
@@ -2199,6 +2360,142 @@
 <p>Generate the rays corresponding to the [upperleft, upperright, lowerleft, lowerright] corners of the camera&rsquo;s view. </p>
 <p>This method is useful because the caller can easily linearly interpolate the normalize get ray directions for all pixels in an image, but this method just needs to return a small amount of data. This makes it easy to e.g. generate rays for a real-time renderer on a GPU, without transferring a whole buffer of ray directions for each frame.</p>
 </details>
+<h2 id="multiple-viewports">Multiple Viewports<a class="headerlink" href="#multiple-viewports" title="Permanent link">&para;</a></h2>
+<p>Polyscope can split its window into multiple independent <strong>viewports</strong>, each with its own camera, navigation state, and projection mode. This is useful for inspecting a scene from multiple angles simultaneously, or comparing different data side-by-side. Viewports can be arranged in a regular grid, or in any custom layout.</p>
+<p><img alt="a 2x2 grid of viewports showing a mesh, a point cloud, a wireframe curve network, and a vector field" src="/py//media/viewports_demo.jpg" /></p>
+<p><strong>Example</strong>: create a 2×1 split view with independent cameras and show a mesh only on the left. (This is a simplified variant of the image above, which uses a 2×2 grid with a shared camera and shows one structure per viewport.)</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">polyscope</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ps</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+
+<span class="c1"># Register two structures</span>
+<span class="n">vertices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">faces</span>    <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
+<span class="n">ps_mesh</span>  <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_surface_mesh</span><span class="p">(</span><span class="s2">"mesh"</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">)</span>
+<span class="n">ps_cloud</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_point_cloud</span><span class="p">(</span><span class="s2">"cloud"</span><span class="p">,</span> <span class="n">vertices</span><span class="p">)</span>
+
+<span class="c1"># Split the window into left and right halves</span>
+<span class="c1"># (the image above uses create_viewport_grid(2, 2) for four viewports)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">create_viewport_grid</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Put a title on each viewport (see Annotations)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">add_viewport_labels</span><span class="p">([</span><span class="s2">"perspective, mesh only"</span><span class="p">,</span> <span class="s2">"orthographic, both"</span><span class="p">])</span>
+
+<span class="c1"># Independent cameras so each viewport can have its own viewpoint</span>
+<span class="c1"># (the image above leaves the default of one shared camera)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">set_viewports_share_navigation</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># Left viewport (0): perspective view, mesh only</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">activate_viewport</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">set_view_projection_mode</span><span class="p">(</span><span class="s2">"perspective"</span><span class="p">)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">look_at</span><span class="p">((</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">))</span>
+<span class="n">ps_mesh</span><span class="o">.</span><span class="n">set_viewport_visibility_exclusive</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># Right viewport (1): orthographic top-down view, both structures visible</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">activate_viewport</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">set_view_projection_mode</span><span class="p">(</span><span class="s2">"orthographic"</span><span class="p">)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">look_at</span><span class="p">((</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">))</span>
+
+<span class="n">ps</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="creating-viewports">Creating viewports<a class="headerlink" href="#creating-viewports" title="Permanent link">&para;</a></h3>
+<p>The helper <code>create_viewport_grid()</code> handles the very common case of arranging views in a regular grid. To title the viewports, see <a href="/py//features/messages/#viewport-labels">viewport labels</a>. More generally, you can manually create any number of viewports and arrange them at any location on the screen using the positioning functions below. If viewports overlap, they are drawn with viewport 0 on the bottom and subsequent viewports on top.</p>
+<p><strong>Example</strong>: a full-window main view with a small inset in the lower-right corner</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps</span><span class="o">.</span><span class="n">set_num_viewports</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">ps</span><span class="o">.</span><span class="n">activate_viewport</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">set_active_viewport_relative_location</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span>   <span class="c1"># fill the whole window</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">set_active_viewport_relative_size</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
+
+<span class="n">ps</span><span class="o">.</span><span class="n">activate_viewport</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>                            <span class="c1"># inset: drawn on top of viewport 0</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">set_active_viewport_relative_location</span><span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">)</span> <span class="c1"># lower-right corner</span>
+<span class="n">ps</span><span class="o">.</span><span class="n">set_active_viewport_relative_size</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span>
+</code></pre></div>
+<details class="func">
+<summary><code class="highlight"><span class="n">create_viewport_grid</span><span class="p">(</span><span class="n">grid_width</span><span class="p">,</span> <span class="n">grid_height</span><span class="p">)</span></code></summary>
+<p>High-level helper: creates <code>grid_width × grid_height</code> viewports arranged in a uniform grid, each occupying an equal tile of the window. This is the simplest way to set up a split view.</p>
+<p>For a single full-window view, call <code>create_viewport_grid(1, 1)</code>.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">set_num_viewports</span><span class="p">(</span><span class="n">count</span><span class="p">)</span></code></summary>
+<p>Low-level: set the total number of viewports. After calling this, use <code>activate_viewport()</code> and <code>set_active_viewport_relative_location()</code> / <code>set_active_viewport_relative_size()</code> to position each one manually.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">get_num_viewports</span><span class="p">()</span></code></summary>
+<p>Return the current number of viewports.</p>
+</details>
+<h3 id="activating-and-positioning-viewports">Activating and positioning viewports<a class="headerlink" href="#activating-and-positioning-viewports" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">The active viewport</p>
+<p>At all times one viewport is designated as the <strong>active</strong> viewport; the active viewport changes whenever you click or scroll in the window, or by calling <code>activate_viewport()</code>. Unless otherwise noted, all view-related operations apply to the active viewport — this includes camera adjustments (<code>look_at</code>, <code>reset_camera_to_home_view</code>), projection mode (<code>set_view_projection_mode</code>), navigation style (<code>set_navigation_style</code>), field of view, and serialization via <code>get_view_as_json</code> / <code>set_view_from_json</code>. Use <code>activate_viewport()</code> to switch the active viewport before making changes.</p>
+</div>
+<details class="func">
+<summary><code class="highlight"><span class="n">activate_viewport</span><span class="p">(</span><span class="n">viewport_ind</span><span class="p">)</span></code></summary>
+<p>Set the active viewport to index <code>viewport_ind</code>. Subsequent camera and view calls will apply to this viewport.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">get_active_viewport_index</span><span class="p">()</span></code></summary>
+<p>Return the index of the currently active viewport.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">set_active_viewport_relative_location</span><span class="p">(</span><span class="n">pos_x</span><span class="p">,</span> <span class="n">pos_y</span><span class="p">)</span></code></summary>
+<p>Set the position of the active viewport within the window, as a fraction of the window size on <code>[0, 1]</code>. This sets the location of the viewport&rsquo;s top-left corner, and <code>(0, 0)</code> is the top-left corner of the window, with y increasing downward (like screen coordinates).</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">set_active_viewport_relative_size</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span></code></summary>
+<p>Set the size of the active viewport as a fraction of the window size on <code>[0, 1]</code>.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">get_active_viewport_buffer_width</span><span class="p">()</span></code></summary>
+<p>Return the pixel width of the active viewport&rsquo;s framebuffer.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">get_active_viewport_buffer_height</span><span class="p">()</span></code></summary>
+<p>Return the pixel height of the active viewport&rsquo;s framebuffer.</p>
+</details>
+<h3 id="navigation-sharing">Navigation sharing<a class="headerlink" href="#navigation-sharing" title="Permanent link">&para;</a></h3>
+<p>By default all viewports share a single camera, so rotating or zooming in one moves all of them together. Disable this to give each viewport its own independent camera.</p>
+<details class="func">
+<summary><code class="highlight"><span class="n">set_viewports_share_navigation</span><span class="p">(</span><span class="n">share_navigation</span><span class="p">)</span></code></summary>
+<p>If <code>True</code> (the default), all viewports share the same camera — rotating, zooming, or panning in one viewport affects all of them. Set to <code>False</code> to give each viewport an independent camera and navigation state. When <code>False</code>, any manual interaction or programmatic camera changes apply only to the active viewport.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">get_viewports_share_navigation</span><span class="p">()</span></code></summary>
+<p>Return whether viewports currently share navigation.</p>
+</details>
+<h3 id="per-structure-viewport-visibility">Per-structure viewport visibility<a class="headerlink" href="#per-structure-viewport-visibility" title="Permanent link">&para;</a></h3>
+<p>By default every structure is visible in all viewports. You can restrict a structure to appear only in specific viewports.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps_mesh</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_surface_mesh</span><span class="p">(</span><span class="s2">"my mesh"</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">)</span>
+
+<span class="n">ps</span><span class="o">.</span><span class="n">create_viewport_grid</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Show mesh only in viewport 0</span>
+<span class="n">ps_mesh</span><span class="o">.</span><span class="n">set_viewport_visibility_exclusive</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Quantities are not per-viewport</p>
+<p>Although <em>structure</em> visibility (e.g. meshes, point clouds, etc) can be toggled per-viewport, <em>quantity</em> visibility (e.g. which scalar quantity on a mesh) <em>cannot</em> be toggled per-viewport.</p>
+<p>To emulate showing different quantities in different viewports, register two copies of the structure, assign each to a different viewport using <code>set_viewport_visibility_exclusive()</code>, and enable a different quantity on each copy.</p>
+</div>
+<details class="func">
+<summary><code class="highlight"><span class="n">Structure</span><span class="o">.</span><span class="n">set_viewport_visibility</span><span class="p">(</span><span class="n">viewport_ind</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span></code></summary>
+<p>Set whether the structure is visible in viewport <code>viewport_ind</code>. Does not affect visibility in other viewports.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">Structure</span><span class="o">.</span><span class="n">set_viewport_visibility_all</span><span class="p">(</span><span class="n">val</span><span class="p">)</span></code></summary>
+<p>Set the visibility of the structure to <code>val</code> in every viewport simultaneously.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">Structure</span><span class="o">.</span><span class="n">set_viewport_visibility_exclusive</span><span class="p">(</span><span class="n">viewport_ind</span><span class="p">)</span></code></summary>
+<p>Make the structure visible only in viewport <code>viewport_ind</code>, hiding it in all others.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">Structure</span><span class="o">.</span><span class="n">get_viewport_visibility</span><span class="p">(</span><span class="n">viewport_ind</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span></code></summary>
+<p>Return whether the structure is visible in viewport <code>viewport_ind</code>. Pass <code>-1</code> (default) to query the currently active viewport.</p>
+</details>
+<h3 id="coordinate-conversions">Coordinate conversions<a class="headerlink" href="#coordinate-conversions" title="Permanent link">&para;</a></h3>
+<p>These helpers convert between global window coordinates and per-viewport local coordinates. They are mainly useful when doing custom picking or hit-testing against a multi-viewport layout.</p>
+<p>Given a point in global screen/buffer coordinates, <code>screen_coords_to_viewport_ind()</code> / <code>buffer_inds_to_viewport_ind()</code> return which viewport contains it. The <code>*_global_to_viewport()</code> variants additionally return the point expressed in that viewport&rsquo;s local coordinate space. The inverse <code>*_viewport_to_global()</code> functions convert a local viewport coordinate back to global window coordinates.</p>
 
 
 

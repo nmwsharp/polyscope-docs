@@ -71,7 +71,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#add-scalars" class="md-skip">
+        <a href="#data-layout" class="md-skip">
           Skip to content
         </a>
       
@@ -1153,6 +1153,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#data-layout" class="md-nav__link">
+    Data layout
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#add-scalars" class="md-nav__link">
     Add scalars
   </a>
@@ -1162,6 +1169,13 @@
         <li class="md-nav__item">
   <a href="#add-implicit-scalars" class="md-nav__link">
     Add implicit scalars
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    Updating
   </a>
   
 </li>
@@ -1403,6 +1417,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1467,20 +1495,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1496,7 +1510,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1621,6 +1635,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1646,6 +1725,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#data-layout" class="md-nav__link">
+    Data layout
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#add-scalars" class="md-nav__link">
     Add scalars
   </a>
@@ -1655,6 +1741,13 @@
         <li class="md-nav__item">
   <a href="#add-implicit-scalars" class="md-nav__link">
     Add implicit scalars
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    Updating
   </a>
   
 </li>
@@ -1721,7 +1814,7 @@
 <span class="n">ps_grid</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_volume_grid</span><span class="p">(</span><span class="s2">"sample grid"</span><span class="p">,</span> <span class="n">dims</span><span class="p">,</span> <span class="n">bound_low</span><span class="p">,</span> <span class="n">bound_high</span><span class="p">)</span>
 
 <span class="c1"># your dimX*dimY*dimZ buffer of data</span>
-<span class="n">scalar_vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">dims</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dims</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dims</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> 
+<span class="n">scalar_vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">dims</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dims</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dims</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span> 
 
 <span class="c1"># add a scalar function on the grid</span>
 <span class="n">ps_grid</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"node scalar"</span><span class="p">,</span> <span class="n">scalar_vals</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'nodes'</span><span class="p">)</span>
@@ -1732,13 +1825,53 @@
 
 <span class="n">ps</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </code></pre></div></p>
+<h3 id="data-layout">Data layout<a class="headerlink" href="#data-layout" title="Permanent link">&para;</a></h3>
+<p>Volume grid data is passed as a 3D array indexed like <code>values[i,j,k]</code>, where <code>i</code> steps along the x-axis, <code>j</code> along the y-axis, and <code>k</code> along the z-axis. Pass the 3D array directly, there is no need to flatten it.</p>
+<table>
+<thead>
+<tr>
+<th><code>defined_on</code></th>
+<th>Shape of <code>values</code></th>
+<th>World position of <code>values[i,j,k]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'nodes'</code></td>
+<td><code>node_dims</code></td>
+<td><code>bound_low + (i,j,k) * spacing</code></td>
+</tr>
+<tr>
+<td><code>'cells'</code></td>
+<td><code>node_dims - 1</code></td>
+<td><code>bound_low + (i+0.5, j+0.5, k+0.5) * spacing</code></td>
+</tr>
+</tbody>
+</table>
+<p>where <code>spacing = (bound_high - bound_low) / (node_dims - 1)</code>, computed per-axis.</p>
+<p><strong>Example:</strong> evaluating a function at the grid nodes
+<div class="highlight"><pre><span></span><code><span class="n">layout_dims</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">bound_low</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">3.</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.</span><span class="p">)</span>
+<span class="n">bound_high</span> <span class="o">=</span> <span class="p">(</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">)</span>
+<span class="n">layout_grid</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_volume_grid</span><span class="p">(</span><span class="s2">"layout grid"</span><span class="p">,</span> <span class="n">layout_dims</span><span class="p">,</span> <span class="n">bound_low</span><span class="p">,</span> <span class="n">bound_high</span><span class="p">)</span>
+
+<span class="c1"># coordinates of the nodes along each axis</span>
+<span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">zs</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">bound_low</span><span class="p">[</span><span class="n">d</span><span class="p">],</span> <span class="n">bound_high</span><span class="p">[</span><span class="n">d</span><span class="p">],</span> <span class="n">layout_dims</span><span class="p">[</span><span class="n">d</span><span class="p">])</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+
+<span class="c1"># NOTE: indexing='ij' is essential, numpy's default 'xy' swaps the x and y axes</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">zs</span><span class="p">,</span> <span class="n">indexing</span><span class="o">=</span><span class="s1">'ij'</span><span class="p">)</span>
+
+<span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">X</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Y</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Z</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.</span>  <span class="c1"># shape (20, 30, 40)</span>
+<span class="n">layout_grid</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"sphere sdf"</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'nodes'</span><span class="p">)</span>
+</code></pre></div></p>
+<p>If your array is instead indexed as <code>values[k,j,i]</code> (z first), transpose it with <code>values.transpose(2,1,0)</code> before passing it in.</p>
 <h3 id="add-scalars">Add scalars<a class="headerlink" href="#add-scalars" title="Permanent link">&para;</a></h3>
 <details class="func" open="open">
 <summary><code class="highlight"><span class="n">VolumeGrid</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'nodes'</span><span class="p">,</span> <span class="n">datatype</span><span class="o">=</span><span class="s2">"standard"</span><span class="p">,</span> <span class="o">**</span><span class="n">scalar_args</span><span class="p">)</span></code></summary>
-<p>Add a scalar quantity defined at the nodes of the grid.</p>
+<p>Add a scalar quantity defined at the nodes or cells of the grid.</p>
 <ul>
 <li><code>name</code> string, a name for the quantity</li>
-<li><code>values</code> a numpy array of shape <code>(dimX, dimY, dimZ)</code> giving scalars at nodes/cells. </li>
+<li><code>values</code> a numpy array of scalars indexed as <code>values[i,j,k]</code> along x,y,z. The shape is <code>node_dims</code> for nodes, and <code>node_dims - 1</code> for cells (see <a href="#data-layout">data layout</a>).</li>
 <li><code>defined_on</code> one of <code>'nodes', 'cells'</code>, is this data a value per node or a value per cell?</li>
 </ul>
 <p>This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.</p>
@@ -1756,6 +1889,20 @@
 <li><code>func</code> is a function which performs a batch of evaluations of the implicit function. It should take a <code>(Q,3)</code> numpy array of world-space xyz locations at which to evaluate the function where <code>Q</code> is the number of queries, and return a <code>(Q,)</code> numpy array of results. </li>
 </ul>
 <p>This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.</p>
+</details>
+<h3 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h3>
+<p>Scalar values can be updated in-place via <code>update_data()</code> or <code>update_data_zyx()</code>; grid dimensions are fixed once registered. If isosurface visualization is enabled on a node scalar quantity, the isosurface is re-extracted automatically on the next draw.</p>
+<div class="highlight"><pre><span></span><code><span class="n">q</span> <span class="o">=</span> <span class="n">ps_grid</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"my scalar"</span><span class="p">,</span> <span class="n">vals</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'nodes'</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_vals</span><span class="p">)</span>        <span class="c1"># (dimX, dimY, dimZ) layout</span>
+<span class="n">q</span><span class="o">.</span><span class="n">update_data_zyx</span><span class="p">(</span><span class="n">new_vals_zyx</span><span class="p">)</span> <span class="c1"># (dimZ, dimY, dimX) layout (zero-copy GPU)</span>
+</code></pre></div>
+<details class="func">
+<summary><code class="highlight"><span class="n">VolumeGridScalarQuantity</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code></summary>
+<p>Update grid scalar values in-place from a <code>(dimX, dimY, dimZ)</code> array (matching <code>add_scalar_quantity()</code>). Accepts NumPy-like arrays or CUDA arrays, though CUDA arrays incur a host transpose copy—use <code>update_data_zyx()</code> below for direct zero-copy GPU updates.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">VolumeGridScalarQuantity</span><span class="o">.</span><span class="n">update_data_zyx</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code></summary>
+<p>Update grid scalar values in-place from a <code>(dimZ, dimY, dimX)</code> array (X-fastest C-contiguous layout, matching OpenGL 3D textures). Avoids transposing on CPU and enables direct <a href="/py//features/direct_gpu_updates/">CUDA 3D texture interop</a> for <code>float32</code> GPU arrays.</p>
 </details>
 <h3 id="categorical-scalars">Categorical Scalars<a class="headerlink" href="#categorical-scalars" title="Permanent link">&para;</a></h3>
 <p>Scalar quantities can also be used to visualize integer-valued labels such as categories, classes, segmentations, flags, etc.</p>
@@ -1818,7 +1965,6 @@ The limits (<code>vminmax</code>) of the colormap range are given by the two num
 
 
 <span class="c1"># extract the isosurface as its own mesh structure</span>
-<span class="n">scalarQ</span><span class="o">-&gt;</span><span class="n">registerIsosurfaceAsMesh</span><span class="p">(</span><span class="s2">"my isosurface mesh"</span><span class="p">);</span>
 <span class="n">ps_grid</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"node scalar"</span><span class="p">,</span> <span class="n">scalar_vals</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'nodes'</span><span class="p">,</span>
                             <span class="n">enable_isosurface_viz</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">isosurface_level</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
                             <span class="n">register_isosurface_as_mesh_with_name</span><span class="o">=</span><span class="s1">'isosurface mesh'</span><span class="p">)</span>

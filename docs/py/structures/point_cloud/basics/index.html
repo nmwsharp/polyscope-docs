@@ -664,13 +664,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating-a-point-cloud" class="md-nav__link">
-    Updating a point cloud
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#adjusting-the-point-radius" class="md-nav__link">
     Adjusting the point radius
   </a>
@@ -680,6 +673,20 @@
         <li class="md-nav__item">
   <a href="#point-render-mode" class="md-nav__link">
     Point render mode
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1400,6 +1407,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1464,20 +1485,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1493,7 +1500,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1618,6 +1625,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1652,13 +1724,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating-a-point-cloud" class="md-nav__link">
-    Updating a point cloud
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#adjusting-the-point-radius" class="md-nav__link">
     Adjusting the point radius
   </a>
@@ -1668,6 +1733,20 @@
         <li class="md-nav__item">
   <a href="#point-render-mode" class="md-nav__link">
     Point render mode
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1734,17 +1813,6 @@
 <p>2D point clouds are also supported, see <a href="../../../features/2D_data">2D data</a>.</p>
 </details>
 <p>As with all structures, there is also <code>get_point_cloud("name")</code>, <code>has_point_cloud("name")</code>, and <code>remove_point_cloud("name")</code>.</p>
-<h3 id="updating-a-point-cloud">Updating a point cloud<a class="headerlink" href="#updating-a-point-cloud" title="Permanent link">&para;</a></h3>
-<p>The locations of the points in a point cloud can be updated with the member function <code>update_point_positions(newPositions)</code>. All quantities will be preserved. Changing the <em>number</em> of points in the cloud is not supported, you will need to register a new cloud (perhaps with the same name to overwrite this one).</p>
-<p>Example: update positions (continued from above)
-<div class="highlight"><pre><span></span><code><span class="n">new_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-<span class="n">ps_cloud</span><span class="o">.</span><span class="n">update_point_positions</span><span class="p">(</span><span class="n">new_pos</span><span class="p">)</span>
-<span class="n">ps</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre></div></p>
-<details class="func">
-<summary><code class="highlight"><span class="n">PointCloud</span><span class="o">.</span><span class="n">update_point_positions</span><span class="p">(</span><span class="n">newPos</span><span class="p">)</span></code></summary>
-<p>Update the point positions in a point cloud structure. <code>newPos</code> must be valid input as to initially construct a point cloud, with the same number of points.</p>
-</details>
 <h3 id="adjusting-the-point-radius">Adjusting the point radius<a class="headerlink" href="#adjusting-the-point-radius" title="Permanent link">&para;</a></h3>
 <p>Set the radius of the points with <code>PointCloud.set_radius(newRad)</code>, or in the constructor. By default, the radius is a <a href="/py//basics/parameters/#scaled-values">relative value</a> which gets scaled by the content in the scene, so for example a default of <code>0.02</code> will always be a reasonable size no matter what the scale of the content in your scene is. Or, set <code>relative=False</code> to set an absolute radius in world units.</p>
 <details class="func">
@@ -1767,6 +1835,33 @@
 <p>As usual, this can also be set as a keyword argument when the point cloud is registered, like <code class="highlight"><span class="n">register_point_cloud</span><span class="p">(</span><span class="s1">'my points'</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">point_render_mode</span><span class="o">=</span><span class="s1">'quad'</span><span class="p">)</span></code>.</p>
 <p>There is also a corresponding <code>get_point_render_mode()</code>.</p>
 </details>
+<h3 id="updates-and-animation">Updates and Animation<a class="headerlink" href="#updates-and-animation" title="Permanent link">&para;</a></h3>
+<p>An existing point cloud structure can be updated in-place to set new point positions, or even change the number of points. When changing the point count, you must also update any attached quantities via their <code>update_data()</code> function to match the new point cloud size before drawing.</p>
+<p>Direct GPU updates are also possible by passing <a href="/py//features/direct_gpu_updates/">CUDA-resident GPU arrays</a> directly to these functions.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps_cloud</span><span class="o">.</span><span class="n">update_point_positions</span><span class="p">(</span><span class="n">moved_points</span><span class="p">)</span> <span class="c1"># update positions</span>
+
+<span class="n">ps_cloud</span><span class="o">.</span><span class="n">reserve_point_capacity</span><span class="p">(</span><span class="mi">500_000</span><span class="p">)</span> <span class="c1"># optional, to avoid later allocations</span>
+<span class="n">ps_cloud</span><span class="o">.</span><span class="n">update_points</span><span class="p">(</span><span class="n">new_points</span><span class="p">)</span>       <span class="c1"># can be different number of points</span>
+</code></pre></div>
+<details class="func">
+<summary><code class="highlight"><span class="n">PointCloud</span><span class="o">.</span><span class="n">update_point_positions</span><span class="p">(</span><span class="n">newPos</span><span class="p">)</span></code></summary>
+<p>Update the point positions in-place, keeping the point count fixed.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">PointCloud</span><span class="o">.</span><span class="n">update_points</span><span class="p">(</span><span class="n">points</span><span class="p">)</span></code></summary>
+<p>Update the point positions, allowing the number of points to grow, shrink, or become empty. Buffers use amortized doubling internally; call <code>reserve_point_capacity()</code> beforehand to avoid reallocations.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">PointCloud</span><span class="o">.</span><span class="n">reserve_point_capacity</span><span class="p">(</span><span class="n">n</span><span class="p">)</span></code></summary>
+<p>Pre-allocate capacity for at least <code>n</code> points so subsequent <code>update_points()</code> calls within that bound do not reallocate.</p>
+</details>
+<h3 id="index-labels">Index labels<a class="headerlink" href="#index-labels" title="Permanent link">&para;</a></h3>
+<p>To debug indexing, label the point indices in the scene with <code>add_index_labels()</code>. This is also available in the &ldquo;Index Labels&rdquo; submenu in the UI. See <a href="/py//features/messages/#integer-labels">Annotations</a> for options.</p>
+<p><img alt="index labels" src="/py//media/index_labels_point_cloud.jpg" style="display: block; margin: 0 auto;" width="450" /></p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="n">cloud</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_point_cloud</span><span class="p">(</span><span class="s2">"points"</span><span class="p">,</span> <span class="n">points</span><span class="p">)</span>
+<span class="n">cloud</span><span class="o">.</span><span class="n">add_index_labels</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+</code></pre></div></p>
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
 <p>Options control the appearance of the cloud. These options can also be passed as keyword arguments to the initial <code>register_point_cloud()</code>, as noted above.  See <a href="/py//structures/structure_management/#structure-options">structure management</a> for options common to all structures such as enabling/disabling, transforms, and transparency.</p>
 <table>

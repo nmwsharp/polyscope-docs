@@ -14,7 +14,7 @@
         <link rel="prev" href="../groups/">
       
       
-        <link rel="next" href="../../integrations/geometry_central/">
+        <link rel="next" href="../headless_rendering/">
       
       <link rel="icon" href="../../media/icons/material/baseline_highlight_black_18dp.png">
       <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.13">
@@ -926,20 +926,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../structures/surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../structures/surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1328,6 +1314,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1394,20 +1394,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1423,7 +1409,7 @@
   
     <li class="md-nav__item">
       <a href="../messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1653,12 +1639,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1839,7 +1890,7 @@
 <div class="admonition warning">
 <p class="admonition-title">Not a Fast Renderer</p>
 <p>There is a long history of highly efficient real-time implicit shaders and ray marchers in computer graphics. <strong>Polyscope&rsquo;s built-in implicit ray marching renderer is not <em>fast</em>, and it never will be!</strong> It should be viewed as a debugging tool, not a real-time renderer. Its design fundamentally prioritizes ease-of-use over speed; for instance even if your function is defined on the GPU, Polyscope will perform many expensive CPU round-trips to render it, doing multiple evaluations of the given implicit function.</p>
-<p>If you want real-time implicit rendering, you will need to perform that rendering outside of Polyscope. However, the resulting renders can still be added to Polyscope as a <a href="/structures/floating_quantities/render_images">Render Image</a> to take advantage of Polyscope&rsquo;s functionality. You can even use direct GPU interop (beta feature!) to do so with minimal realtime overhead.</p>
+<p>If you want real-time implicit rendering, you will need to perform that rendering outside of Polyscope. However, the resulting renders can still be added to Polyscope as a <a href="/structures/floating_quantities/render_images">Render Image</a> to take advantage of Polyscope&rsquo;s functionality. You can even use <a href="/features/direct_gpu_updates/">direct GPU interop</a> to do so with minimal realtime overhead.</p>
 </div>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/implicit_helpers.h"</span>

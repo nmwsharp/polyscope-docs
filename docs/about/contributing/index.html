@@ -993,20 +993,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../structures/surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../structures/surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1395,6 +1381,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1459,20 +1459,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1488,7 +1474,7 @@
   
     <li class="md-nav__item">
       <a href="../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1633,12 +1619,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1840,7 +1891,28 @@ make<span class="w"> </span>-j4<span class="w"> </span>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>
 <p>Documentation is hosted in its own <a href="https://github.com/nmwsharp/polyscope-docs">separate repository</a>. Polyscope docs use the <a href="https://www.mkdocs.org/">mkdocs</a> documentation engine, with the <a href="https://squidfunk.github.io/mkdocs-material/">mkdocs-material</a> theme (this theme is quite large and adds significant functionality beyond base mkdocs). The documentation is written in a large collection of markdown files; it is <em>not</em> automatically scraped from the code, or code comments, etc, so we must manually keep it up to date.</p>
 <p>There are two duplicate copies of all the docs for C++ and Python, stored in parallel directories <code>/cpp</code> and <code>/py</code>. A few shared files and assets are stored in the <code>/shared</code> directory, or symlinked from the <code>/py</code> subdirectory to point to a file the <code>/cpp</code> directory. We try to keep these two parallel versions in sync as much as possible, only differing where necessary between C++ and Python.</p>
-<p>To preview the documentation while editing, first install the necessary packages with <code>pip install mkdocs mkdocs-material==6.2.8 mkdocs-macros-plugin pygments</code>. Then run <code>python3 -m mkdocs serve</code> (run this command from the <code>/cpp</code> directory to view C++ docs, and likewise for <code>/py</code>). A local address will be printed to your terminal, which you can navigate to in-browser to see the docs.</p>
+<p>To preview the documentation while editing:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label><label for="__tabbed_1_2">conda</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Run this from the <code>/cpp</code> directory to view C++ docs, or from <code>/py</code> for Python docs:
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>serve
+</code></pre></div>
+uv installs the necessary packages automatically, at the versions pinned in <code>uv.lock</code>.</p>
+</div>
+<div class="tabbed-block">
+<p>From the repository root, create an environment with the necessary packages:
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>polyscope-docs<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
+conda<span class="w"> </span>activate<span class="w"> </span>polyscope-docs
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">mkdocs</span><span class="o">==</span><span class="m">1</span>.4.2<span class="w"> </span>mkdocs-material<span class="o">==</span><span class="m">9</span>.0.13<span class="w"> </span>mkdocs-material-extensions<span class="o">==</span><span class="m">1</span>.3.1<span class="w"> </span>mkdocs-macros-plugin<span class="o">==</span><span class="m">1</span>.5.0
+</code></pre></div>
+Then run this from the <code>/cpp</code> directory to view C++ docs, or from <code>/py</code> for Python docs:
+<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>serve
+</code></pre></div></p>
+</div>
+</div>
+</div>
+<p>A local address will be printed to your terminal, which you can navigate to in-browser to see the docs.</p>
 <p>Hopefully editing the docs markdown files should be self-evident, you can mainly copy existing content &amp; formatting. Any new files need to be added the manifests in <code>mkdocs.yml</code>.  Don&rsquo;t forget to add a blurb to the <a href="../release_notes">release notes</a>! </p>
 <p>If you are not able to build the docs for any reason, it is fine to just edit the markdown files and submit a docs PR with that.</p>
 <p>To actually update the hosted documentation files online at polyscope.run, the documentation site needs to be recompiled and committed to the to the <code>/docs</code> subdirectory. The <code>build_commit_push.sh</code> script can handle this for you, rebuilding both C++ &amp; Python docs and committing the result to the <code>/docs</code> subdirectory:</p>
@@ -1855,16 +1927,33 @@ make<span class="w"> </span>-j4<span class="w"> </span>
 <li>Add a new Python wrapper function which calls the generated binding, like the ones <a href="https://github.com/nmwsharp/polyscope-py/tree/master/src/polyscope">here</a></li>
 </ol>
 <p>Note that a few stylistic conventions between Python and C++. In particular, we do not expose classes for quantities, but set options via optional keyword arguments when the quantity is added. The nanobind C++ bindings take Eigen arrays as arguments, because nanobind performs automatic translation between Eigen/numpy.</p>
-<p>Python binding unit tests are stored in <code>/test/polyscope_test.py</code>. As with C++, these are mainly just simple &ldquo;smoke tests&rdquo; which call the functions with dummy data and ensure no errors are thrown. All new bindings functions need a test! To build and test the bindings, first compile the bindings from the <code>polyscope-py</code> root directory like
-<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>build
-<span class="nb">cd</span><span class="w"> </span>build
-cmake<span class="w"> </span>..
-make<span class="w"> </span>-j8
+<p>Python binding unit tests are stored in <code>/test/polyscope_test.py</code>. As with C++, these are mainly just simple &ldquo;smoke tests&rdquo; which call the functions with dummy data and ensure no errors are thrown. All new bindings functions need a test! To build and test the bindings, run these from the <code>polyscope-py</code> root directory:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">uv</label><label for="__tabbed_2_2">conda</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
+uv<span class="w"> </span>sync
+uv<span class="w"> </span>run<span class="w"> </span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug
+uv<span class="w"> </span>run<span class="w"> </span>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">12</span>
+uv<span class="w"> </span>run<span class="w"> </span>test/polyscope_test.py
 </code></pre></div>
-the run <code>python polyscope_test.py</code>. As you write code, these bindings must be recompiled to reflect any changes to the nanobind C++. When testing, make sure there is not another copy of Polyscope for Python installed in your system, which might unintentionally be used instead of the development version! Also, the adjacent <code>demo_app.py</code> can be used for simple testing.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
+conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>polyscope-dev<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
+conda<span class="w"> </span>activate<span class="w"> </span>polyscope-dev
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>typing_extensions<span class="w"> </span>cmake
+cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">12</span>
+python<span class="w"> </span>test/polyscope_test.py
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>As you write code, these bindings must be recompiled to reflect any changes to the nanobind C++. When testing, make sure there is not another copy of Polyscope for Python installed in your environment, which might unintentionally be used instead of the development version! Also, <code>test/scripts/polyscope_demo.py</code> can be used for simple testing.</p>
 <p>Don&rsquo;t forget, the Python bindings have a parallel set of docs in the <code>/py</code> <a href="https://github.com/nmwsharp/polyscope-docs/tree/master/docs/py">directory</a>. Updates to Python should be reflected there.</p>
 <p>When all your tests are passing, create a pull request! As with C++, submitting a pull request to the Python bindings will trigger a cloud build and some automated checks.</p>
-<p>Actually deploying a new Python version to <code>pip</code> and <code>conda</code> package managers is a somewhat significant process, so we typically group together updates before cutting a new version.  Ping @nmwsharp to get a new version deployed.  Major and minor versions of the Python library are kept in-sync with the C++ library versions, whereas patch versions (<code>1.2.4</code> &ndash;&gt; <code>1.2.5</code>) are used for new updates to the Python bindings only.</p>
+<p>Actually deploying a new Python version to PyPI and conda-forge is a somewhat significant process, so we typically group together updates before cutting a new version.  Ping @nmwsharp to get a new version deployed.  Major and minor versions of the Python library are kept in-sync with the C++ library versions, whereas patch versions (<code>1.2.4</code> &ndash;&gt; <code>1.2.5</code>) are used for new updates to the Python bindings only.</p>
 
 
 

@@ -928,20 +928,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1153,6 +1139,13 @@
         <li class="md-nav__item">
   <a href="#slice-planes" class="md-nav__link">
     Slice planes
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
   </a>
   
 </li>
@@ -1394,6 +1387,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1458,20 +1465,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1487,7 +1480,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1632,12 +1625,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1746,6 +1804,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#picking" class="md-nav__link">
     Picking
   </a>
@@ -1834,8 +1899,13 @@
 <hr />
 <h3 id="slice-planes">Slice planes<a class="headerlink" href="#slice-planes" title="Permanent link">&para;</a></h3>
 <p><a href="/features/slice_planes">Slice planes</a> are particularly useful for inspecting the internal structure of a volume grid, as shown in the demo video at the top. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.</p>
+<h3 id="updates-and-animation">Updates and Animation<a class="headerlink" href="#updates-and-animation" title="Permanent link">&para;</a></h3>
+<p>Grid dimensions and bounds are fixed once registered, but scalar quantities on the grid can be updated in-place via their <code>updateData()</code> function. Active isosurfaces refresh automatically when node scalars change. See <a href="../scalar_quantities/#updating">Scalar Quantities</a>.</p>
+<p>Low-level direct buffer access and on-GPU updates are also possible via <a href="/features/direct_gpu_updates/">CUDA interop</a>, through each scalar quantity&rsquo;s <code>values</code> buffer member. Note that grid cube rendering stays on the GPU, while marching-cubes isosurface extraction runs on the CPU via a 3D texture readback.</p>
+<div class="highlight"><pre><span></span><code><span class="n">scalarQ</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newValues</span><span class="p">);</span>
+</code></pre></div>
 <h3 id="picking">Picking<a class="headerlink" href="#picking" title="Permanent link">&para;</a></h3>
-<p>&ldquo;Picking&rdquo; refers to selecting and inspecting elements by clicking on the object in the scene.  See <a href="/basics/interactive_UIs_and_animation/#selection-picking">the overview of Selection / Picking</a> for general information. </p>
+<p>&ldquo;Picking&rdquo; refers to selecting and inspecting elements by clicking on the object in the scene.  See <a href="/basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene">the overview of Selection / Picking</a> for general information. </p>
 <p>By default, if you have only registered data defined on nodes, then only nodes can be picked (and vice-versa for cells). You can override this behavior by calling <code>VolumeGrid::markNodesAsUsed()</code>, to act as if a node quantity had been added, and likewise for <code>VolumeGrid::markCellsAsUsed()</code>.</p>
 <p>As with other structures, you can call <code>interpretPickResult()</code> to get additional info about a click. </p>
 <div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">VolumeGridPickResult</span><span class="w"> </span><span class="p">{</span>

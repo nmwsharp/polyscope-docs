@@ -713,7 +713,21 @@
     Adding
   </a>
   
-    <nav class="md-nav" aria-label="Adding">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    Updating
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameterization-quantity-options" class="md-nav__link">
+    Parameterization Quantity Options
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameterization Quantity Options">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -731,8 +745,8 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#parameterization-quantity-options" class="md-nav__link">
-    Parameterization Quantity Options
+  <a href="#options" class="md-nav__link">
+    Options
   </a>
   
 </li>
@@ -1395,6 +1409,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1459,20 +1487,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1488,7 +1502,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1613,6 +1627,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1642,7 +1721,21 @@
     Adding
   </a>
   
-    <nav class="md-nav" aria-label="Adding">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    Updating
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameterization-quantity-options" class="md-nav__link">
+    Parameterization Quantity Options
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameterization Quantity Options">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1660,8 +1753,8 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#parameterization-quantity-options" class="md-nav__link">
-    Parameterization Quantity Options
+  <a href="#options" class="md-nav__link">
+    Options
   </a>
   
 </li>
@@ -1700,6 +1793,14 @@
 </ul>
 <p>This function also accepts optional keyword arguments listed below, which customize the appearance and behavior of the quantity.</p>
 </details>
+<h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h2>
+<p>Coordinates can be updated in-place via <code>update_data()</code>, including changing the number of values to match a resized point cloud. Accepts NumPy-like arrays or <a href="/py//features/direct_gpu_updates/">CUDA-resident GPU arrays</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">q</span> <span class="o">=</span> <span class="n">ps_cloud</span><span class="o">.</span><span class="n">add_parameterization_quantity</span><span class="p">(</span><span class="s2">"my param"</span><span class="p">,</span> <span class="n">coords</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">reserve_capacity</span><span class="p">(</span><span class="mi">500_000</span><span class="p">)</span> <span class="c1"># optional, to avoid later allocations</span>
+<span class="n">q</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_coords</span><span class="p">)</span>   <span class="c1"># can be a different number of points</span>
+</code></pre></div>
+<h2 id="parameterization-quantity-options">Parameterization Quantity Options<a class="headerlink" href="#parameterization-quantity-options" title="Permanent link">&para;</a></h2>
+<p>These options and behaviors are available for all types of parameterization quantities on any structure.</p>
 <h3 id="styles">Styles<a class="headerlink" href="#styles" title="Permanent link">&para;</a></h3>
 <p>Several styles are available for how a parameterization is displayed. </p>
 <p>The <code>viz_style</code> option determines how parameterizations are visualized:</p>
@@ -1715,7 +1816,7 @@
 <li><code>unit</code>: UV coords are assumed to lie on the <code>[0,1]</code> interval</li>
 <li><code>world</code>: UV coords are assumed to be scaled like the world-space positions of the mesh</li>
 </ul>
-<h3 id="parameterization-quantity-options">Parameterization Quantity Options<a class="headerlink" href="#parameterization-quantity-options" title="Permanent link">&para;</a></h3>
+<h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
 <p>When adding a parameterization quantity, the following keyword options can be set. These are available for all kinds of parameterization quantities on all structures.</p>
 <p>Keyword arguments:</p>
 <ul>

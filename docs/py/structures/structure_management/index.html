@@ -1428,6 +1428,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1492,20 +1506,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1521,7 +1521,7 @@
   
     <li class="md-nav__item">
       <a href="../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1634,6 +1634,71 @@
     <li class="md-nav__item">
       <a href="../../features/implicit_helpers/" class="md-nav__link">
         Implicit Helpers
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
       </a>
     </li>
   
@@ -1781,6 +1846,16 @@ This avoids the need to pass a reference to the structure you created around you
 </code></pre></div>
 The former is concise and programmatic, while the latter avoids the need to keep track of a variable.</p>
 <p>As before, each structure offers a <code>get___(name)</code> method, like <code>get_surface_mesh(name)</code> which can be used to get a handle to the structure of that type by name.</p>
+<p>If the type of structure is only known at runtime, <code>get_structure(structure_type, name)</code> can be used instead.</p>
+<details class="func">
+<summary><code class="highlight"><span class="n">get_structure</span><span class="p">(</span><span class="n">structure_type</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></code></summary>
+<p>Get a handle to a structure by type and name. The result is an object of the corresponding type, such as a <code>SurfaceMesh</code> or a <code>PointCloud</code>.</p>
+<ul>
+<li><code>structure_type</code> string, one of <code>'Surface Mesh'</code>, <code>'Point Cloud'</code>, etc. These are the same names reported by <code>PickResult.structure_type_name</code>.</li>
+<li><code>name</code> string, the name of the structure</li>
+</ul>
+<p>Raises an error if there is no such structure.</p>
+</details>
 <h2 id="removing-structures">Removing structures<a class="headerlink" href="#removing-structures" title="Permanent link">&para;</a></h2>
 <p>If no longer needed, structures can be removed by name or by handle. Removing a structure frees memory for the underlying objects, invalidating all references to the structure and its quantities.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polyscope</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ps</span>
@@ -1808,8 +1883,11 @@ The former is concise and programmatic, while the latter avoids the need to keep
 <p>Remove all structures from the scene.</p>
 </details>
 <h2 id="quantities">Quantities<a class="headerlink" href="#quantities" title="Permanent link">&para;</a></h2>
-<p>Quantities, like scalar functions, color fields, vector fields, and more, can be associated with structures. See the available options for each kind of structure.</p>
-<p>Quantities can be removed from a structure by name.</p>
+<p>Quantities, like scalar functions, color fields, vector fields, and more, can be associated with structures. Every <code>add_*_quantity()</code> method returns a quantity handle object that can be used to update values in-place (e.g. <code>q.update_data(...)</code>), adjust options (<code>q.set_enabled(...)</code>, <code>q.set_color_map(...)</code>, etc.), or remove it (<code>q.remove()</code>). Quantities can also be looked up or removed by name.</p>
+<details class="func">
+<summary><code class="highlight"><span class="n">Structure</span><span class="o">.</span><span class="n">get_quantity</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code></summary>
+<p>Get a handle to an existing quantity on the structure by name. See also <code>Structure.has_quantity(name)</code>.</p>
+</details>
 <details class="func">
 <summary><code class="highlight"><span class="n">Structure</span><span class="o">.</span><span class="n">remove_quantity</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">error_if_absent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code></summary>
 <p>Remove a quantity from the structure by name.</p>

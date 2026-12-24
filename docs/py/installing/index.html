@@ -71,7 +71,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#installing-from-pypi-with-pip" class="md-skip">
+        <a href="#installing-with-uv-or-conda" class="md-skip">
           Skip to content
         </a>
       
@@ -414,11 +414,11 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installing-from-pypi-with-pip" class="md-nav__link">
-    Installing from PyPi with pip
+  <a href="#installing-with-uv-or-conda" class="md-nav__link">
+    Installing with uv or conda
   </a>
   
-    <nav class="md-nav" aria-label="Installing from PyPi with pip">
+    <nav class="md-nav" aria-label="Installing with uv or conda">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -429,21 +429,14 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#source-installs-with-pypi" class="md-nav__link">
-    Source installs with PyPI
+  <a href="#source-installs-from-pypi" class="md-nav__link">
+    Source installs from PyPI
   </a>
   
 </li>
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#installing-from-conda" class="md-nav__link">
-    Installing from Conda
-  </a>
   
 </li>
       
@@ -1412,6 +1405,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1476,20 +1483,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1505,7 +1498,7 @@
   
     <li class="md-nav__item">
       <a href="../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1630,6 +1623,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1655,11 +1713,11 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installing-from-pypi-with-pip" class="md-nav__link">
-    Installing from PyPi with pip
+  <a href="#installing-with-uv-or-conda" class="md-nav__link">
+    Installing with uv or conda
   </a>
   
-    <nav class="md-nav" aria-label="Installing from PyPi with pip">
+    <nav class="md-nav" aria-label="Installing with uv or conda">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1670,21 +1728,14 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#source-installs-with-pypi" class="md-nav__link">
-    Source installs with PyPI
+  <a href="#source-installs-from-pypi" class="md-nav__link">
+    Source installs from PyPI
   </a>
   
 </li>
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#installing-from-conda" class="md-nav__link">
-    Installing from Conda
-  </a>
   
 </li>
       
@@ -1726,53 +1777,125 @@
 
   <h1>Installing</h1>
 
-<p>Polyscope supports Python 3.5-3.9 with prebuilt binaries on all major operating systems. At runtime, your environment must support OpenGL &gt;= <code>3.3 core</code>, and have the ability to open windows in a display. This includes nearly all modern desktop/laptop computers, but not all headless servers and virtual machines.</p>
-<h2 id="installing-from-pypi-with-pip">Installing from PyPi with pip<a class="headerlink" href="#installing-from-pypi-with-pip" title="Permanent link">&para;</a></h2>
-<p><div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>polyscope
-<span class="c1"># or maybe</span>
-python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>polyscope
-</code></pre></div>
-Using <code>python -m pip install</code> rather than just <code>pip install</code> helps when your system has multiple version of Python installed, ensuring the correct <code>pip</code> is used. Just be sure <code>python</code> refers to the install of Python you intend to use.</p>
-<p>Ideally, this install will resolve to a precompiled wheel for your platform&mdash;see <a href="#troubleshooting">troubleshooting</a> if not. Otherwise, the setup script will compile the Polyscope C++ library from source, which may take a few minutes, and requires a suitable C++ toolchain (see <a href="#building-from-source">building from source</a>).</p>
+<p>Polyscope supports Python 3.10-3.15 with prebuilt binaries on all major operating systems. At runtime, your environment must support OpenGL &gt;= <code>3.3 core</code>, and have the ability to open windows in a display. This includes nearly all modern desktop/laptop computers, but not all headless servers and virtual machines.</p>
+<h2 id="installing-with-uv-or-conda">Installing with uv or conda<a class="headerlink" href="#installing-with-uv-or-conda" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label><label for="__tabbed_1_2">conda</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>With <a href="https://docs.astral.sh/uv/">uv</a>, add Polyscope to your project:
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>add<span class="w"> </span>polyscope
+</code></pre></div></p>
+</div>
+<div class="tabbed-block">
+<p>Install from PyPI using <code>pip</code> inside your conda environment:
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>polyscope
+</code></pre></div></p>
+</div>
+</div>
+</div>
+<p>Ideally, this install will resolve to a precompiled package for your platform&mdash;see <a href="#troubleshooting">troubleshooting</a> if not. If there is no precompiled wheel on PyPI for your platform, the installer will compile the Polyscope C++ library from source, which may take a few minutes, and requires a suitable C++ toolchain (see <a href="#building-from-source">building from source</a>).</p>
 <h4 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h4>
-<p>On common platforms, <code>pip</code> should always be able to install from a binary <code>.whl</code> file. If it fails to select a binary wheel, it will try to compile from source, leading to long install times or compilation errors if your toolchain is not configured.</p>
+<p>On common platforms, installation should always be able to use a precompiled binary. A source build instead means long install times, or compilation errors if your toolchain is not configured.</p>
 <p>Here are some common fixes: </p>
 <ul>
-<li>Ensure you&rsquo;re targeting the latest Polyscope <code>python -m pip install polyscope --upgrade</code></li>
-<li>Very old versions of <code>pip</code> may not be able to use the precompiled wheels. Upgrade <code>pip</code> with <code>python -m pip install pip --upgrade</code>.</li>
-<li>Precompiled wheels are available on pip for Python 3.5-3.9 (aka most common versions), check yours with <code>python --version</code>, and update your Python install if needed.</li>
+<li>Ensure you&rsquo;re targeting the latest Polyscope (see the commands below).</li>
+<li>Precompiled binaries are only available for supported Python versions (3.10-3.15), so check yours, and update your Python install if needed.</li>
 </ul>
-<h4 id="source-installs-with-pypi">Source installs with PyPI<a class="headerlink" href="#source-installs-with-pypi" title="Permanent link">&para;</a></h4>
-<p>Despite our best efforts, the precompiled binaries still may not work on some platforms. You can intentionally instruct <code>pip</code> to build the library from source using:
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>polyscope<span class="w"> </span>--no-binary<span class="w"> </span>polyscope
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">uv</label><label for="__tabbed_2_2">conda</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync<span class="w"> </span>--upgrade-package<span class="w"> </span>polyscope
 </code></pre></div>
-This may take a few minutes, and requires a suitable C++ toolchain (see <a href="#building-from-source">building from source</a>).</p>
-<h2 id="installing-from-conda">Installing from Conda<a class="headerlink" href="#installing-from-conda" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>polyscope
+To check your Python version, use <code>uv run python --version</code>.</p>
+</div>
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>polyscope
 </code></pre></div>
+To check your Python version, use <code>python --version</code>.</p>
+</div>
+</div>
+</div>
+<h4 id="source-installs-from-pypi">Source installs from PyPI<a class="headerlink" href="#source-installs-from-pypi" title="Permanent link">&para;</a></h4>
+<p>Despite our best efforts, the precompiled binaries still may not work on some platforms. You can intentionally build the library from source using:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">uv</label><label for="__tabbed_3_2">conda</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>In a project, add this to your <code>pyproject.toml</code>:
+<div class="highlight"><pre><span></span><code><span class="k">[tool.uv]</span>
+<span class="n">no-binary-package</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"polyscope"</span><span class="p">]</span>
+</code></pre></div>
+then run:
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync<span class="w"> </span>--reinstall-package<span class="w"> </span>polyscope
+</code></pre></div></p>
+</div>
+<div class="tabbed-block">
+<p>Inside your conda environment:
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>polyscope<span class="w"> </span>--no-binary<span class="w"> </span>polyscope<span class="w"> </span>--force-reinstall<span class="w"> </span>--no-deps
+</code></pre></div></p>
+</div>
+</div>
+</div>
+<p>This may take a few minutes, and requires a suitable C++ toolchain (see <a href="#building-from-source">building from source</a>).</p>
 <h2 id="installing-manually">Installing manually<a class="headerlink" href="#installing-manually" title="Permanent link">&para;</a></h2>
 <p>To manually download the sources:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/nmwsharp/polyscope-py.git
 <span class="nb">cd</span><span class="w"> </span>polyscope-py
 </code></pre></div>
-<p>Polyscope can then by installed with pip as
+<p>Polyscope can then be installed from this directory:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">uv</label><label for="__tabbed_4_2">conda</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>To use your local copy from a uv project, run this in that project:
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>add<span class="w"> </span>/path/to/polyscope-py
+</code></pre></div>
+and set <code>package = true</code> on the source which this adds to the project&rsquo;s <code>pyproject.toml</code>, then run <code>uv sync</code>:
+<div class="highlight"><pre><span></span><code><span class="k">[tool.uv.sources]</span>
+<span class="n">polyscope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"/path/to/polyscope-py"</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div></p>
+</div>
+<div class="tabbed-block">
+<p>With your conda environment activated:
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </code></pre></div></p>
-<p>Or manually installed with the setup script using
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>setup.py<span class="w"> </span>install
-</code></pre></div></p>
+</div>
+</div>
+</div>
 <h2 id="building-from-source">Building from source<a class="headerlink" href="#building-from-source" title="Permanent link">&para;</a></h2>
-<p>If a pre-compiled wheel is not available, the setup scripts (either run automatically via <code>pip</code> or manually with <code>setup.py</code>) will need to compile the underlying C++ library. Your system must have a suitable C++ compiler available to build Polyscope, as well as build tools like CMake installed. The <a href="https://polyscope.run/building/">Polyscope C++ repository</a> has a few more details about compiling. Polyscope is a 3D graphics program, so it may be difficult to build on servers without graphics support, or extremely old machines. In particular, OpenGL &gt;= <code>3.3 core</code> is a strict requirement.</p>
+<p>If a precompiled binary is not available, the installer will need to compile the underlying C++ library. Your system must have a suitable C++ compiler available to build Polyscope, as well as build tools like CMake installed. The <a href="https://polyscope.run/building/">Polyscope C++ repository</a> has a few more details about compiling. Polyscope is a 3D graphics program, so it may be difficult to build on servers without graphics support, or extremely old machines. In particular, OpenGL &gt;= <code>3.3 core</code> is a strict requirement.</p>
 <h2 id="development-builds">Development builds<a class="headerlink" href="#development-builds" title="Permanent link">&para;</a></h2>
-<p>To compile Polyscope locally without <code>setup.py</code> (e.g., if you are developing the library) use</p>
+<p>To compile Polyscope locally without installing it (e.g., if you are developing the library), first download the sources:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/nmwsharp/polyscope-py.git
 <span class="nb">cd</span><span class="w"> </span>polyscope-py
-mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
-cmake<span class="w"> </span>..
-make<span class="w"> </span>-j4
 </code></pre></div>
-<p>this will generate a file something like <code>polyscope_bindings.cpython-36m-x86_64-linux-gnu.so</code> (the particular name depends on your platform), which contains the low-level bindings to C++ Polyscope. This is a <a href="https://pybind11.readthedocs.io/en/stable/">pybind11</a> build; it can be further customized using any pybind11 CMake options, for instance to choose which version of Python is used.</p>
-<p>The actual Polyscope python library lives in <code>src/polyscope</code>, which is a wrapper around these low-level bindings. You are now ready to <code>import polyscope</code>, so long as both the compiled bindings and <code>src/polyscope</code> can be found on your <code>PYTHONPATH</code>.</p>
+<p>Then build with CMake:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">uv</label><label for="__tabbed_5_2">conda</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync
+uv<span class="w"> </span>run<span class="w"> </span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug
+uv<span class="w"> </span>run<span class="w"> </span>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">12</span>
+</code></pre></div>
+Then run the tests, or your own script:
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>test/polyscope_test.py
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src:build<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>my_script.py
+</code></pre></div></p>
+</div>
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>polyscope-dev<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
+conda<span class="w"> </span>activate<span class="w"> </span>polyscope-dev
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>typing_extensions<span class="w"> </span>cmake
+cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">12</span>
+</code></pre></div>
+Then run the tests, or your own script:
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>test/polyscope_test.py
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src:build<span class="w"> </span>python<span class="w"> </span>my_script.py
+</code></pre></div></p>
+</div>
+</div>
+</div>
+<p>The build generates a file something like <code>polyscope_bindings.cpython-312-x86_64-linux-gnu.so</code> (the particular name depends on your platform) in the <code>build</code> directory, which contains the low-level bindings to C++ Polyscope. This is a <a href="https://nanobind.readthedocs.io/en/latest/">nanobind</a> build, which targets whichever Python CMake finds. A <code>build</code> directory keeps using the Python it was first configured with, so delete it when switching environments.</p>
+<p>The actual Polyscope python library lives in <code>src/polyscope</code>, which is a wrapper around these low-level bindings. You can <code>import polyscope</code> so long as both the compiled bindings and <code>src/polyscope</code> can be found on your <code>PYTHONPATH</code>.</p>
 
 
 

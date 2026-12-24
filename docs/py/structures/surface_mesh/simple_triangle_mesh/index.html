@@ -1012,8 +1012,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating" class="md-nav__link">
-    Updating
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
   </a>
   
 </li>
@@ -1021,6 +1021,13 @@
         <li class="md-nav__item">
   <a href="#picking-and-selection" class="md-nav__link">
     Picking and Selection
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1461,6 +1468,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1525,20 +1546,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1554,7 +1561,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1679,6 +1686,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1713,8 +1785,8 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#updating" class="md-nav__link">
-    Updating
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
   </a>
   
 </li>
@@ -1722,6 +1794,13 @@
         <li class="md-nav__item">
   <a href="#picking-and-selection" class="md-nav__link">
     Picking and Selection
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1818,38 +1897,48 @@
 
 <h1 id="simple-triangle-mesh">Simple Triangle Mesh<a class="headerlink" href="#simple-triangle-mesh" title="Permanent link">&para;</a></h1>
 <p><code>SimpleTriangleMesh</code> is an alternate minimal-and-efficient structure for displaying triangle meshes. It only supports pure triangle meshes and a limited set of quantities and other features, but it is higher-performance and supports more general updates (including changing the <em>number</em> of vertices and faces without creating a new mesh).</p>
+<div class="admonition note">
+<p class="admonition-title">Use SurfaceMesh by default</p>
 <p>The <a href="/py//structures/surface_mesh/basics/">Surface Mesh</a> structure is the primary way to display surface meshes in Polyscope for almost all use cases, and has a much larger feature set. Only use <code>SimpleTriangleMesh</code> if you particularly need fast performance, large meshes, or dynamic updates.</p>
+</div>
 <p><strong>Example:</strong>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">polyscope</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ps</span>
+
 <span class="n">ps</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
 
-<span class="n">vertices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>          <span class="c1"># (V,3) float array of vertex positions</span>
-<span class="n">faces</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span> <span class="c1"># (F,3) int array of triangle indices</span>
+<span class="n">vertices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># (V,3) float array of vertex positions</span>
+<span class="n">faces</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>  <span class="c1"># (F,3) int array of triangle indices</span>
 
 <span class="c1"># Register the mesh</span>
 <span class="n">ps_mesh</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_simple_triangle_mesh</span><span class="p">(</span><span class="s2">"my mesh"</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">)</span>
 
 <span class="c1"># Add a scalar quantity at vertices</span>
 <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
-<span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"rand vals"</span><span class="p">,</span> <span class="n">vals</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'vertices'</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"rand vals"</span><span class="p">,</span> <span class="n">vals</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s2">"vertices"</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">ps</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </code></pre></div></p>
 <h2 id="registering">Registering<a class="headerlink" href="#registering" title="Permanent link">&para;</a></h2>
 <details class="func" open="open">
-<summary><code class="highlight"><span class="n">register_simple_triangle_mesh</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">)</span></code></summary>
+<summary><code class="highlight"><span class="n">register_simple_triangle_mesh</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">edge_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">back_face_policy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">back_face_color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transparency</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></summary>
 <p>Add a new simple triangle mesh structure to Polyscope.</p>
 <ul>
 <li><code>name</code> string, a name for the structure</li>
 <li><code>vertices</code> an <code>(V, 3)</code> numpy float array of vertex positions</li>
 <li><code>faces</code> an <code>(F, 3)</code> numpy integer array of triangle face indices, as 0-based indices into the vertex array</li>
 </ul>
-<p>Only triangle faces are supported.</p>
+<p>Only triangle faces are supported. Additional optional keyword arguments set initial options on the mesh (see <a href="#options">Options</a> below).</p>
 </details>
 <p>As with all structures, there are also <code>get_simple_triangle_mesh(name)</code>, <code>has_simple_triangle_mesh(name)</code>, and <code>remove_simple_triangle_mesh(name)</code>.</p>
-<h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h2>
-<p><code>SimpleTriangleMesh</code> supports a wider range of updates than the standard <code>SurfaceMesh</code>. In particular, it is possible to change the number of vertices and faces on an existing structure without re-registering it.</p>
+<h2 id="updates-and-animation">Updates and Animation<a class="headerlink" href="#updates-and-animation" title="Permanent link">&para;</a></h2>
+<p><code>SimpleTriangleMesh</code> supports a wider range of updates than the standard <code>SurfaceMesh</code>, and all updates are faster. In particular, you can update vertex positions in-place, or change the number of vertices and faces on an existing mesh. When changing vertex or face counts, you must also update any attached quantities via their <code>update_data()</code> function to match the new mesh size before drawing.</p>
+<p>Direct GPU updates are also possible by passing <a href="/py//features/direct_gpu_updates/">CUDA-resident GPU arrays</a> directly to these functions.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps_mesh</span><span class="o">.</span><span class="n">update_vertex_positions</span><span class="p">(</span><span class="n">moved_verts</span><span class="p">)</span> <span class="c1"># update positions</span>
+
+<span class="n">ps_mesh</span><span class="o">.</span><span class="n">reserve_mesh_capacity</span><span class="p">(</span><span class="mi">500_000</span><span class="p">,</span> <span class="mi">1_000_000</span><span class="p">)</span> <span class="c1"># optional, to avoid later allocations</span>
+<span class="n">ps_mesh</span><span class="o">.</span><span class="n">update_mesh</span><span class="p">(</span><span class="n">new_verts</span><span class="p">,</span> <span class="n">new_faces</span><span class="p">)</span>         <span class="c1"># can be different number of vertices/faces</span>
+</code></pre></div>
 <details class="func">
 <summary><code class="highlight"><span class="n">SimpleTriangleMesh</span><span class="o">.</span><span class="n">update_vertex_positions</span><span class="p">(</span><span class="n">newPositions</span><span class="p">)</span></code></summary>
 <p>Update the vertex positions. The vertex count and face connectivity must remain the same.</p>
@@ -1884,6 +1973,12 @@
 <li><code>"vertices_only"</code> — only vertices are selectable</li>
 <li><code>"faces_only"</code> — only faces are selectable</li>
 </ul>
+<h2 id="index-labels">Index labels<a class="headerlink" href="#index-labels" title="Permanent link">&para;</a></h2>
+<p>To debug indexing, label the vertex indices in the scene with <code>add_vertex_index_labels()</code>. This is also available in the &ldquo;Index Labels&rdquo; submenu in the UI. See <a href="/py//features/messages/#integer-labels">Annotations</a> for options.</p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="n">mesh</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_simple_triangle_mesh</span><span class="p">(</span><span class="s2">"mesh"</span><span class="p">,</span> <span class="n">verts</span><span class="p">,</span> <span class="n">faces</span><span class="p">)</span>
+<span class="n">mesh</span><span class="o">.</span><span class="n">add_vertex_index_labels</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">background_color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">))</span>
+</code></pre></div></p>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h2>
 <p>See <a href="/py//structures/structure_management/#structure-options">structure management</a> for options common to all structures such as enabling/disabling, transforms, and transparency.</p>
 <table>
@@ -1902,6 +1997,20 @@
 <td>surface color</td>
 <td><code>get_color()</code></td>
 <td><code>set_color(val)</code></td>
+<td><a href="/py//basics/parameters/#persistent-values">yes</a></td>
+</tr>
+<tr>
+<td>edge color</td>
+<td>color of the edges of the mesh</td>
+<td><code>get_edge_color()</code></td>
+<td><code>set_edge_color(val)</code></td>
+<td><a href="/py//basics/parameters/#persistent-values">yes</a></td>
+</tr>
+<tr>
+<td>edge width</td>
+<td>how thick to draw mesh edges, use <code>0.</code> to disable and <code>1.</code> for reasonable edges</td>
+<td><code>get_edge_width()</code></td>
+<td><code>set_edge_width(val)</code></td>
 <td><a href="/py//basics/parameters/#persistent-values">yes</a></td>
 </tr>
 <tr>
@@ -1943,11 +2052,11 @@
 
 <span class="c1"># vertex scalar (default)</span>
 <span class="n">vals_v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">ps_mesh</span><span class="o">.</span><span class="n">n_vertices</span><span class="p">())</span>
-<span class="n">q</span> <span class="o">=</span> <span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"vert scalar"</span><span class="p">,</span> <span class="n">vals_v</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'vertices'</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"vert scalar"</span><span class="p">,</span> <span class="n">vals_v</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s2">"vertices"</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># face scalar</span>
 <span class="n">vals_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">ps_mesh</span><span class="o">.</span><span class="n">n_faces</span><span class="p">())</span>
-<span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"face scalar"</span><span class="p">,</span> <span class="n">vals_f</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'faces'</span><span class="p">)</span>
+<span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="s2">"face scalar"</span><span class="p">,</span> <span class="n">vals_f</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s2">"faces"</span><span class="p">)</span>
 </code></pre></div></p>
 <details class="func" open="open">
 <summary><code class="highlight"><span class="n">SimpleTriangleMesh</span><span class="o">.</span><span class="n">add_scalar_quantity</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'vertices'</span><span class="p">,</span> <span class="n">datatype</span><span class="o">=</span><span class="s1">'standard'</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vminmax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></summary>
@@ -1956,13 +2065,16 @@
 <li><code>name</code> string, a name for the quantity</li>
 <li><code>values</code> a length <code>N</code> numpy float array of scalar values</li>
 <li><code>defined_on</code> one of <code>'vertices'</code> or <code>'faces'</code></li>
-<li><code>datatype</code> one of <code>'standard'</code>, <code>'symmetric'</code>, <code>'magnitude'</code>; see <a href="/py//features/scalar_quantities">scalar quantities</a> for details</li>
+<li><code>datatype</code> one of <code>'standard'</code>, <code>'symmetric'</code>, <code>'magnitude'</code>, <code>'categorical'</code>; see <a href="/py//structures/surface_mesh/scalar_quantities/#scalar-quantity-options">scalar quantities</a> for details</li>
 </ul>
 <p>This function also accepts optional keyword arguments to customize appearance and behavior.</p>
 <p>Returns the quantity object, which can be used to call <code>update_data()</code>.</p>
 </details>
 <h3 id="updating-scalar-data">Updating Scalar Data<a class="headerlink" href="#updating-scalar-data" title="Permanent link">&para;</a></h3>
-<p>Scalar quantity values can be updated in-place without removing and re-adding the quantity. The new data must have the same count as the original.</p>
+<p>Scalar values can be updated in-place via <code>update_data()</code>, including changing the number of values to match a resized mesh after <code>update_mesh()</code>. Accepts NumPy-like arrays or <a href="/py//features/direct_gpu_updates/">CUDA-resident GPU arrays</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">q</span><span class="o">.</span><span class="n">reserve_capacity</span><span class="p">(</span><span class="mi">500_000</span><span class="p">)</span> <span class="c1"># optional, to avoid later allocations</span>
+<span class="n">q</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_vals</span><span class="p">)</span>     <span class="c1"># number of values may change if mesh size changes</span>
+</code></pre></div>
 <details class="func">
 <summary><code class="highlight"><span class="n">SimpleTriangleMeshVertexScalarQuantity</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code></summary>
 <p>Update the scalar values for a vertex scalar quantity. <code>values</code> must have the same length as the current vertex count.</p>
@@ -2018,11 +2130,11 @@ The limits (<code>vminmax</code>) of the colormap range are given by the two num
 
 <span class="c1"># vertex color (default)</span>
 <span class="n">cols_v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">ps_mesh</span><span class="o">.</span><span class="n">n_vertices</span><span class="p">(),</span> <span class="mi">3</span><span class="p">)</span>
-<span class="n">q</span> <span class="o">=</span> <span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_color_quantity</span><span class="p">(</span><span class="s2">"vert color"</span><span class="p">,</span> <span class="n">cols_v</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'vertices'</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_color_quantity</span><span class="p">(</span><span class="s2">"vert color"</span><span class="p">,</span> <span class="n">cols_v</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s2">"vertices"</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># face color</span>
 <span class="n">cols_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">ps_mesh</span><span class="o">.</span><span class="n">n_faces</span><span class="p">(),</span> <span class="mi">3</span><span class="p">)</span>
-<span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_color_quantity</span><span class="p">(</span><span class="s2">"face color"</span><span class="p">,</span> <span class="n">cols_f</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'faces'</span><span class="p">)</span>
+<span class="n">ps_mesh</span><span class="o">.</span><span class="n">add_color_quantity</span><span class="p">(</span><span class="s2">"face color"</span><span class="p">,</span> <span class="n">cols_f</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s2">"faces"</span><span class="p">)</span>
 </code></pre></div></p>
 <details class="func" open="open">
 <summary><code class="highlight"><span class="n">SimpleTriangleMesh</span><span class="o">.</span><span class="n">add_color_quantity</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">defined_on</span><span class="o">=</span><span class="s1">'vertices'</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></summary>
@@ -2035,7 +2147,10 @@ The limits (<code>vminmax</code>) of the colormap range are given by the two num
 <p>Returns the quantity object, which can be used to call <code>update_data()</code>.</p>
 </details>
 <h3 id="updating-color-data">Updating Color Data<a class="headerlink" href="#updating-color-data" title="Permanent link">&para;</a></h3>
-<p>Color quantity values can be updated in-place without removing and re-adding the quantity. The new data must have the same count as the original.</p>
+<p>Color values can be updated in-place via <code>update_data()</code>, including changing the number of values to match a resized mesh after <code>update_mesh()</code>. Accepts NumPy-like arrays or <a href="/py//features/direct_gpu_updates/">CUDA-resident GPU arrays</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">q</span><span class="o">.</span><span class="n">reserve_capacity</span><span class="p">(</span><span class="mi">500_000</span><span class="p">)</span> <span class="c1"># optional, to avoid later allocations</span>
+<span class="n">q</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_colors</span><span class="p">)</span>   <span class="c1"># number of values may change if mesh size changes</span>
+</code></pre></div>
 <details class="func">
 <summary><code class="highlight"><span class="n">SimpleTriangleMeshVertexColorQuantity</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code></summary>
 <p>Update the color values for a vertex color quantity. <code>values</code> must have shape <code>(V, 3)</code> matching the current vertex count.</p>

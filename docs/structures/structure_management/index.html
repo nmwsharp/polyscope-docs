@@ -1034,20 +1034,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1436,6 +1422,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1500,20 +1500,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1529,7 +1515,7 @@
   
     <li class="md-nav__item">
       <a href="../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1674,12 +1660,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1929,8 +1980,11 @@ The former is concise and programmatic, while the latter avoids the need to keep
 <p>Remove all structures from the scene.</p>
 </details>
 <h2 id="quantities">Quantities<a class="headerlink" href="#quantities" title="Permanent link">&para;</a></h2>
-<p>Quantities, like scalar functions, color fields, vector fields, and more, can be associated with structures. See the available options for each kind of structure.</p>
-<p>Quantities can be removed from a structure by name.</p>
+<p>Quantities, like scalar functions, color fields, vector fields, and more, can be associated with structures. Every <code>add*Quantity()</code> method returns a pointer to the created quantity, which can be used to update values in-place (e.g. <code>q-&gt;updateData(...)</code>) or adjust options (<code>q-&gt;setEnabled(...)</code>, <code>q-&gt;setColorMap(...)</code>, etc.). Quantities can also be looked up or removed by name.</p>
+<details class="func">
+<summary><code class="highlight"><span class="n">Quantity</span><span class="o">*</span><span class="w"> </span><span class="n">Structure</span><span class="o">::</span><span class="n">getQuantity</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span></code></summary>
+<p>Get a pointer to an existing quantity on the structure by name (or <code>nullptr</code> if absent). Use <code>Structure::getFloatingQuantity(name)</code> for floating quantities.</p>
+</details>
 <details class="func">
 <summary><code class="highlight"><span class="kt">void</span><span class="w"> </span><span class="n">Structure</span><span class="o">::</span><span class="n">removeQuantity</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">errorIfAbsent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span></code></summary>
 <p>Remove a quantity from the structure by name.</p>

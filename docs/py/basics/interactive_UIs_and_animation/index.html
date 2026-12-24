@@ -626,6 +626,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keyboard-interactions" class="md-nav__link">
+    Keyboard Interactions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overriding-built-in-ui-behavior" class="md-nav__link">
     Overriding Built-In UI Behavior
   </a>
@@ -1481,6 +1488,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1545,20 +1566,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1574,7 +1581,7 @@
   
     <li class="md-nav__item">
       <a href="../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1687,6 +1694,71 @@
     <li class="md-nav__item">
       <a href="../../features/implicit_helpers/" class="md-nav__link">
         Implicit Helpers
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
       </a>
     </li>
   
@@ -1819,6 +1891,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keyboard-interactions" class="md-nav__link">
+    Keyboard Interactions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overriding-built-in-ui-behavior" class="md-nav__link">
     Overriding Built-In UI Behavior
   </a>
@@ -1934,7 +2013,7 @@
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
 <details class="func">
 <summary><code class="highlight"><span class="n">set_open_imgui_window_for_user_callback</span><span class="p">(</span><span class="n">b</span><span class="p">)</span></code></summary>
-<p>If true, an ImGui window will be created and docked to the side of the UI when the <a href="../../features/callbacks_and_UIs">user callback function</a> is invoked. This means you can immediately start making ui calls like <code>polyscope.imgui.Button("do stuff")</code>. </p>
+<p>If true, an ImGui window will be created and docked to the side of the UI when the <a href="/py//basics/interactive_UIs_and_animation/">user callback function</a> is invoked. This means you can immediately start making ui calls like <code>polyscope.imgui.Button("do stuff")</code>. </p>
 <p>If false, no ImGui anything will be pushed on the stack when the callback is invoked, and the user is entirely responsible for making any ImGui calls (or not making any).</p>
 <p>Default: <code>True</code>.</p>
 </details>
@@ -1954,7 +2033,7 @@
 <h2 id="updating-animated-data">Updating Animated Data<a class="headerlink" href="#updating-animated-data" title="Permanent link">&para;</a></h2>
 <p>Once you have code executing per-frame, you can issue Polyscope commands on each invocation to update the data.</p>
 <p>The simplest approach is to just re-call structure-registration or quantity-adder functions with the updated data. Adding new structures/quantities with the same name will replace any existing ones, they will even <a href="/py//basics/parameters/#persistent-values">inherit any options which have been set</a>. This should be fast enough for small-medium sized data at interactive rates.</p>
-<p>Additionally, some structures have special more-efficient functions which update the structure in-place, if you are not changing the number of elements (e.g. <a href="/py//structures/surface_mesh/basics/#updating-a-mesh"><code>SurfaceMesh.update_vertex_positions()</code></a>). Currently, if you are changing the number of elements (number of points in a point cloud, or number of vertices or connectivity of a mesh), you have no choice but to register a whole new structure.</p>
+<p>Additionally, structures and quantities provide fast in-place update functions (<code>update_vertex_positions()</code>, <code>update_points()</code>, <code>update_mesh()</code>, <code>quantity.update_data()</code>, etc.)—including changing element counts on dynamic structures like <code>PointCloud</code>, <code>CurveNetwork</code>, <code>SimpleTriangleMesh</code>, and <code>SparseVolumeGrid</code>. See the <strong>Updates and Animation</strong> section on each structure&rsquo;s page, or <a href="/py//features/direct_gpu_updates/">Direct GPU Updates</a> for direct on-GPU CUDA updates.</p>
 <p><strong>Example:</strong> A typical basic setup for playing time-series data</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">polyscope</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ps</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">polyscope.imgui</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">psim</span>
@@ -2252,7 +2331,7 @@
     <span class="c1"># Add a plot            </span>
     <span class="k">if</span> <span class="n">psimplot</span><span class="o">.</span><span class="n">BeginPlot</span><span class="p">(</span><span class="s2">"test line plot"</span><span class="p">):</span>
         <span class="n">psimplot</span><span class="o">.</span><span class="n">PlotLine</span><span class="p">(</span><span class="s2">"line plot"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
-        <span class="n">psimplot</span><span class="o">.</span><span class="n">PlotInfLines</span><span class="p">(</span><span class="s2">"horizontal lines"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">psimplot</span><span class="o">.</span><span class="n">ImPlotInfLinesFlags_Horizontal</span><span class="p">)</span>
+        <span class="n">psimplot</span><span class="o">.</span><span class="n">PlotInfLines</span><span class="p">(</span><span class="s2">"horizontal lines"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">psimplot</span><span class="o">.</span><span class="n">ImPlotSpec</span><span class="p">(</span><span class="n">Flags</span><span class="o">=</span><span class="n">psimplot</span><span class="o">.</span><span class="n">ImPlotInfLinesFlags_Horizontal</span><span class="p">))</span>
         <span class="n">psimplot</span><span class="o">.</span><span class="n">EndPlot</span><span class="p">()</span>
 
 
@@ -2277,6 +2356,11 @@
 <details class="func">
 <summary><code class="highlight"><span class="n">screen_coords_to_world_ray</span><span class="p">(</span><span class="n">screen_coords</span><span class="p">)</span></code></summary>
 <p>Convert a click location to a ray in world-space.</p>
+<p>When using <a href="/py//basics/camera_controls/#multiple-viewports">multiple viewports</a>, <code>screen_coords</code> are global coordinates on the whole window (like the mouse position), and the camera of the viewport containing them is used.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">screen_coords_to_world_ray_viewport</span><span class="p">(</span><span class="n">screen_coords</span><span class="p">,</span> <span class="n">viewport_ind</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span></code></summary>
+<p>Like <code>screen_coords_to_world_ray()</code>, but for <a href="/py//basics/camera_controls/#multiple-viewports">multiple viewports</a> where <code>screen_coords</code> are local to the viewport <code>viewport_ind</code> (the active viewport by default). The camera of that viewport is used. Also see <code>buffer_inds_to_world_ray_viewport()</code> and <code>screen_coords_and_depth_to_world_position_viewport()</code>.</p>
 </details>
 <details class="func">
 <summary><code class="highlight"><span class="n">screen_coords_to_world_position</span><span class="p">(</span><span class="n">screen_coords</span><span class="p">)</span></code></summary>
@@ -2290,8 +2374,9 @@
 <h3 id="picking-selection-and-querying-the-scene">Picking, Selection, and Querying the Scene<a class="headerlink" href="#picking-selection-and-querying-the-scene" title="Permanent link">&para;</a></h3>
 <p>&ldquo;Picking&rdquo; refers to querying the content under the cursor in the rendered image.  Polyscope implements render buffer-based picking, to efficiently get the object and element under the cursor even on large complex scenes.</p>
 <details class="func">
-<summary><code class="highlight"><span class="n">pick</span><span class="p">(</span><span class="n">screen_coords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">buffer_inds</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></summary>
+<summary><code class="highlight"><span class="n">pick</span><span class="p">(</span><span class="n">screen_coords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">buffer_inds</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">viewport_ind</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></summary>
 <p>Evaluate a &ldquo;pick&rdquo; query to get the contents of the rendered view at a specified location.  One of <code>screen_coords</code> or <code>buffer_inds</code> should be passed as the input location, but not both.  The return is a <code>PickResult</code> class, see below. </p>
+<p>When using <a href="/py//basics/camera_controls/#multiple-viewports">multiple viewports</a>, leaving <code>viewport_ind=None</code> (default) interprets <code>screen_coords</code> / <code>buffer_inds</code> as global coordinates on the whole window and routes the pick to the viewport containing them. Passing an integer <code>viewport_ind</code> (or <code>-1</code> for the active viewport) interprets the coordinates as local to that viewport.</p>
 <p>Screen coordinates and buffer indices both refer to a location in the rendered 2d image. Screen coordinates are real-valued, whereas buffer indices are integer. On some platforms they may be identical, but on others with high-DPI screens, they may differ. In the common-case of getting mouse positions from ImGui, you want screen coords.</p>
 </details>
 <p><strong>Example:</strong> picking a faces from a mesh
@@ -2319,8 +2404,11 @@
     <span class="bp">self</span><span class="o">.</span><span class="n">structure_type_name</span> <span class="o">=</span> <span class="o">...</span>  <span class="c1"># structure type which was hit, like "Point Cloud"</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">structure_name</span> <span class="o">=</span> <span class="o">...</span>       <span class="c1"># name of structure which was hit, like "my_points"</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">quantity_name</span> <span class="o">=</span> <span class="o">...</span>        <span class="c1"># name of quantity which was hit (most quantities cannot be picked, you pick the structure instead)</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">screen_coords</span> <span class="o">=</span> <span class="o">...</span>        <span class="c1"># coordinates of the query location</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">buffer_inds</span> <span class="o">=</span> <span class="o">...</span>          <span class="c1"># render buffer indices of the query location</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">screen_coords</span> <span class="o">=</span> <span class="o">...</span>        <span class="c1"># coordinates of the query location, in the whole window</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">buffer_inds</span> <span class="o">=</span> <span class="o">...</span>          <span class="c1"># render buffer indices of the query location, in the whole window</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">viewport_ind</span> <span class="o">=</span> <span class="o">...</span>         <span class="c1"># which viewport the query location landed in (always 0 if using a single viewport)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">viewport_screen_coords</span> <span class="o">=</span> <span class="o">...</span>  <span class="c1"># screen coordinates of the query location, local to that viewport</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">viewport_buffer_inds</span> <span class="o">=</span> <span class="o">...</span> <span class="c1"># render buffer indices of the query location, local to that viewport</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="o">...</span>             <span class="c1"># 3d position which was hit, in world space</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">depth</span> <span class="o">=</span> <span class="o">...</span>                <span class="c1"># depth to the hit, in world units</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">local_index</span> <span class="o">=</span> <span class="o">...</span>          <span class="c1"># structure-specific index of the element which was hit</span>
@@ -2328,6 +2416,26 @@
 </code></pre></div>
 <p>Additionally, many structures will report additional information about the pick, in the <code>structure_data</code> field. For instance, a <code>SurfaceMesh</code> gives info on whether a vertex/face/edge/etc was clicked on, the index of that element, and barycentric coordinates of the click within a face.</p>
 <p>Polyscope also maintains a stateful selection, displayed in the UI to provide information about the content of the scene. It can be accessed via <code>get_selection()</code>, <code>reset_selection()</code>, <code>have_selection()</code>.</p>
+<h2 id="keyboard-interactions">Keyboard Interactions<a class="headerlink" href="#keyboard-interactions" title="Permanent link">&para;</a></h2>
+<p>Keyboard input is also read from ImGui, within your per-frame callback function. Keys are named like <code>psim.ImGuiKey_A</code>, <code>psim.ImGuiKey_Space</code>, <code>psim.ImGuiKey_LeftArrow</code>, etc. (the <a href="/py//basics/custom_UIs/imgui_api/#imguikey"><code>ImGuiKey</code> enum</a> in the ImGui API Reference lists all the names).</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">():</span>
+    <span class="n">io</span> <span class="o">=</span> <span class="n">psim</span><span class="o">.</span><span class="n">GetIO</span><span class="p">()</span>
+
+    <span class="c1"># skip keyboard shortcuts while the user is typing in a text field</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">io</span><span class="o">.</span><span class="n">WantCaptureKeyboard</span><span class="p">:</span>
+
+        <span class="c1"># true on the frame when the key goes down (by default it also repeats while held, False disables that)</span>
+        <span class="k">if</span> <span class="n">psim</span><span class="o">.</span><span class="n">IsKeyPressed</span><span class="p">(</span><span class="n">psim</span><span class="o">.</span><span class="n">ImGuiKey_Space</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"space pressed"</span><span class="p">)</span>
+
+        <span class="c1"># true for as long as the key is held</span>
+        <span class="k">if</span> <span class="n">psim</span><span class="o">.</span><span class="n">IsKeyDown</span><span class="p">(</span><span class="n">psim</span><span class="o">.</span><span class="n">ImGuiKey_LeftArrow</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"left arrow held"</span><span class="p">)</span>
+
+        <span class="c1"># shortcuts with modifier keys (ImGuiMod_Ctrl is the Cmd key on macOS)</span>
+        <span class="k">if</span> <span class="n">psim</span><span class="o">.</span><span class="n">IsKeyChordPressed</span><span class="p">(</span><span class="n">psim</span><span class="o">.</span><span class="n">ImGuiMod_Ctrl</span> <span class="o">|</span> <span class="n">psim</span><span class="o">.</span><span class="n">ImGuiKey_S</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"save"</span><span class="p">)</span>
+</code></pre></div>
 <h2 id="overriding-built-in-ui-behavior">Overriding Built-In UI Behavior<a class="headerlink" href="#overriding-built-in-ui-behavior" title="Permanent link">&para;</a></h2>
 <p>If desired, you can circumvent Polyscope&rsquo;s standard ImGui style and UI panes, in ordered to build dramatically customized applications.</p>
 <div class="admonition warning">

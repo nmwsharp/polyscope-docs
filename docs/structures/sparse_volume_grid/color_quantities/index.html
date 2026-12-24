@@ -928,20 +928,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1243,6 +1229,20 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    Updating
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#color-quantity-options" class="md-nav__link">
+    Color Quantity Options
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1376,6 +1376,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1440,20 +1454,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1469,7 +1469,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1614,12 +1614,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1725,6 +1790,20 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    Updating
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#color-quantity-options" class="md-nav__link">
+    Color Quantity Options
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1793,6 +1872,38 @@
 <li><code>nodeColors</code> an array of RGB colors, one per entry in <code>nodeIndices</code>. The type should be <a href="/data_adaptors">adaptable</a> to an array of <code>glm::vec3</code>. Colors are RGB floats in <code>[0, 1]</code>.</li>
 </ul>
 </details>
+<h3 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h3>
+<p>Color values can be updated in-place via <code>updateData()</code>, including changing the number of values to match updated occupied cells. Direct on-GPU updates are also possible via <a href="/features/direct_gpu_updates/">CUDA interop</a> on <code>q-&gt;colors</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Cell color</span>
+<span class="n">cellQ</span><span class="o">-&gt;</span><span class="n">reserveCapacity</span><span class="p">(</span><span class="mi">500000</span><span class="p">);</span><span class="w">   </span><span class="c1">// optional, to avoid later allocations</span>
+<span class="n">cellQ</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newCellColors</span><span class="p">);</span><span class="w"> </span><span class="c1">// can be a different number of cells</span>
+
+<span class="c1">// Node color</span>
+<span class="n">nodeQ</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">newNodeInds</span><span class="p">,</span><span class="w"> </span><span class="n">newNodeColors</span><span class="p">);</span><span class="w"> </span><span class="c1">// arbitrary order</span>
+<span class="n">nodeQ</span><span class="o">-&gt;</span><span class="n">updateData</span><span class="p">(</span><span class="n">canonicalNodeColors</span><span class="p">);</span><span class="w">        </span><span class="c1">// canonical node order (psGrid-&gt;getCanonicalNodeInds())</span>
+</code></pre></div>
+<h3 id="color-quantity-options">Color Quantity Options<a class="headerlink" href="#color-quantity-options" title="Permanent link">&para;</a></h3>
+<p>These options and behaviors are available for all types of color quantities on any structure.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Meaning</strong></th>
+<th><strong>Getter</strong></th>
+<th><strong>Setter</strong></th>
+<th><strong>Persistent?</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>enabled</td>
+<td>is the quantity enabled?</td>
+<td><code class="highlight"><span class="kt">bool</span><span class="w"> </span><span class="n">isEnabled</span><span class="p">()</span></code></td>
+<td><code class="highlight"><span class="n">setEnabled</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">newVal</span><span class="p">)</span></code></td>
+<td><a href="/basics/parameters/#persistent-values">yes</a></td>
+</tr>
+</tbody>
+</table>
 
 
 

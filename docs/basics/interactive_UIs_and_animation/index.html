@@ -634,6 +634,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keyboard-interactions" class="md-nav__link">
+    Keyboard Interactions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overriding-built-in-ui-behavior" class="md-nav__link">
     Overriding Built-In UI Behavior
   </a>
@@ -1073,20 +1080,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../structures/surface_mesh/misc_quantities/" class="md-nav__link">
-        Misc Quantities
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../structures/surface_mesh/indexing_convention/" class="md-nav__link">
         Indexing Convention
       </a>
@@ -1475,6 +1468,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../structures/floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1539,20 +1546,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1568,7 +1561,7 @@
   
     <li class="md-nav__item">
       <a href="../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1713,12 +1706,77 @@
       
       
         <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-          Integrations
+          Advanced
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
         <label class="md-nav__title" for="__nav_9">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          Integrations
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_10">
           <span class="md-nav__icon md-icon"></span>
           Integrations
         </label>
@@ -1899,6 +1957,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keyboard-interactions" class="md-nav__link">
+    Keyboard Interactions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overriding-built-in-ui-behavior" class="md-nav__link">
     Overriding Built-In UI Behavior
   </a>
@@ -2006,7 +2071,7 @@
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
 <details class="func">
 <summary><code class="highlight"><span class="kt">bool</span><span class="w"> </span><span class="n">options</span><span class="o">::</span><span class="n">openImGuiWindowForUserCallback</span></code></summary>
-<p>If true, an ImGui window will be created and docked to the side of the UI when the <a href="../callbacks_and_UIs">user callback function</a> is invoked. This means you can immediately start making ui calls like <code>ImGui::Button("do stuff")</code>. </p>
+<p>If true, an ImGui window will be created and docked to the side of the UI when the <a href="/basics/interactive_UIs_and_animation/">user callback function</a> is invoked. This means you can immediately start making ui calls like <code>ImGui::Button("do stuff")</code>. </p>
 <p>If false, no ImGui anything will be pushed on the stack when the callback is invoked, and the user is entirely responsible for making any ImGui calls (or not making any).</p>
 <p>Default: <code>true</code>.</p>
 </details>
@@ -2026,7 +2091,7 @@
 <h2 id="updating-animated-data">Updating Animated Data<a class="headerlink" href="#updating-animated-data" title="Permanent link">&para;</a></h2>
 <p>Once you have code executing per-frame, you can issue Polyscope commands on each invocation to update the data.</p>
 <p>The simplest approach is to just re-call structure-registration or quantity-adder functions with the updated data. Adding new structures/quantities with the same name will replace any existing ones, they will even <a href="/basics/parameters/#persistent-values">inherit any options which have been set</a>. This should be fast enough for small-medium sized data at interactive rates.</p>
-<p>Additionally, some structures have special more-efficient functions which update the structure in-place, if you are not changing the number of elements (e.g. <a href="/structures/surface_mesh/basics/#updating-a-mesh"><code>SurfaceMesh::updateVertexPositions()</code></a>). Currently, if you are changing the number of elements (number of points in a point cloud, or number of vertices or connectivity of a mesh), you have no choice but to register a whole new structure.</p>
+<p>Additionally, structures and quantities provide fast in-place update functions (<code>updateVertexPositions()</code>, <code>updatePoints()</code>, <code>updateMesh()</code>, <code>quantity-&gt;updateData()</code>, etc.)—including changing element counts on dynamic structures like <code>PointCloud</code>, <code>CurveNetwork</code>, <code>SimpleTriangleMesh</code>, and <code>SparseVolumeGrid</code>. See the <strong>Updates and Animation</strong> section on each structure&rsquo;s page, or <a href="/features/direct_gpu_updates/">Direct GPU Updates</a> for direct on-GPU CUDA updates.</p>
 <p><strong>Example:</strong> A typical basic setup for playing time-series data</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/polyscope.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"polyscope/point_cloud.h"</span>
@@ -2198,6 +2263,11 @@
 <details class="func">
 <summary><code class="highlight"><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">view</span><span class="o">::</span><span class="n">screenCoordsToWorldRay</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">vec2</span><span class="w"> </span><span class="n">screenCoords</span><span class="p">)</span></code></summary>
 <p>Convert a click location to a ray in world-space.</p>
+<p>When using <a href="/basics/camera_controls/#multiple-viewports">multiple viewports</a>, <code>screenCoords</code> are global coordinates on the whole window (like the mouse position), and the camera of the viewport containing them is used.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">view</span><span class="o">::</span><span class="n">screenCoordsToWorldRayViewport</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">vec2</span><span class="w"> </span><span class="n">screenCoords</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">viewportInd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span></code></summary>
+<p>Like <code>screenCoordsToWorldRay()</code>, but for <a href="/basics/camera_controls/#multiple-viewports">multiple viewports</a> where <code>screenCoords</code> are local to the viewport <code>viewportInd</code> (the active viewport by default). The camera of that viewport is used. Also see <code>view::bufferIndsToWorldRayViewport()</code> and <code>view::screenCoordsAndDepthToWorldPositionViewport()</code>.</p>
 </details>
 <details class="func">
 <summary><code class="highlight"><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">view</span><span class="o">::</span><span class="n">screenCoordsToWorldPosition</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">vec2</span><span class="w"> </span><span class="n">screenCoords</span><span class="p">)</span></code></summary>
@@ -2214,6 +2284,7 @@
 <summary><code class="highlight"><span class="n">PickResult</span><span class="w"> </span><span class="n">pickAtScreenCoords</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">vec2</span><span class="w"> </span><span class="n">screenCoords</span><span class="p">)</span></code></summary>
 <p>Evaluate a &ldquo;pick&rdquo; query to get the contents of the rendered view at a specified location. The return is a <code>PickResult</code> struct, see below.</p>
 <p>See also <code class="highlight"><span class="n">PickResult</span><span class="w"> </span><span class="n">pickAtBufferInds</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">bufferInds</span><span class="p">)</span></code> for a variant which takes buffer indices as an argument instead.</p>
+<p>When using <a href="/basics/camera_controls/#multiple-viewports">multiple viewports</a>, <code>screenCoords</code> and <code>bufferInds</code> are global coordinates on the whole window, and the pick is routed to the viewport containing them. To pick directly in a specific viewport using viewport-local coordinates, use <code class="highlight"><span class="n">PickResult</span><span class="w"> </span><span class="n">pickAtScreenCoordsViewport</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">vec2</span><span class="w"> </span><span class="n">screenCoords</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">viewportInd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span></code> or <code class="highlight"><span class="n">PickResult</span><span class="w"> </span><span class="n">pickAtBufferIndsViewport</span><span class="p">(</span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">bufferInds</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">viewportInd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span></code> (passing <code>-1</code> for the active viewport).</p>
 <p>Screen coordinates and buffer indices both refer to a location in the rendered 2d image. Screen coordinates are real-valued, whereas buffer indices are integer. On some platforms they may be identical, but on others with high-DPI screens, they may differ. In the common-case of getting mouse positions from ImGui, you want screen coords.</p>
 </details>
 <p><strong>Example:</strong> picking a faces from a mesh
@@ -2251,8 +2322,11 @@
 <span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">structureType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span><span class="w">        </span><span class="c1">// structure type which was hit, like "Point Cloud"</span>
 <span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">structureName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span><span class="w">        </span><span class="c1">// name of structure which was hit, like "my_points"</span>
 <span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">quantityName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span><span class="w">         </span><span class="c1">// name of quantity which was hit (most quantities cannot be picked, you pick the structure instead)</span>
-<span class="w">  </span><span class="n">glm</span><span class="o">::</span><span class="n">vec2</span><span class="w"> </span><span class="n">screenCoords</span><span class="p">;</span><span class="w">                </span><span class="c1">// coordinates of the query location</span>
-<span class="w">  </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">bufferInds</span><span class="p">;</span><span class="w">                 </span><span class="c1">// render buffer indices of the query location</span>
+<span class="w">  </span><span class="n">glm</span><span class="o">::</span><span class="n">vec2</span><span class="w"> </span><span class="n">screenCoords</span><span class="p">;</span><span class="w">                </span><span class="c1">// coordinates of the query location, in the whole window</span>
+<span class="w">  </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">bufferInds</span><span class="p">;</span><span class="w">                 </span><span class="c1">// render buffer indices of the query location, in the whole window</span>
+<span class="w">  </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">viewportInd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">               </span><span class="c1">// which viewport the query location landed in (always 0 if using a single viewport)</span>
+<span class="w">  </span><span class="n">glm</span><span class="o">::</span><span class="n">vec2</span><span class="w"> </span><span class="n">viewportScreenCoords</span><span class="p">;</span><span class="w">        </span><span class="c1">// screen coordinates of the query location, local to that viewport</span>
+<span class="w">  </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">viewportBufferInds</span><span class="p">;</span><span class="w">         </span><span class="c1">// render buffer indices of the query location, local to that viewport</span>
 <span class="w">  </span><span class="n">glm</span><span class="o">::</span><span class="n">vec3</span><span class="w"> </span><span class="n">position</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 3d position which was hit, in world space</span>
 <span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">depth</span><span class="p">;</span><span class="w">                           </span><span class="c1">// depth to the hit, in world units</span>
 <span class="w">  </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">localIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INVALID_IND_64</span><span class="p">;</span><span class="w">  </span><span class="c1">// structure-specific index of the element which was hit</span>
@@ -2260,6 +2334,31 @@
 </code></pre></div>
 <p>Additionally, many structures can report additional information about the pick, if they were clicked on, via the <code>interpretPickResult()</code> function. For instance, a <code>SurfaceMesh</code> can decode whether a vertex/face/edge/etc was clicked on, the index of that element, and barycentric coordinates of the click within a face.</p>
 <p>Polyscope also maintains a stateful selection, displayed in the UI to provide information about the content of the scene. It can be accessed via <code>getSelection()</code>, <code>resetSelection()</code>, <code>haveSelection()</code>.</p>
+<h2 id="keyboard-interactions">Keyboard Interactions<a class="headerlink" href="#keyboard-interactions" title="Permanent link">&para;</a></h2>
+<p>Keyboard input is also read from <code>ImGui</code>, within your per-frame callback function. Keys are named like <code>ImGuiKey_A</code>, <code>ImGuiKey_Space</code>, <code>ImGuiKey_LeftArrow</code>, etc. (see the <code>ImGuiKey</code> enum in <code>imgui.h</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">callback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">ImGuiIO</span><span class="o">&amp;</span><span class="w"> </span><span class="n">io</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImGui</span><span class="o">::</span><span class="n">GetIO</span><span class="p">();</span>
+
+<span class="w">  </span><span class="c1">// skip keyboard shortcuts while the user is typing in a text field</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">io</span><span class="p">.</span><span class="n">WantCaptureKeyboard</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// true on the frame when the key goes down (by default it also repeats while held, false disables that)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ImGui</span><span class="o">::</span><span class="n">IsKeyPressed</span><span class="p">(</span><span class="n">ImGuiKey_Space</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"space pressed"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// true for as long as the key is held</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ImGui</span><span class="o">::</span><span class="n">IsKeyDown</span><span class="p">(</span><span class="n">ImGuiKey_LeftArrow</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"left arrow held"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// shortcuts with modifier keys (ImGuiMod_Ctrl is the Cmd key on macOS)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ImGui</span><span class="o">::</span><span class="n">IsKeyChordPressed</span><span class="p">(</span><span class="n">ImGuiMod_Ctrl</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ImGuiKey_S</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"save"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 <h2 id="overriding-built-in-ui-behavior">Overriding Built-In UI Behavior<a class="headerlink" href="#overriding-built-in-ui-behavior" title="Permanent link">&para;</a></h2>
 <p>If desired, you can circumvent Polyscope&rsquo;s standard ImGui style and UI panes, in ordered to build dramatically customized applications.</p>
 <div class="admonition warning">

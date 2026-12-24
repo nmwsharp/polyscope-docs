@@ -1226,8 +1226,22 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#picking" class="md-nav__link">
     Picking
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1400,6 +1414,20 @@
 
             
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../floating_quantities/integer_labels/" class="md-nav__link">
+        Integer Labels
+      </a>
+    </li>
+  
+
+            
+          
         </ul>
       </nav>
     </li>
@@ -1464,20 +1492,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../features/headless_rendering/" class="md-nav__link">
-        Headless Rendering
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../basics/parameters/" class="md-nav__link">
         Parameters
       </a>
@@ -1493,7 +1507,7 @@
   
     <li class="md-nav__item">
       <a href="../../../features/messages/" class="md-nav__link">
-        Messages
+        Annotations and Messages
       </a>
     </li>
   
@@ -1618,6 +1632,71 @@
   
 
     
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          Advanced
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Advanced
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/headless_rendering/" class="md-nav__link">
+        Headless Rendering
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../features/direct_gpu_updates/" class="md-nav__link">
+        Direct GPU Updates
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1666,8 +1745,22 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#updates-and-animation" class="md-nav__link">
+    Updates and Animation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#picking" class="md-nav__link">
     Picking
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-labels" class="md-nav__link">
+    Index labels
   </a>
   
 </li>
@@ -1774,6 +1867,21 @@
 </code></pre></div>
 <h3 id="slice-planes">Slice planes<a class="headerlink" href="#slice-planes" title="Permanent link">&para;</a></h3>
 <p>As shown in the video above, <a href="/py//features/slice_planes">slice planes</a> are useful for inspecting the structure of a sparse volume grid. Slice planes can be manipulated programmatically or manually in the GUI; see the slice plane documentation for more details.</p>
+<h3 id="updates-and-animation">Updates and Animation<a class="headerlink" href="#updates-and-animation" title="Permanent link">&para;</a></h3>
+<p>The set of occupied cells in an existing sparse volume grid can be updated in-place to add, remove, or relocate cells. When the occupied cells change, you must also update any attached quantities via their <code>update_data()</code> function to match the new grid before drawing.</p>
+<p>Direct GPU updates are also possible by passing <a href="/py//features/direct_gpu_updates/">CUDA-resident <code>int32</code> <code>(N, 3)</code> GPU arrays</a> directly to <code>update_occupied_cells()</code>. Note that if any per-node quantities or indices are used, updating occupied cells triggers a CPU readback.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ps_grid</span><span class="o">.</span><span class="n">reserve_cell_capacity</span><span class="p">(</span><span class="mi">500_000</span><span class="p">)</span>   <span class="c1"># optional, to avoid later allocations</span>
+<span class="n">ps_grid</span><span class="o">.</span><span class="n">update_occupied_cells</span><span class="p">(</span><span class="n">new_cells</span><span class="p">)</span> <span class="c1"># can be different number of cells</span>
+<span class="n">cell_scalar_q</span><span class="o">.</span><span class="n">update_data</span><span class="p">(</span><span class="n">new_values</span><span class="p">)</span>    <span class="c1"># update attached quantities to match</span>
+</code></pre></div>
+<details class="func">
+<summary><code class="highlight"><span class="n">SparseVolumeGrid</span><span class="o">.</span><span class="n">update_occupied_cells</span><span class="p">(</span><span class="n">occupied_cells</span><span class="p">)</span></code></summary>
+<p>Replace the list of occupied cell <code>(i, j, k)</code> integer indices; the cell count may change. Buffers use amortized doubling internally.</p>
+</details>
+<details class="func">
+<summary><code class="highlight"><span class="n">SparseVolumeGrid</span><span class="o">.</span><span class="n">reserve_cell_capacity</span><span class="p">(</span><span class="n">n</span><span class="p">)</span></code></summary>
+<p>Pre-allocate capacity for at least <code>n</code> occupied cells so subsequent <code>update_occupied_cells()</code> calls within that bound do not reallocate.</p>
+</details>
 <h3 id="picking">Picking<a class="headerlink" href="#picking" title="Permanent link">&para;</a></h3>
 <p>&ldquo;Picking&rdquo; refers to selecting and inspecting elements by clicking on the object in the scene. Picking sparse volume grid elements works similarly to other structures, see <a href="/py//basics/interactive_UIs_and_animation/#picking-selection-and-querying-the-scene">the overview of Selection / Picking</a> for general information.</p>
 <p>Picking a sparse volume grid returns a dictionary with the following additional keys:
@@ -1793,6 +1901,13 @@
     <span class="n">pick_result</span><span class="o">.</span><span class="n">structure_data</span><span class="p">[</span><span class="s2">"node_index"</span><span class="p">]</span>      <span class="c1"># the integer grid index of the picked node, as a tuple (i,j,k)</span>
 </code></pre></div></p>
 <p>By default, only cells can be selected, until you have added some data on nodes. You can override this behavior by calling <code>sparse_volume_grid.mark_nodes_as_used()</code>, to act as if a node quantity had been added.</p>
+<h3 id="index-labels">Index labels<a class="headerlink" href="#index-labels" title="Permanent link">&para;</a></h3>
+<p>To debug indexing, label the cell indices in the scene with <code>add_cell_index_labels()</code>. This is also available in the &ldquo;Index Labels&rdquo; submenu in the UI. See <a href="/py//features/messages/#integer-labels">Annotations</a> for options.</p>
+<p><img alt="index labels" src="/py//media/index_labels_sparse_volume_grid.jpg" style="display: block; margin: 0 auto;" width="300" /></p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="n">grid</span> <span class="o">=</span> <span class="n">ps</span><span class="o">.</span><span class="n">register_sparse_volume_grid</span><span class="p">(</span><span class="s2">"grid"</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">cell_width</span><span class="p">,</span> <span class="n">occupied_cells</span><span class="p">)</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_cell_index_labels</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">background_color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">))</span>
+</code></pre></div></p>
 <h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
 <p>See <a href="/py//structures/structure_management/#structure-options">structure management</a> for options common to all structures such as enabling/disabling, transforms, and transparency.</p>
 <table>
